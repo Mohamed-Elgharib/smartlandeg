@@ -34,10 +34,14 @@ jobs:
 
       - run: npm ci
 
-      - name: Build for the /website base path
+      # The base path is the repo name, read from the event rather than written
+      # down — renaming the repo moves the Pages URL, and a hardcoded base
+      # silently 404s every asset while still serving the HTML.
+      - name: Build for the Pages base path
         run: npm run build
         env:
           GITHUB_PAGES: 'true'
+          GITHUB_PAGES_BASE: '/${{ github.event.repository.name }}'
 
       - uses: actions/configure-pages@v5
 

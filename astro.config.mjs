@@ -12,7 +12,11 @@ import tailwindcss from '@tailwindcss/vite';
  * Astro only rewrites the asset paths it generates itself.
  */
 const ghPages = process.env.GITHUB_PAGES === 'true';
-const repoName = process.env.GITHUB_PAGES_BASE ?? '/website';
+
+// The workflow always passes GITHUB_PAGES_BASE, derived from the repo name.
+// This fallback only applies to a manual local `GITHUB_PAGES=true` build, and
+// must match the repo name or every asset 404s.
+const repoName = process.env.GITHUB_PAGES_BASE ?? '/smartlandeg';
 
 export default defineConfig({
   site: ghPages ? 'https://mohamed-elgharib.github.io' : 'https://smartland.com.eg',
