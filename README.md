@@ -1,0 +1,276 @@
+# Smart Land — smartland.com.eg
+
+A rebuild of the Smart Land for Agricultural Development website as a static site:
+**Astro 5 + Tailwind 4**, no database, no WordPress, no server to patch.
+
+Trilingual (English, Arabic with full RTL, and French). Every page is pre-rendered
+HTML — the whole site is one folder of files you can put on any host.
+
+---
+
+## Quick start
+
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # -> dist/
+npm run preview   # serve dist/ locally
+npm run check     # astro check — types across .astro and .ts
+```
+
+Node 20+ required (built and tested on Node 22).
+
+---
+
+## What's in it
+
+| Route | Arabic | French | Page |
+|---|---|---|---|
+| `/` | `/ar/` | `/fr/` | Home |
+| `/products/` | `/ar/products/` | `/fr/products/` | Catalogue — 49 products, filter by category, search by name or nutrient |
+| `/products/<slug>/` | `/ar/…` | `/fr/…` | Product page with guaranteed analysis |
+| `/research/` | `/ar/research/` | `/fr/research/` | R&D — the four laboratories, published papers, team |
+| `/services/` | `/ar/services/` | `/fr/services/` | The twelve services, grouped by who buys them |
+| `/about/` | `/ar/about/` | `/fr/about/` | History, roadmap, vision, principles |
+| `/blog/` | `/ar/blog/` | `/fr/blog/` | 74 field notes, paginated (`/blog/page/2/`) |
+| `/blog/<slug>/` | `/ar/…` | `/fr/…` | Article |
+| `/careers/` | `/ar/careers/` | `/fr/careers/` | Recruitment |
+| `/contact/` | `/ar/contact/` | `/fr/contact/` | Contact details and enquiry form |
+
+412 pages total — 137 per locale. A full build takes about 11 seconds.
+
+**Every locale keeps the English slug** (`/ar/products/portam-20-20-20/`,
+`/fr/products/portam-20-20-20/`). That keeps URLs readable, and it means the
+language switcher can always map a page to its exact counterpart instead of guessing.
+
+---
+
+## Content
+
+Content lives in JSON. **Edit these to change the site** — no CMS needed:
+
+```
+src/data/products.json       49 products: name, category, analysis, features
+src/data/products.ar.json    Arabic overlay, keyed by English slug
+src/data/posts.json          74 blog posts
+src/data/posts.ar.json       Arabic overlay, keyed by English slug
+src/assets/products/         product pack shots
+src/assets/blog/             article images
+src/assets/brand/            the smartland wordmark, dark + white
+```
+
+The Arabic files are **overlays**: they carry only the fields that differ (name,
+features, composition, body). Category, analysis figures and imagery are shared, so
+you never enter an NPK twice. Anything without a translation falls back to English
+rather than disappearing.
+
+Page copy (headlines, section intros) is in `src/i18n/content.ts`, interface strings
+in `src/i18n/ui.ts`, and company facts in `src/config/site.ts`.
+
+**Category keys are English and live in the URL** (`/products/?category=NPK`), so a
+shared filter link works in any language; only the label is translated, in the
+`categories` map in `src/i18n/content.ts`. Renaming a key therefore breaks existing
+links unless you add the old name to `CATEGORY_ALIASES` in `src/lib/products.ts` and
+to the matching `aliases` literal in the client script in
+`src/pages/[...locale]/products/index.astro`.
+
+The eight `portam` blends were filed under **NBK** on the WordPress site — an Arabic
+transliteration artifact, since Arabic has no /p/ and writes P as ب. They are ordinary
+N-P-K blends (20-20-20, 10-52-10, 0-14-48), so the category is now **NPK** in all three
+languages. `?category=NBK` still resolves, and the old WordPress category URL redirects
+to the renamed filter.
+
+### Re-importing from the old WordPress site
+
+```bash
+npm run import
+```
+
+Pulls products, posts and images from `smartland.com.eg/wp-json` in both languages,
+strips the theme's markup, filters injected spam, and rewrites all four JSON files.
+Skips images already downloaded.
+
+Translations are matched by shared featured image — the old install has no
+translation-link field in its API, but a translated row reuses the same image. That
+links **49/49 products and 73/74 posts**. The script prints anything it could not
+match.
+
+Once WordPress is switched off, delete `scripts/import-from-wordpress.mjs` and edit
+the JSON directly.
+
+> **Re-running the import overwrites hand-corrections.** Eleven products have had their
+> records repaired by hand: the importer flattened `components` and `features` into one
+> array on Amans, DURITIUM and JEWEL (swallowing a sub-heading as a list item), left the
+> English records of Amans, DORE, DURITIUM, JEWEL, nigromate, scobment and tentorium
+> empty while the Arabic carried the full analysis, and only parsed the `Label: 12%`
+> form — so `Potassium 36%` and `Boron 15%:` stayed unparsed on cortices, eliquare,
+> mirum, nigromate-plus and smartfruits. Diff `src/data/products*.json` after any
+> re-import rather than committing it blind.
+
+---
+
+## Languages
+
+English, Arabic and French are all live. The routing comes from
+`src/pages/[...locale]/`, so **each page is written once and builds in every enabled
+language**.
+
+To add a fourth:
+
+1. Add it to `languages` in `src/i18n/ui.ts` with its `dir`.
+2. Fill in a block for it in `src/i18n/ui.ts` (interface strings) and one in
+   `src/i18n/content.ts` (page copy).
+3. Add the code to `enabledLocales` in `src/i18n/ui.ts`, and to `locales` in
+   `astro.config.mjs`.
+4. Add an entry to `OG_LOCALES` in `src/layouts/Base.astro` and `DATE_TAGS` in
+   `src/lib/posts.ts`.
+
+Routes, the language switcher, `hreflang` tags and the sitemap all read from
+`enabledLocales`, so a half-finished locale never ships a broken link. Direction comes
+from `languages[locale].dir`; anything RTL gets IBM Plex Sans Arabic and mirrored
+layout automatically.
+
+**What French does and does not cover.** The interface and all page copy are French.
+Product and article *bodies* are not translated — `getProducts`/`getPosts` have no
+`fr` overlay, so those fall back to English while the chrome around them reads French.
+That is the same fallback Arabic uses for its one untranslated post, and it is
+deliberate: a missing translation shows the English text rather than a blank page. To
+translate product copy into French, add `src/data/products.fr.json` keyed by English
+slug and register it in the `overlays` map in `src/lib/products.ts`.
+
+The French was translated from the English, unlike the Arabic, which is Smart Land's
+own writing. **It should be read by a French speaker before it is promoted.**
+
+---
+
+## Deploying
+
+`npm run build` produces `dist/`, which is the entire site, plus redirect rules for the
+old WordPress URLs in both common formats.
+
+### Netlify / Cloudflare Pages (recommended)
+
+- Build command: `npm run build`
+- Publish directory: `dist`
+
+`dist/_redirects` is picked up automatically.
+
+### Existing cPanel / Apache hosting
+
+Upload the **contents** of `dist/` to `public_html/`. `dist/.htaccess` is included and
+handles the 301s, HTTPS, compression and cache headers.
+
+Back up the WordPress install before you overwrite anything.
+
+### Redirects
+
+`scripts/generate-redirects.mjs` emits **281 permanent redirects** covering every old
+URL in both languages — each product, each blog post, the old English page paths
+(`/about-us-2/`, `/our-services-2/`, `/our-team-2/`, `/career/`), the
+`/product-category/…` pages, and the percent-encoded Arabic paths
+(`/ar/عن-الشركة/` and friends). Old links and existing Google rankings keep working.
+
+---
+
+## The contact form
+
+A static site can't send email. Open `src/config/site.ts` and set:
+
+```ts
+formEndpoint: 'https://formspree.io/f/XXXXXXX',
+```
+
+Any service that accepts a JSON POST works — Formspree, Web3Forms, or your host's form
+handler.
+
+**Until you set it, the form still works**: it opens the visitor's mail client with
+everything they typed, addressed to `info@smartland.com.eg`. Nothing is lost, but
+setting a real endpoint is better.
+
+---
+
+## Design notes
+
+**The logo.** `src/assets/brand/` holds the official wordmark in dark and white. The
+favicon and app icons are cropped from the mark itself (`scripts/fetch-brand-assets.mjs`)
+so the tab icon is the real "M and sun", not an approximation.
+
+**Palette.** Deep Nile-vegetation green (`--color-silt`) against pale limestone, with
+chlorophyll green as the single bright accent, used sparingly.
+
+**Type.** Archivo Variable for display (set at expanded widths), IBM Plex Sans for body,
+IBM Plex Mono for analysis data — and IBM Plex Sans Arabic for everything in Arabic,
+since Archivo and Plex Mono have no Arabic glyphs. All self-hosted: no Google Fonts
+request, no external dependency.
+
+**The composition meter.** The recurring mark across the site: a product's N-P-K read as
+one stacked bar. The three nutrient colours (N aqua, P blue, K orange) are a validated
+categorical set — they clear colourblind separation and contrast in both the light and
+dark variants, checked all-pairs. Two of the light-mode steps sit under 3:1 contrast,
+which is why **every segment is directly labelled**: identity never rests on colour
+alone. If you change these colours, re-validate them; don't eyeball it.
+
+The nutrient colours encode data and are never used for decoration. The brand accent is
+never used for a data series.
+
+**Motion.** Two mechanisms, kept deliberately apart:
+
+- `.rise` — CSS-only, fires on load, for content already in view (hero, page headers).
+  Needs no JavaScript, so the first screen paints animated regardless.
+- `.reveal` — fires on scroll via one IntersectionObserver in the layout.
+
+Plus count-up on the homepage figures, staggered composition bars, and hover states on
+cards and navigation.
+
+Two rules hold the whole system together:
+
+1. **`prefers-reduced-motion` disables all of it.** Not "faster" — off. The page becomes
+   static, never half-faded.
+2. **Scroll-reveal styles are scoped to `.js`**, set by an inline script before first
+   paint. Without JavaScript, nothing is hidden — you get the full page, unanimated.
+   (Getting this wrong is how a JS hiccup turns a site blank.)
+
+---
+
+## Things Smart Land should action
+
+1. **The old WordPress is compromised.** Three casino-spam posts had been injected into
+   the blog — one machine-spun to dodge keyword filters ("Slots" → "Ports"). They're
+   filtered out of this build, but whatever allowed it is still open until WordPress is
+   taken down. Take it down or clean it — the spam damages search ranking.
+
+2. **`wp-json` is fully public.** The entire content database can be dumped by anyone.
+   Going static removes this.
+
+3. **Contact details contradict each other.** The old site published two addresses
+   (Factory No. 152 Industrial Area, and Second District) and two phone numbers, and the
+   contact page's email was missing its `.eg`. Both are in `src/config/site.ts` —
+   confirm which is which and delete what's wrong.
+
+4. **Two figures need confirming.** Both are printed on the live site today, so this is
+   a check, not a regression:
+   - **Smartfruits declares boron at 15%**, next to calcium 14% and nitrogen 12%. Boron
+     is a micronutrient; 15% alongside those macros is unusual enough to be worth
+     re-reading off the label. The Arabic reads `بورون ١٥. %`, with a stray full stop
+     that may mean the real figure is 1.5%.
+   - **Amans' potassium source.** The Arabic reads `مصدره الجينات بوتاسيوم`; the English
+     now says "potassium alginate", reading `الجينات` as `ألجينات`. Confirm that is right.
+
+5. **JEWEL declares no percentage.** Its Arabic lists only "inert carriers and balanced
+   co-formulants", so its card shows no analysis chips. Everything else in the range now
+   states a figure. Send the active content and it will render like the rest.
+
+6. **One post has no Arabic version** — "Wheat Farmers (Flood Irrigation – Sprinkler –
+   Pivot)". It appears on the Arabic blog with a notice that it is shown in English.
+
+7. **French product and article bodies are English.** See *Languages* above — the
+   interface and page copy are French, the catalogue and blog text is not. It also has
+   not been read by a native speaker.
+
+8. **Pack shots have the brand backdrop baked in.** Every product photo is the product
+   composited onto the logo's green-and-orange graphic, which makes 49 products look
+   alike in a grid. Clean pack shots on a plain background would improve the catalogue
+   more than any other single change. This is the largest remaining gap, and it needs a
+   camera — nothing in the code can fix it.
+
+9. **Set the form endpoint** (see above).

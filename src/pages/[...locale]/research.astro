@@ -1,0 +1,87 @@
+---
+import Base from '~/layouts/Base.astro';
+import PageHeader from '~/components/PageHeader.astro';
+import { facts, site } from '~/config/site';
+import { localeParams, localizePath } from '~/i18n/utils';
+import { getCopy, fill } from '~/i18n/content';
+
+export const getStaticPaths = localeParams;
+
+const { locale } = Astro.props;
+const c = getCopy(locale).research;
+
+const vars = { labs: facts.laboratories, researchers: facts.researchers };
+---
+
+<Base locale={locale} title={c.title} description={c.lede}>
+  <PageHeader eyebrow={fill(c.eyebrow, vars)} title={c.title} lede={c.lede} />
+
+  <section class="band">
+    <div class="shell">
+      <div class="reveal max-w-3xl">
+        <p class="eyebrow">{c.whyEyebrow}</p>
+        <p class="lede mt-4">{c.whyBody}</p>
+      </div>
+
+      <div class="mt-14 grid gap-px overflow-hidden rounded-xs bg-[var(--color-line)] md:grid-cols-2">
+        {c.labs.map((lab, i) => (
+          <div class="reveal bg-[var(--color-limestone)] p-7 md:p-8" data-delay={(i % 2) * 90}>
+            <h2 class="display-md">{lab.name}</h2>
+            <p class="mt-2 text-sm text-[var(--color-ink-3)]">{lab.focus}</p>
+            <ul class="mt-5 space-y-2.5">
+              {lab.work.map((item) => (
+                <li class="flex gap-3 text-sm text-[var(--color-ink-2)]">
+                  <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--color-chlorophyll-ink)]" aria-hidden="true"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-dark band bg-[var(--color-silt)] text-[var(--color-limestone)]" aria-labelledby="papers-heading">
+    <div class="shell grid gap-12 lg:grid-cols-12">
+      <div class="reveal reveal-inline lg:col-span-4">
+        <p class="eyebrow">{c.papersEyebrow}</p>
+        <h2 id="papers-heading" class="display-lg mt-3">{c.papersHeading}</h2>
+        <p class="lede mt-5">{c.papersLede}</p>
+      </div>
+
+      <ol class="lg:col-span-7 lg:col-start-6">
+        {c.papers.map((paper, i) => (
+          <li class="reveal border-t border-[var(--color-line-dark)] py-5 text-[#cddad3] last:border-b" data-delay={i * 90}>
+            {paper}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band-tight">
+    <div class="shell grid gap-10 lg:grid-cols-12">
+      <div class="reveal reveal-inline lg:col-span-4">
+        <p class="eyebrow">{c.teamEyebrow}</p>
+        <h2 class="display-lg mt-3">{c.teamHeading}</h2>
+      </div>
+      <div class="reveal lg:col-span-7 lg:col-start-6" data-delay="80">
+        <p class="text-[var(--color-ink-2)]">{c.teamBody}</p>
+
+        <div class="mt-8 border-t border-[var(--color-line)] pt-5">
+          <p class="display-md">{c.directorName}</p>
+          <p class="triad mt-1 text-xs text-[var(--color-ink-3)]">{c.directorRole}</p>
+        </div>
+
+        <p class="mt-8 text-sm text-[var(--color-ink-3)]">
+          {c.hiringNote}{' '}
+          <a href={localizePath('/careers/', locale)} class="text-[var(--color-nile)] underline underline-offset-4">
+            {c.hiringLink}
+          </a>{' '}
+          — <a href={`mailto:${site.email}`} class="text-[var(--color-nile)] underline underline-offset-4" dir="ltr">{site.email}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

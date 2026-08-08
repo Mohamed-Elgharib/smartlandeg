@@ -1,0 +1,129 @@
+---
+/**
+ * The site's signature mark: a product's declared N-P-K read as a single
+ * stacked meter, with every segment directly labelled.
+ *
+ * Colour encodes nutrient identity (N aqua / P blue / K orange) from the
+ * validated three-slot set in global.css. Because two of those steps fall
+ * under 3:1 on the light surface, the labels are not optional — they are the
+ * relief that keeps identity from resting on colour alone.
+ */
+import { npkShares, type Product } from '~/lib/products';
+import { useTranslations, type Locale } from '~/i18n/utils';
+
+interface Props {
+  npk: NonNullable<Product['npk']>;
+  locale?: Locale;
+  size?: 'sm' | 'lg';
+  labels?: boolean;
+  animate?: boolean;
+  class?: string;
+}
+
+const { npk, locale = 'en', size = 'sm', labels = true, animate = false, class: className = '' } = Astro.props;
+
+const t = useTranslations(locale);
+const parts = npkShares(npk, { n: t('npk.n'), p: t('npk.p'), k: t('npk.k') });
+const height = size === 'lg' ? '0.75rem' : '0.4375rem';
+const readout = parts.map((p) => `${p.label} ${p.value}%`).join(', ');
+---
+
+<div class={className}>
+  <div
+    class="composition"
+    style={`--h:${height}`}
+    role="img"
+    aria-label={`Guaranteed analysis: ${readout}`}
+  >
+    {parts.map((part, i) => (
+      <span
+        class:list={['composition__seg', animate && 'composition__seg--animate']}
+        style={`--share:${part.share}%; --fill:${part.color}; --i:${i}`}
+      />
+    ))}
+  </div>
+
+  {labels && (
+    <ul class="composition__key triad">
+      {parts.map((part) => (
+        <li>
+          <span class="composition__swatch" style={`--fill:${part.color}`} aria-hidden="true"></span>
+          {/* Element symbols and percentages stay LTR inside Arabic text. */}
+          <span class="composition__sym" dir="ltr">{part.key}</span>
+          <span class="composition__val" dir="ltr">{part.value}%</span>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>
+
+<style>
+  .composition {
+    display: flex;
+    gap: 2px; /* surface gap between fills, per the mark spec */
+    width: 100%;
+    height: var(--h);
+    background: var(--series-track);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .composition__seg {
+    flex: 0 0 auto;
+    width: var(--share);
+    background: var(--fill);
+  }
+  .composition__seg:first-child {
+    border-start-start-radius: 4px;
+    border-end-start-radius: 4px;
+  }
+  .composition__seg:last-child {
+    border-start-end-radius: 4px;
+    border-end-end-radius: 4px;
+  }
+
+  .composition__seg--animate {
+    width: 0;
+    animation: grow 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    animation-delay: calc(var(--i) * 90ms + 250ms);
+  }
+
+  @keyframes grow {
+    to { width: var(--share); }
+  }
+
+  .composition__key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+    margin-top: 0.55rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.02em;
+  }
+  .composition__key li {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .composition__swatch {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 1px;
+    background: var(--fill);
+  }
+
+  /* Values and labels wear text tokens; the swatch beside them carries identity. */
+  .composition__sym { color: var(--color-ink-3); }
+  .composition__val { color: var(--color-ink); font-weight: 500; }
+
+  :global(.surface-dark) .composition__sym { color: #8ba296; }
+  :global(.surface-dark) .composition__val { color: #eef2ec; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .composition__seg--animate {
+      width: var(--share);
+      animation: none;
+    }
+  }
+</style>

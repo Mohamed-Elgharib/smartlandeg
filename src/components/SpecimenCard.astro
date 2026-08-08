@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import CompositionBar from './CompositionBar.astro';
+import { productImage, categoryLabel, type Product } from '~/lib/products';
+import { useTranslations, type Locale } from '~/i18n/utils';
+
+interface Props {
+  product: Product;
+  href: string;
+  locale?: Locale;
+}
+
+const { product, href, locale = 'en' } = Astro.props;
+const t = useTranslations(locale);
+const img = productImage(product);
+
+/** Non-NPK products still declare an analysis — show the first few elements. */
+const chips = product.nutrients.slice(0, 4);
+---
+
+<article class="specimen group h-full">
+  <a href={href} class="flex h-full flex-col outline-none">
+    {/* The pack shots are 3:2 with a wide brand backdrop behind a centred
+        product. A square tile with object-cover trims the outer backdrop and
+        lets the product itself fill the card. White, not off-white: some shots
+        ship with a baked-in white background that any tint would box in. */}
+    <div class="relative flex aspect-square items-center justify-center overflow-hidden bg-white">
+      {img ? (
+        <Image
+          src={img}
+          alt={product.imageAlt}
+          widths={[240, 400, 640]}
+          sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 90vw"
+          class="h-full w-full object-cover object-center transition-transform duration-[600ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.06]"
+          loading="lazy"
+        />
+      ) : (
+        <span class="eyebrow">{t('products.noImage')}</span>
+      )}
+      <span class="eyebrow absolute start-3 top-3 rounded-xs bg-white/85 px-1.5 py-0.5 text-[0.625rem] backdrop-blur-sm">
+        {categoryLabel(product.category, locale)}
+      </span>
+    </div>
+
+    <div class="flex flex-1 flex-col gap-3 border-t border-[var(--color-line)] p-5">
+      <h3 class="display-md transition-colors group-hover:text-[var(--color-chlorophyll-ink)]">
+        {product.name}
+      </h3>
+
+      <div class="mt-auto pt-1">
+        {product.npk ? (
+          <CompositionBar npk={product.npk} locale={locale} />
+        ) : chips.length ? (
+          <ul class="triad flex flex-wrap gap-x-3 gap-y-1 text-[0.6875rem] text-[var(--color-ink-2)]">
+            {chips.map((n) => (
+              <li>
+                <span class="text-[var(--color-ink-3)]">{n.label}</span>{' '}
+                <span class="font-medium text-[var(--color-ink)]" dir="ltr">{n.value}%</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="text-[0.6875rem] text-[var(--color-ink-3)]">{t('products.onRequest')}</p>
+        )}
+      </div>
+    </div>
+  </a>
+</article>

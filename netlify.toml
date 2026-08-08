@@ -1,0 +1,18 @@
+# Used when Netlify builds the site itself from a connected git repository.
+# A drag-and-drop or `netlify deploy --dir=dist` upload ignores this file and
+# uses the already-built dist/ instead — which is why the headers live in
+# public/_headers (copied into dist/) rather than here.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Astro 5 needs Node 20+. Built and tested on 22.
+  NODE_VERSION = "22"
+
+# No [[redirects]] blocks on purpose. The 281 permanent redirects for the old
+# WordPress URLs are generated into dist/_redirects by
+# scripts/generate-redirects.mjs, and Netlify picks that file up automatically.
+# Anything declared here would take precedence over it and silently shadow the
+# generated rules.

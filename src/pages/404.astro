@@ -1,0 +1,47 @@
+---
+/**
+ * Served for any unmatched URL, in both languages.
+ *
+ * This one stays outside `[...locale]/` on purpose: Astro only emits
+ * `dist/404.html` — the file Apache and Netlify look for — from a page at
+ * exactly `src/pages/404.astro`. A dynamic route would produce
+ * `dist/404/index.html`, which no host treats as an error document. Since a
+ * visitor can land here from either language, the page carries both.
+ */
+import Base from '~/layouts/Base.astro';
+import { products } from '~/lib/products';
+import { posts } from '~/lib/posts';
+import { ui } from '~/i18n/ui';
+---
+
+<Base
+  locale="en"
+  title="Page not found"
+  description="That page does not exist on smartland.com.eg."
+  indexable={false}
+>
+  <section class="surface-dark bg-[var(--color-silt)] text-[var(--color-limestone)]">
+    <div class="shell py-20 md:py-28">
+      <p class="eyebrow rise" style="--i:0">{ui.en['error.eyebrow']}</p>
+
+      <h1 class="display-lg rise mt-3 max-w-2xl" style="--i:1">{ui.en['error.title']}</h1>
+      <p class="lede rise mt-5 max-w-xl" style="--i:2">{ui.en['error.body']}</p>
+
+      <div class="rise mt-9 flex flex-wrap gap-3" style="--i:3">
+        <a href="/products/" class="btn btn-primary">{products.length} {ui.en['products.count']}</a>
+        <a href="/blog/" class="btn btn-outline">{posts.length} {ui.en['blog.notes']}</a>
+        <a href="/contact/" class="btn btn-outline">{ui.en['nav.contact']}</a>
+      </div>
+
+      <div class="rise mt-14 border-t border-[var(--color-line-dark)] pt-10" style="--i:4" dir="rtl" lang="ar">
+        <h2 class="display-md">{ui.ar['error.title']}</h2>
+        <p class="lede mt-4 max-w-xl">{ui.ar['error.body']}</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="/ar/products/" class="btn btn-primary">{ui.ar['nav.products']}</a>
+          <a href="/ar/blog/" class="btn btn-outline">{ui.ar['nav.blog']}</a>
+          <a href="/ar/contact/" class="btn btn-outline">{ui.ar['nav.contact']}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

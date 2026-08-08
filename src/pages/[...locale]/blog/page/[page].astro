@@ -1,0 +1,42 @@
+---
+/**
+ * Pages 2..n. Page 1 is `/blog/` itself.
+ *
+ * Astro allows only one rest parameter per route, and `[...locale]` already
+ * uses it — hence `/blog/page/2/` rather than `/blog/2/`.
+ */
+import Base from '~/layouts/Base.astro';
+import PageHeader from '~/components/PageHeader.astro';
+import BlogListing from '~/components/BlogListing.astro';
+import { getPosts, PAGE_SIZE } from '~/lib/posts';
+import { enabledLocales, defaultLocale, useTranslations } from '~/i18n/utils';
+import { getCopy } from '~/i18n/content';
+
+export function getStaticPaths() {
+  return enabledLocales.flatMap((locale) => {
+    const total = Math.ceil(getPosts(locale).length / PAGE_SIZE);
+    // Page 1 is served by index.astro, so start at 2.
+    return Array.from({ length: Math.max(0, total - 1) }, (_, i) => ({
+      params: { locale: locale === defaultLocale ? undefined : locale, page: String(i + 2) },
+      props: { locale, page: i + 2 },
+    }));
+  });
+}
+
+const { locale, page } = Astro.props;
+const t = useTranslations(locale);
+const c = getCopy(locale).blog;
+
+const posts = getPosts(locale);
+const lastPage = Math.ceil(posts.length / PAGE_SIZE);
+const slice = posts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+---
+
+<Base
+  locale={locale}
+  title={`${c.title} — ${t('blog.page')} ${page}`}
+  description={c.lede}
+>
+  <PageHeader eyebrow={`${t('blog.page')} ${page} ${t('blog.of')} ${lastPage}`} title={c.title} lede={c.lede} />
+  <BlogListing locale={locale} posts={slice} page={page} lastPage={lastPage} />
+</Base>

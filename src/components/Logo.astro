@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import logoDark from '~/assets/brand/smartland-logo.png';
+import logoLight from '~/assets/brand/smartland-logo-white.png';
+import { site } from '~/config/site';
+
+interface Props {
+  /** `light` is the white wordmark, for dark surfaces. */
+  variant?: 'dark' | 'light';
+  /** Rendered width in px; the source is 2224px wide so it stays crisp. */
+  width?: number;
+  class?: string;
+}
+
+const { variant = 'dark', width = 156, class: className = '' } = Astro.props;
+const src = variant === 'light' ? logoLight : logoDark;
+---
+
+<Image
+  src={src}
+  alt={site.legalName}
+  width={width}
+  height={Math.round((width * 380) / 2224)}
+  densities={[1, 2]}
+  loading="eager"
+  class:list={['block h-auto w-auto', className]}
+  style={`width:${width}px`}
+/>

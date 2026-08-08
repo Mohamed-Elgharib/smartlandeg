@@ -1,0 +1,288 @@
+---
+import Logo from './Logo.astro';
+import { nav, site } from '~/config/site';
+import { useTranslations, localizePath, stripLocale, enabledLocales, languages, type Locale } from '~/i18n/utils';
+
+interface Props {
+  locale: Locale;
+  /** `dark` lets the bar sit transparently over a dark hero until scrolled. */
+  theme?: 'light' | 'dark';
+  /**
+   * Where the language switcher should point, without a locale prefix.
+   * Defaults to the current page — overridden on the 404, whose path has no
+   * counterpart in any locale.
+   */
+  switcherPath?: string;
+}
+const { locale, theme = 'light', switcherPath } = Astro.props;
+
+const t = useTranslations(locale);
+const here = stripLocale(Astro.url.pathname);
+const switchTo = switcherPath ?? here;
+
+const isCurrent = (href: string) => here === href || (href !== '/' && here.startsWith(href));
+---
+
+<a href="#main" class="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-100">
+  {t('skip')}
+</a>
+
+<header id="site-header" class:list={['site-header', theme === 'dark' && 'site-header--over-dark']} data-theme={theme}>
+  <div class="shell flex h-16 items-center justify-between gap-6 md:h-20">
+    <a href={localizePath('/', locale)} class="shrink-0" aria-label={site.name}>
+      <Logo variant={theme === 'dark' ? 'light' : 'dark'} width={140} class="logo-mark" />
+    </a>
+
+    <nav class="hidden items-center gap-7 lg:flex" aria-label={t('nav.primary')}>
+      {nav.map((item) => (
+        <a
+          href={localizePath(item.href, locale)}
+          class="nav-link"
+          aria-current={isCurrent(item.href) ? 'page' : undefined}
+        >
+          {t(`nav.${item.key}` as 'nav.products')}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2 md:gap-3">
+      {enabledLocales.length > 1 && (
+        <div class="hidden items-center gap-1 sm:flex" role="group" aria-label={t('lang.label')}>
+          {enabledLocales.map((code) => (
+            <a
+              href={localizePath(switchTo, code)}
+              class:list={['lang-link', code === locale && 'lang-link--on']}
+              lang={code}
+              hreflang={code}
+              aria-current={code === locale ? 'true' : undefined}
+            >
+              {languages[code].short}
+            </a>
+          ))}
+        </div>
+      )}
+
+      <a href={localizePath('/contact/', locale)} class="btn btn-primary hidden md:inline-flex">
+        {t('nav.contact')}
+      </a>
+
+      <button
+        type="button"
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="sr-only">{t('nav.menu')}</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu surface-dark" hidden>
+    <nav class="shell flex flex-col gap-1 py-6" aria-label={t('nav.mobile')}>
+      {nav.map((item, i) => (
+        <a href={localizePath(item.href, locale)} class="mobile-link" style={`--i:${i}`}>
+          {t(`nav.${item.key}` as 'nav.products')}
+        </a>
+      ))}
+      <a href={localizePath('/contact/', locale)} class="mobile-link" style={`--i:${nav.length}`}>
+        {t('nav.contact')}
+      </a>
+
+      {enabledLocales.length > 1 && (
+        <div class="mt-4 flex gap-2 border-t border-[var(--color-line-dark)] pt-5">
+          {enabledLocales.map((code) => (
+            <a
+              href={localizePath(switchTo, code)}
+              class:list={['lang-link lang-link--dark', code === locale && 'lang-link--on']}
+              lang={code}
+              hreflang={code}
+            >
+              {languages[code].label}
+            </a>
+          ))}
+        </div>
+      )}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-limestone);
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-ink);
+    transition: background-color 0.35s var(--ease-out-soft), border-color 0.35s var(--ease-out-soft);
+  }
+
+  /* Over a dark hero the bar is invisible until the page scrolls. */
+  .site-header--over-dark {
+    background: transparent;
+    border-bottom-color: transparent;
+    color: var(--color-limestone);
+  }
+  .site-header--over-dark.is-stuck {
+    background: color-mix(in srgb, var(--color-silt-900) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom-color: var(--color-line-dark);
+  }
+
+  .logo-mark {
+    transition: opacity 0.2s var(--ease-out-soft);
+  }
+  a:hover > .logo-mark { opacity: 0.78; }
+
+  .nav-link {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0.72;
+    transition: opacity 0.2s var(--ease-out-soft);
+  }
+  .nav-link:hover { opacity: 1; }
+
+  /* Underline grows from the leading edge — which flips with the text direction. */
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 1px;
+    background: var(--color-chlorophyll);
+    transform: scaleX(0);
+    transform-origin: inline-start;
+    transition: transform 0.28s var(--ease-out-soft);
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current='page']::after { transform: scaleX(1); }
+  .nav-link[aria-current='page'] { opacity: 1; }
+
+  /* Arabic nav labels are not uppercase-able and need a little more room. */
+  :global([dir='rtl']) .nav-link {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .lang-link {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 0.25rem 0.45rem;
+    border-radius: 2px;
+    opacity: 0.5;
+    transition: opacity 0.2s var(--ease-out-soft), background-color 0.2s var(--ease-out-soft);
+  }
+  .lang-link:hover { opacity: 0.9; }
+  .lang-link--on {
+    opacity: 1;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    opacity: 0.6;
+    transition: opacity 0.2s var(--ease-out-soft);
+  }
+  .menu-toggle:hover { opacity: 1; }
+
+  /* This scoped rule outranks a utility class, so the desktop hide lives here
+     rather than as `lg:hidden` on the element — otherwise the button shows
+     alongside the full nav. */
+  @media (min-width: 1024px) {
+    .menu-toggle { display: none; }
+  }
+
+  .mobile-menu {
+    background: var(--color-silt-900);
+    color: var(--color-limestone);
+    border-top: 1px solid var(--color-line-dark);
+    overflow: hidden;
+  }
+  .mobile-menu[hidden] { display: none; }
+
+  .mobile-link {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 112;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    padding-block: 0.55rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-line-dark) 60%, transparent);
+    transition: color 0.2s var(--ease-out-soft);
+  }
+  .mobile-link:hover { color: var(--color-chlorophyll); }
+
+  :global([dir='rtl']) .mobile-link {
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+  }
+
+  /* Each row slides in behind the one above it when the panel opens. */
+  .mobile-menu[data-open] .mobile-link {
+    animation: menu-row 0.42s var(--ease-out-soft) backwards;
+    animation-delay: calc(var(--i) * 45ms);
+  }
+  @keyframes menu-row {
+    from { opacity: 0; transform: translateY(-10px); }
+  }
+
+  .lang-link--dark { border: 1px solid var(--color-line-dark); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu[data-open] .mobile-link { animation: none; }
+    .nav-link::after { transition: none; }
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+
+  if (header?.dataset.theme === 'dark') {
+    const sync = () => header.classList.toggle('is-stuck', window.scrollY > 24);
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+  }
+
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      menu.hidden = open;
+      if (open) menu.removeAttribute('data-open');
+      else menu.setAttribute('data-open', '');
+      // A dark panel needs the solid bar behind it, whatever the scroll position.
+      if (header?.dataset.theme === 'dark') header.classList.toggle('is-stuck', !open || window.scrollY > 24);
+    });
+
+    // Desktop breakpoint reclaims the nav; make sure the panel can't be stranded open.
+    matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+      if (e.matches) {
+        menu.hidden = true;
+        menu.removeAttribute('data-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>

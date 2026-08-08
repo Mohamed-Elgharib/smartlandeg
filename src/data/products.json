@@ -1,0 +1,1963 @@
+[
+  {
+    "name": "Acthio",
+    "slug": "acthio",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "It contains phosphorus, which provides essential energy, helping the plant withstand unfavorable environmental conditions such as frost and low temperatures.",
+      "It promotes root system and vegetative growth .",
+      "It helps increase flowering and fruit set.",
+      "It promotes chlorophyll synthesis due to its magnesium content .",
+      "It helps the plant recover from transplanting stress .",
+      "It provides the plant with its need for secondary nutrients (magnesium - sulfur).",
+      "Magnesium acts as a carrier for phosphorus within the plant, which of phosphorus metabolism and achieves maximising its benefits.",
+      "It contains specialised amino acids that help in flowering processes.",
+      "It treats symptoms of magnesium and phosphorus deficiency."
+    ],
+    "components": [
+      "Potassium: 5%",
+      "Magnesium: 4%",
+      "Sulfur: 5.3%"
+    ],
+    "nutrients": [
+      {
+        "label": "Potassium",
+        "value": 5
+      },
+      {
+        "label": "Magnesium",
+        "value": 4
+      },
+      {
+        "label": "Sulfur",
+        "value": 5.3
+      }
+    ],
+    "sections": [
+      {
+        "heading": "usage rate",
+        "items": [
+          "Irrigation: 3 liters/acre, treatment from the beginning of the set and during the fruit growth stages.",
+          "Foliar spray: 1 liter/acre, 3 treatments from the beginning of the set and during the fruit growth stages."
+        ]
+      }
+    ],
+    "image": "acthio.png",
+    "imageAlt": "Acthio packaging",
+    "legacyUrl": "https://smartland.com.eg/product/acthio/"
+  },
+  {
+    "name": "Acthio PHOS",
+    "slug": "acthio-phos",
+    "category": "Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "It contains phosphorus, which provides essential energy, helping the plant withstand unfavorable environmental conditions such as frost and low temperatures.",
+      "It promotes root system and vegetative growth .",
+      "It helps increase flowering and fruit set.",
+      "It promotes chlorophyll synthesis due to its magnesium content .",
+      "It helps the plant recover from transplanting stress .",
+      "It provides the plant with its need for secondary nutrients (magnesium - sulfur).",
+      "Magnesium acts as a carrier for phosphorus within the plant, which of phosphorus metabolism and achieves maximising its benefits.",
+      "It contains specialised amino acids that help in flowering processes.",
+      "It treats symptoms of magnesium and phosphorus deficiency."
+    ],
+    "components": [
+      "A completely water-soluble liquid fertiliser containing easily absorbed phosphorus, potassium, and magnesium.",
+      "Phosphorus: 45%",
+      "Potassium: 7%",
+      "Magnesium oxide: 2.7%",
+      "Zinc: 2.5%",
+      "Manganese: 0.25%"
+    ],
+    "nutrients": [
+      {
+        "label": "Phosphorus",
+        "value": 45
+      },
+      {
+        "label": "Potassium",
+        "value": 7
+      },
+      {
+        "label": "Magnesium oxide",
+        "value": 2.7
+      },
+      {
+        "label": "Zinc",
+        "value": 2.5
+      },
+      {
+        "label": "Manganese",
+        "value": 0.25
+      }
+    ],
+    "sections": [],
+    "image": "acthio-phos.jpg",
+    "imageAlt": "Acthio PHOS packaging",
+    "legacyUrl": "https://smartland.com.eg/product/acthio-phos-3/"
+  },
+  {
+    "name": "Aeris Super",
+    "slug": "aeris-super",
+    "category": "Powder Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Gluconate image with a high adhesive strength, easy to absorb and benefits from the largest amount of the element.",
+      "Important in the formation of chlorophyll.",
+      "Important in the process of photosynthesis.",
+      "Helps metabolize carbohydrates and protein.",
+      "Stimulates the growth of lateral branches.",
+      "Important in the processes of respiration in the plant.",
+      "Contains organic compounds that do the following:",
+      "Makes the plant resist stress caused by salinity and ROS.",
+      "Reduces stress caused by fungi, bacteria, viruses, and insects.",
+      "Stimulates the plant to produce defense compounds in tomatoes against Clavibacter michiganensis."
+    ],
+    "components": [
+      "Copper: 20%"
+    ],
+    "nutrients": [
+      {
+        "label": "Copper",
+        "value": 20
+      }
+    ],
+    "sections": [],
+    "image": "aeris-super.png",
+    "imageAlt": "Aeris Super packaging",
+    "legacyUrl": "https://smartland.com.eg/product/37572/"
+  },
+  {
+    "name": "Amans",
+    "slug": "amans",
+    "category": "Powder Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Stimulates vigorous root growth and root spread.",
+      "Raises the plant’s tolerance of stress — heat, cold and salinity.",
+      "Improves fruit size, colour and taste.",
+      "Increases fruit set and flower development.",
+      "Strengthens the plant’s natural immunity."
+    ],
+    "components": [
+      "Soluble potassium (K₂O): 18%",
+      "Source: potassium alginate",
+      "Natural seaweed extract, rich in auxins, cytokinins and betaine"
+    ],
+    "nutrients": [
+      {
+        "label": "Potassium (K₂O)",
+        "value": 18
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Application rate",
+        "items": [
+          "Used on all crops — vegetables, fruit, strategic crops and ornamentals.",
+          "Most effective through vegetative growth, flowering and fruit set.",
+          "Foliar spray: 100–200 g per 200 L of water.",
+          "Fertigation: 500–600 g per feddan.",
+          "Repeat according to growth stage and crop demand.",
+          "Spray during the cooler hours of the day.",
+          "Do not mix with mineral oils or sulphur.",
+          "Store away from heat, humidity and direct sunlight."
+        ]
+      }
+    ],
+    "image": "amans.jpg",
+    "imageAlt": "Amans packaging",
+    "legacyUrl": "https://smartland.com.eg/product/amans-2/"
+  },
+  {
+    "name": "ARENA",
+    "slug": "arena",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "This compound alleviates stress caused by salinity and adverse climatic conditions, particularly in cucumber, by increasing polyamine levels.",
+      "Reduces the effects of zinc deficiency, especially in soybeans.",
+      "Mitigates the effects of toxicity resulting from the absorption of heavy metals by stimulating antioxidants.",
+      "Regulates sulfur metabolism.",
+      "Increases the absorption of sulfate (SO ₄ ² ⁻ ) and nitrate (NO ₃⁻ ), which increases the concentration of glutamine and proline.",
+      "Improves photosynthetic efficiency by enhancing the components of the thylakoid membrane in rice under stress and drought conditions.",
+      "It works to enhance the efficiency of the plant’s natural immunity by stimulating the plant to increase the production of phenolic compounds and auxins , which boost the plant’s resistance to pathogens.",
+      "Activates the plant’s defense mechanism, acting as a secondary messenger in stimulating the SR response.",
+      "Reduces drought stress in mango.",
+      "Stimulates root growth under drought and salinity conditions by regulating antioxidant metabolism.",
+      "Improves the process of seed germination.",
+      "Mitigates DNA damage caused by UV exposure by reducing the accumulation of UV-induced CPDs and increasing the expression of the photolyase gene.",
+      "Increases the uptake of potassium, iron, zinc, and phosphorus.",
+      "Enhances tomato resistance to bacterial diseases.",
+      "Resists the brown planthopper in rice.",
+      "Increases dry biomass.",
+      "Regulates flowering in mango.",
+      "Contains salicylic acid."
+    ],
+    "components": [
+      "Potassium: 11%",
+      "Silicon: 22%"
+    ],
+    "nutrients": [
+      {
+        "label": "Potassium",
+        "value": 11
+      },
+      {
+        "label": "Silicon",
+        "value": 22
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Mixability",
+        "items": [
+          "Not compatible with most fertilisers and pesticides.",
+          "Please conduct a sample test before mixing."
+        ]
+      }
+    ],
+    "image": "arena.png",
+    "imageAlt": "ARENA packaging",
+    "legacyUrl": "https://smartland.com.eg/product/37966/"
+  },
+  {
+    "name": "Cordis Clara",
+    "slug": "cordis-clara",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "It provides the plant with its needs for potassium.",
+      "Potassium is essential for photosynthesis as it regulates the opening and closing of the stomata, thus regulating the entry of carbon dioxide.",
+      "Potassium stimulates the activity of enzymes inside the plant related to the different stages of growth.",
+      "Potassium is an essential element in the production of energy compounds like ATP.",
+      "It enters into the synthesis of protein and starches inside the plant.",
+      "Potassium plays a major role in regulating water within the plant ( osmoregulation ), thus protects the plant from drought and temperature fluctuations.",
+      "Potassium contributes to the formation of strong roots.",
+      "Helps with the ripening of fruits.",
+      "Increases the quality and size of fruits, especially in potatoes and mangoes.",
+      "Increases the leaf area, thus increasing the efficiency of photosynthesis which is reflected in the health of the plant.",
+      "Contains nitrates, formates, potassium citrates with many growth stimulants, and contains phosphorus."
+    ],
+    "components": [
+      "Potassium: 38%"
+    ],
+    "nutrients": [
+      {
+        "label": "Potassium",
+        "value": 38
+      }
+    ],
+    "sections": [],
+    "image": "cordis-clara.png",
+    "imageAlt": "Cordis Clara packaging",
+    "legacyUrl": "https://smartland.com.eg/product/cordis-clara/"
+  },
+  {
+    "name": "Cordis MG",
+    "slug": "cordis-mg",
+    "category": "Gel Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "It contains nitrogen and magnesium, which are important in the formation of chlorophyll which improves photosynthesis process.",
+      "The plant helps in the processes of root and vegetative growth.",
+      "The plant helps to build proteins, amino acids, enzymes and vitamins that support vital processes.",
+      "Helps in the process of cell division.",
+      "It contains organic compounds that increase the efficiency of the roots, which is reflected in increased absorption of elements and increasing vegetative growth.",
+      "Increases the production of lateral branches, especially flowerpots, which increases the number of flowers and fruits, increasing production.",
+      "Contains alcoholic sugars and many growth stimulants."
+    ],
+    "components": [
+      "Nitrogen: 10.3%",
+      "Magnesium: 5%",
+      "Magnesium oxide: 8.3% w/v"
+    ],
+    "nutrients": [
+      {
+        "label": "Nitrogen",
+        "value": 10.3
+      },
+      {
+        "label": "Magnesium",
+        "value": 5
+      },
+      {
+        "label": "Magnesium oxide",
+        "value": 8.3
+      }
+    ],
+    "sections": [],
+    "image": "cordis-mg.jpg",
+    "imageAlt": "Cordis MG packaging",
+    "legacyUrl": "https://smartland.com.eg/product/37542/"
+  },
+  {
+    "name": "Cordis Plus",
+    "slug": "cordis-plus",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "High potassium fertilizer sourced from high-purity potassium citrate.",
+      "It contains nitrogen, which gives the plant energy for growth and fruit production.",
+      "Increases chlorophyll, which provides the plant with food during photosynthesis, which is reflected in increased fruit production.",
+      "It increases the production of intracellular protoplasm, which is important in the growth and development of flowers, which contributes to the success of the fruit set process and the quality.",
+      "It provides the plant with potassium in an easily absorbed form.",
+      "It serves to increase the size of the fruits.",
+      "Improves the quality of fruits and their portability.",
+      "Increases the percentage of protein in crops such as: wheat, corn, and rice.",
+      "Increases the sugar percentage of fruits.",
+      "Protects the plant from drought and temperature changes."
+    ],
+    "components": [
+      "Nitrogen: 8%",
+      "Potassium 38%"
+    ],
+    "nutrients": [
+      {
+        "label": "Nitrogen",
+        "value": 8
+      }
+    ],
+    "sections": [],
+    "image": "cordis-plus.png",
+    "imageAlt": "Cordis Plus packaging",
+    "legacyUrl": "https://smartland.com.eg/product/cordis-plus/"
+  },
+  {
+    "name": "Cortices",
+    "slug": "cortices",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Supplies the plant with its potassium needs.",
+      "It is one of the finest and fastest sources of potassium absorb and move within the plant.",
+      "It is used at lower rates compared to other sources of potassium.",
+      "It helps to increase the delivery of other nutrients to the plant.",
+      "It helps to improve the properties of fruits and accelerates the process of their ripening.",
+      "It helps the plant to resist various stresses.",
+      "It helps improve the cell wall of the plant cell.",
+      "It controls the opening and closing of stomata in the leaves.",
+      "It improves the general properties of the crop and increases the sugar and carbohydrate content.",
+      "It helps in the process of scaling and coloring fruits because it contains proline acid."
+    ],
+    "components": [
+      "Potassium: 36%"
+    ],
+    "nutrients": [
+      {
+        "label": "Potassium",
+        "value": 36
+      }
+    ],
+    "sections": [],
+    "image": "cortices.png",
+    "imageAlt": "Cortices packaging",
+    "legacyUrl": "https://smartland.com.eg/product/cortices/"
+  },
+  {
+    "name": "CORTICES CU",
+    "slug": "cortices-cu",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [],
+    "components": [
+      "Copper (Cu): 5%",
+      "Chitosan: 2%",
+      "Application Rates",
+      "Foliar application: 1–2 liters per 200 liters of water",
+      "Fertigation / Injection: 4 liters per feddan"
+    ],
+    "nutrients": [
+      {
+        "label": "Copper (Cu)",
+        "value": 5
+      },
+      {
+        "label": "Chitosan",
+        "value": 2
+      }
+    ],
+    "sections": [],
+    "image": "cortices-cu.jpg",
+    "imageAlt": "CORTICES CU packaging",
+    "legacyUrl": "https://smartland.com.eg/product/39252/"
+  },
+  {
+    "name": "Cupi-Ditas",
+    "slug": "cupi-ditas",
+    "category": "Powder Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "It works to address the lack of calcium and boron in plants.",
+      "A unique and original formula to solve the problem of soil salinity.",
+      "Specialized compound for the treatment of salinity in the soil.",
+      "It works to loosen the soil granules and prevent the accumulation of harmful sodium in them. Revitalizes the roots.",
+      "Helps facilitate the absorption of other nutrients to the plant.",
+      "It loosens the cohesive soil and improves its physical properties.",
+      "It is rich in all the essential organic, biological and mineral substances of the plant.",
+      "It contains calcium and boron, which help expel salts in the soil.",
+      "Contains carboxylic acids and specialized amino acids to combat salt stress.",
+      "Contains many root stimulants.",
+      "It also contains potassium, zinc, manganese and salicylic acid."
+    ],
+    "components": [
+      "Boron: 5%",
+      "Calcium: 25%"
+    ],
+    "nutrients": [
+      {
+        "label": "Boron",
+        "value": 5
+      },
+      {
+        "label": "Calcium",
+        "value": 25
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Usage rate",
+        "items": [
+          "Half a kilogram per acre."
+        ]
+      }
+    ],
+    "image": "cupi-ditas.png",
+    "imageAlt": "Cupi-Ditas packaging",
+    "legacyUrl": "https://smartland.com.eg/product/cupi-ditas/"
+  },
+  {
+    "name": "Cupi-Ditas Citrus",
+    "slug": "cupi-ditas-citrus",
+    "category": "Powder Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [],
+    "components": [
+      "Calcium : 20%",
+      "Boron : 3%",
+      "Molybdenum : 0.2%",
+      "Magnesium : 2.5%",
+      "Potassium : 4.7%",
+      "Zinc : 2%",
+      "Contains alcoholic sugars",
+      "and specialized amino acids to relieve stress."
+    ],
+    "nutrients": [
+      {
+        "label": "Calcium",
+        "value": 20
+      },
+      {
+        "label": "Boron",
+        "value": 3
+      },
+      {
+        "label": "Molybdenum",
+        "value": 0.2
+      },
+      {
+        "label": "Magnesium",
+        "value": 2.5
+      },
+      {
+        "label": "Potassium",
+        "value": 4.7
+      },
+      {
+        "label": "Zinc",
+        "value": 2
+      }
+    ],
+    "sections": [],
+    "image": "cupi-ditas-citrus.png",
+    "imageAlt": "Cupi-Ditas Citrus packaging",
+    "legacyUrl": "https://smartland.com.eg/product/cupi-ditas-citrus/"
+  },
+  {
+    "name": "Cupi-Ditas Grapes",
+    "slug": "cupi-ditas-grapes",
+    "category": "Powder Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [],
+    "components": [
+      "Calcium: 18%",
+      "Boron: 0.2%",
+      "Molybdenum: 0.2%",
+      "Magnesium: 4%",
+      "Potassium: 6%",
+      "Zinc: 2%",
+      "Contains alcoholic sugars",
+      "and amino acids specialized to relieve stress."
+    ],
+    "nutrients": [
+      {
+        "label": "Calcium",
+        "value": 18
+      },
+      {
+        "label": "Boron",
+        "value": 0.2
+      },
+      {
+        "label": "Molybdenum",
+        "value": 0.2
+      },
+      {
+        "label": "Magnesium",
+        "value": 4
+      },
+      {
+        "label": "Potassium",
+        "value": 6
+      },
+      {
+        "label": "Zinc",
+        "value": 2
+      }
+    ],
+    "sections": [],
+    "image": "cupi-ditas-grapes.png",
+    "imageAlt": "Cupi-Ditas Grapes packaging",
+    "legacyUrl": "https://smartland.com.eg/product/cupi-ditas-grapes/"
+  },
+  {
+    "name": "DORE",
+    "slug": "dore",
+    "category": "Powder Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Improves the movement of carbohydrates and sugars within the plant.",
+      "Increases fruit firmness and improves colour and taste.",
+      "Raises the efficiency of photosynthesis.",
+      "Strengthens resistance to adverse conditions — heat, salinity and drought.",
+      "Rapidly absorbed through both leaves and roots."
+    ],
+    "components": [
+      "Soluble potassium (K₂O): 10%",
+      "Fulvic acids"
+    ],
+    "nutrients": [
+      {
+        "label": "Potassium (K₂O)",
+        "value": 10
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Application rate",
+        "items": [
+          "Suitable for all vegetable and fruit crops.",
+          "Drip irrigation: 1 kg per feddan.",
+          "Flood irrigation: 5 kg per feddan.",
+          "Applied at the critical stages to raise yield and crop quality."
+        ]
+      },
+      {
+        "heading": "Compatibility and storage",
+        "items": [
+          "Do not mix with strongly acidic or calcium-based fertilizers.",
+          "Run a jar test before mixing.",
+          "Store in tightly sealed containers in a cool, dry place."
+        ]
+      }
+    ],
+    "image": "dore.jpg",
+    "imageAlt": "DORE packaging",
+    "legacyUrl": "https://smartland.com.eg/product/dore-2/"
+  },
+  {
+    "name": "DURITIUM",
+    "slug": "duritium",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "A blend rich in calcium and boron — both essential to plant growth and to preventing a range of physiological disorders.",
+      "Calcium is structural to plant tissue: it strengthens that tissue and raises resistance to some bacterial and fungal diseases.",
+      "Boron binds calcium into the cell wall, which is why the two belong in one formulation.",
+      "Strengthens fruit set, improves fruit quality and raises sugar content.",
+      "Rich in the organic, biological and mineral components the plant needs.",
+      "Protects the plant against certain diseases.",
+      "Prevents blossom-end rot in tomato, pepper, melon, watermelon, courgette, cucumber and mango, and black heart in celery and cabbage.",
+      "Prevents leaf-margin scorch in lettuce, cabbage and cauliflower.",
+      "Prevents pitting and internal cavities in apple.",
+      "Prevents necrotic spotting in the pith of potato tubers and in beetroot.",
+      "Prevents hollow heart in potato tubers and failure of seed set.",
+      "Prevents the internal and external brown phenolic layer in apple fruit caused by boron deficiency.",
+      "Prevents “hen and chicken” in grapes, where a bunch sets a mix of oversized and undersized berries.",
+      "Rich in free amino acids."
+    ],
+    "components": [
+      "Calcium: 14%",
+      "Boron: 0.08%"
+    ],
+    "nutrients": [
+      {
+        "label": "Calcium",
+        "value": 14
+      },
+      {
+        "label": "Boron",
+        "value": 0.08
+      }
+    ],
+    "sections": [],
+    "image": "duritium.png",
+    "imageAlt": "DURITIUM packaging",
+    "legacyUrl": "https://smartland.com.eg/product/duritium/"
+  },
+  {
+    "name": "Eliquare",
+    "slug": "eliquare",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Improves the growth and length of roots, especially in citrus fruits.",
+      "Boron leads to the formation of a cell wall free of distortions and maintains the permeability of the plasma membrane.",
+      "It plays an important role in many vital processes such as the metabolism of sugars, carbohydrates and phenols.",
+      "Activates both enzymes and beneficial soil microbes.",
+      "Plays an essential role in the growth of pollen and the success of the pollination process, leading to the success of the contract process and increased production.",
+      "Stimulates the transfer of calcium within the plant.",
+      "Works with calcium to build a strong wall in the fruits."
+    ],
+    "components": [
+      "Boron: 15%"
+    ],
+    "nutrients": [
+      {
+        "label": "Boron",
+        "value": 15
+      }
+    ],
+    "sections": [],
+    "image": "eliquare.png",
+    "imageAlt": "Eliquare packaging",
+    "legacyUrl": "https://smartland.com.eg/product/eliquare/"
+  },
+  {
+    "name": "Eliquare Plus",
+    "slug": "eliquare-plus",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Increases chlorophyll content in leaves.",
+      "Contributes to the formation of strong roots.",
+      "Boron plays an essential role in the success of the pollination process, which is reflected in the contract and increased production.",
+      "Boron plays an important role in the metabolism of sugars and carbohydrates.",
+      "Boron increases plant’s absorption of potassium, phosphorus, iron, and zinc.",
+      "Boron raises the efficiency of the plant’s natural immunity by stimulating the production of phenoxins.",
+      "Boron plays an important role in the growth of pollen grains."
+    ],
+    "components": [
+      "Boron (as boronethanol): 14%",
+      "molybdenum: 0.75%"
+    ],
+    "nutrients": [
+      {
+        "label": "Boron (as boronethanol)",
+        "value": 14
+      },
+      {
+        "label": "molybdenum",
+        "value": 0.75
+      }
+    ],
+    "sections": [],
+    "image": "eliquare-plus.png",
+    "imageAlt": "Eliquare Plus packaging",
+    "legacyUrl": "https://smartland.com.eg/product/eliquare-plus/"
+  },
+  {
+    "name": "ETROWAJ",
+    "slug": "etrowaj",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "It improves the physical, chemical and biological properties of the soil, increasing moisture retention.",
+      "A unique formulationof plant nutrients, innovatively chelated onto natural materials .",
+      "Increases the plant’s ability to defend against pathogens.",
+      "mass and improves efficiency of the metabolic process within the leaves by increasing the efficiency of the photosynthesis process.",
+      "It significantly increases plant productivity and helps the plant overcome environmental stress.",
+      "Contains alginic acid, an important natural chelating substance that chelates elements.",
+      "Contains some specialized amino acids, magnesium, and 10% algae."
+    ],
+    "components": [
+      "Iron: 1%",
+      "Zinc: 1%",
+      "Manganese: 1%",
+      "Copper: 1.64%",
+      "Silicon: 0.3%"
+    ],
+    "nutrients": [
+      {
+        "label": "Iron",
+        "value": 1
+      },
+      {
+        "label": "Zinc",
+        "value": 1
+      },
+      {
+        "label": "Manganese",
+        "value": 1
+      },
+      {
+        "label": "Copper",
+        "value": 1.64
+      },
+      {
+        "label": "Silicon",
+        "value": 0.3
+      }
+    ],
+    "sections": [],
+    "image": "etrowaj.png",
+    "imageAlt": "ETROWAJ packaging",
+    "legacyUrl": "https://smartland.com.eg/product/etrowaj/"
+  },
+  {
+    "name": "ETROWAJ POWER",
+    "slug": "etrowaj-power",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "It contains boron and molybdenum, which helps in flowering processes.",
+      "Increases the plant’s ability to defend against pathogens.",
+      "It increases the vegetative system and improves the efficiency of metabolism inside the leaves by increasing the",
+      "efficiency of photosynthesis.",
+      "It helps the plant to overcome environmental stress conditions.",
+      "It contains many vitamins & additives against all kinds of plant stresses"
+    ],
+    "components": [
+      "Marine Algae: 15%",
+      "Magnesium: 2%",
+      "Natural Plant Extracts: 10%",
+      "Iron: 1%",
+      "Zinc: 1%",
+      "Manganese: 1%",
+      "Boron: 0.5%",
+      "Sulfur: 1.63%",
+      "Molybdenum: 0.5%",
+      "Specialized amino acids (proline, glycine, glutamic): 4%",
+      "salicylic acid"
+    ],
+    "nutrients": [
+      {
+        "label": "Marine Algae",
+        "value": 15
+      },
+      {
+        "label": "Magnesium",
+        "value": 2
+      },
+      {
+        "label": "Natural Plant Extracts",
+        "value": 10
+      },
+      {
+        "label": "Iron",
+        "value": 1
+      },
+      {
+        "label": "Zinc",
+        "value": 1
+      },
+      {
+        "label": "Manganese",
+        "value": 1
+      },
+      {
+        "label": "Boron",
+        "value": 0.5
+      },
+      {
+        "label": "Sulfur",
+        "value": 1.63
+      },
+      {
+        "label": "Molybdenum",
+        "value": 0.5
+      }
+    ],
+    "sections": [],
+    "image": "etrowaj-power.png",
+    "imageAlt": "ETROWAJ POWER packaging",
+    "legacyUrl": "https://smartland.com.eg/product/etrowaj-power/"
+  },
+  {
+    "name": "Fine Cleopatra",
+    "slug": "fine-cleopatra",
+    "category": "Super Phosphate",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Cleopatra superphosphate contains a high content of phosphorus, an essential nutrient that contributes to the growth and development of plants.",
+      "It Helps improve the quality and increase the quantity of the crop.",
+      "Promotes root growth, which increases the plant’s ability to absorb water and nutrients.",
+      "Cleopatra is easy to apply in fields and gardens.",
+      "It serves to increase yields and increase profits."
+    ],
+    "components": [
+      "phosphorus pentoxide: 15%",
+      "Mineral Calcium: 3.5%",
+      "Sulfur Metal: 2.5%"
+    ],
+    "nutrients": [
+      {
+        "label": "phosphorus pentoxide",
+        "value": 15
+      },
+      {
+        "label": "Mineral Calcium",
+        "value": 3.5
+      },
+      {
+        "label": "Sulfur Metal",
+        "value": 2.5
+      }
+    ],
+    "sections": [],
+    "image": "fine-cleopatra.png",
+    "imageAlt": "Fine Cleopatra packaging",
+    "legacyUrl": "https://smartland.com.eg/product/fine-cleopatra/"
+  },
+  {
+    "name": "Fine Knight",
+    "slug": "fine-knight",
+    "category": "Super Phosphate",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Fine monophosphate superphosphate contains a high percentage of phosphorus, an essential nutrient that contributes to plant growth and development.",
+      "It Helps improve the quality and increase the quantity of the crop.",
+      "Promotes root growth, which increases the plant’s ability to absorb water and nutrients.",
+      "The jockey is easy to apply in fields and gardens.",
+      "It serves to increase yields and increase profits."
+    ],
+    "components": [
+      "Phosphorus Pentoxide: 12.5%",
+      "Mineral Calcium: 3.5%",
+      "Sulfur Metal: 2.5%"
+    ],
+    "nutrients": [
+      {
+        "label": "Phosphorus Pentoxide",
+        "value": 12.5
+      },
+      {
+        "label": "Mineral Calcium",
+        "value": 3.5
+      },
+      {
+        "label": "Sulfur Metal",
+        "value": 2.5
+      }
+    ],
+    "sections": [],
+    "image": "fine-knight.png",
+    "imageAlt": "Fine Knight packaging",
+    "legacyUrl": "https://smartland.com.eg/product/fine-knight/"
+  },
+  {
+    "name": "Fixum",
+    "slug": "fixum",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Provides the plant with its need for boron and molybdenum in an easily absorbed form.",
+      "Boron plays a key role in the success of the pollination process, which is reflected in the setting and increased production.",
+      "Boron plays an important role in the metabolism of sugars and carbohydrates.",
+      "It acts as a cofactor in the process of nitrate reduction.",
+      "It treats some physiological diseases resulting from boron deficiency, such as: Hollow heart and brown heart in potatoes and sugar beets, and Empty seeds in sunflower and peanuts.",
+      "Boron plays an important role in the growth of pollen grains.",
+      "It contains phosphorus, which provides the plant with the energy needed to withstand unfavorable environmental conditions such as frost and low temperatures."
+    ],
+    "components": [
+      "Boron (as boronethanol): 1.8%",
+      "Molybdenum: 3.6%",
+      "Phosphorus: 10%"
+    ],
+    "nutrients": [
+      {
+        "label": "Boron (as boronethanol)",
+        "value": 1.8
+      },
+      {
+        "label": "Molybdenum",
+        "value": 3.6
+      },
+      {
+        "label": "Phosphorus",
+        "value": 10
+      }
+    ],
+    "sections": [],
+    "image": "fixum.png",
+    "imageAlt": "Fixum packaging",
+    "legacyUrl": "https://smartland.com.eg/product/fixum/"
+  },
+  {
+    "name": "Gelatan 10 - 40 - 5",
+    "slug": "gelatan-10-40-5",
+    "category": "Suspensions",
+    "line": "Fertilizers",
+    "npk": {
+      "n": 10,
+      "p": 40,
+      "k": 5
+    },
+    "features": [
+      "Phosphorus is important in cell division and the development of new tissues.",
+      "Supports successful flowering and fruit set.",
+      "Stimulates root growth, especially in the dormant phase.",
+      "It helps early ripening.",
+      "An essential element in the synthesis of energy Products (ATP) within the plant, which help in the success of biochemical processes that make the plant tolerate unfavorable environmental conditions such as frost and low temperatures.",
+      "Stimulates vegetative growth and rapid recovery from stress.",
+      "It contains many microelements."
+    ],
+    "components": [
+      "Nitrogen: W/v: 5%",
+      "Phosphorus: W/v: 40%",
+      "Potassium: W/v: 10%"
+    ],
+    "nutrients": [],
+    "sections": [],
+    "image": "gelatan-10-40-5.jpg",
+    "imageAlt": "Gelatan 10 - 40 - 5 packaging",
+    "legacyUrl": "https://smartland.com.eg/product/gelatan-10-40-5/"
+  },
+  {
+    "name": "Grainy Cleopatra",
+    "slug": "grainy-cleopatra",
+    "category": "Super Phosphate",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Grainy Cleopatra superphosphate contains a high percentage of phosphorus, an essential nutrient that contributes to the growth and development of plants.",
+      "It Helps improve the quality and increase the quantity of the crop.",
+      "Promotes root growth, which increases the plant’s ability to absorb water and nutrients.",
+      "Cleopatra is easy to apply in fields and gardens.",
+      "It helps increase yields and boosts profits."
+    ],
+    "components": [
+      "phosphorus pentoxide: 15%",
+      "Mineral Calcium: 3.5%",
+      "Sulfur Metal: 2.5%"
+    ],
+    "nutrients": [
+      {
+        "label": "phosphorus pentoxide",
+        "value": 15
+      },
+      {
+        "label": "Mineral Calcium",
+        "value": 3.5
+      },
+      {
+        "label": "Sulfur Metal",
+        "value": 2.5
+      }
+    ],
+    "sections": [],
+    "image": "grainy-cleopatra.png",
+    "imageAlt": "Grainy Cleopatra packaging",
+    "legacyUrl": "https://smartland.com.eg/product/grainy-cleopatra/"
+  },
+  {
+    "name": "Grainy Knight",
+    "slug": "grainy-knight",
+    "category": "Super Phosphate",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "The knight monophosphate superphosphate contains a high percentage of phosphorus, an essential nutrient that contributes to plant growth and development.",
+      "It Helps improve the quality and increase the quantity of the crop.",
+      "Promotes root growth, which increases the plant’s ability to absorb water and nutrients.",
+      "The jockey is easy to apply in fields and gardens.",
+      "It serves to increase yields and increase profits."
+    ],
+    "components": [
+      "Phosphorus Pentoxide: 12.5%",
+      "Mineral Calcium: 3.5%",
+      "Sulfur Metal: 2.5%"
+    ],
+    "nutrients": [
+      {
+        "label": "Phosphorus Pentoxide",
+        "value": 12.5
+      },
+      {
+        "label": "Mineral Calcium",
+        "value": 3.5
+      },
+      {
+        "label": "Sulfur Metal",
+        "value": 2.5
+      }
+    ],
+    "sections": [],
+    "image": "grainy-knight.png",
+    "imageAlt": "Grainy Knight packaging",
+    "legacyUrl": "https://smartland.com.eg/product/grainy-knight/"
+  },
+  {
+    "name": "JEWEL",
+    "slug": "jewel",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "A natural plant growth regulator derived from fatty alcohols.",
+      "Stimulates cell division and vegetative growth.",
+      "Raises photosynthetic efficiency and chlorophyll production.",
+      "Increases fruit set and improves fruit size and quality.",
+      "Helps the plant withstand environmental stress — heat, drought and salinity.",
+      "Safe for people, animals and the environment at the recommended dose."
+    ],
+    "components": [
+      "Inert carriers and balanced co-formulants."
+    ],
+    "nutrients": [],
+    "sections": [
+      {
+        "heading": "Application rate",
+        "items": [
+          "Used on all field crops, vegetables, fruit and cash crops.",
+          "Effective in early growth to trigger biological activity, and again at flowering and fruit set.",
+          "Foliar spray: 0.5–1 ml per litre of water.",
+          "With drip irrigation: 50–75 ml per feddan.",
+          "Repeat according to growth stage and crop demand.",
+          "Dissolve in a suitable volume of water and stir well.",
+          "Spray in early morning or late afternoon to avoid the heat of the sun."
+        ]
+      },
+      {
+        "heading": "Compatibility and storage",
+        "items": [
+          "Do not mix with mineral oils or with copper or sulphur compounds.",
+          "Run a jar test before combining with any other pesticide or fertilizer.",
+          "Keep out of reach of children and animals.",
+          "Store in a cool, dry place away from direct sunlight.",
+          "Keep in a tightly sealed container below 30 °C."
+        ]
+      }
+    ],
+    "image": "jewel.jpg",
+    "imageAlt": "JEWEL packaging",
+    "legacyUrl": "https://smartland.com.eg/product/jewel/"
+  },
+  {
+    "name": "Mirabelli 12 - 12 - 44",
+    "slug": "mirabelli-12-12-44",
+    "category": "Suspensions",
+    "line": "Fertilizers",
+    "npk": {
+      "n": 12,
+      "p": 12,
+      "k": 44
+    },
+    "features": [
+      "Increases the size and hardness of fruits.",
+      "Increases the Enhances sugar content in fruits.",
+      "Protects the plant from drought and temperature fluctuations.",
+      "Increases the production of polyamine, which is reflected in the increase in the size of the fruits.",
+      "Works on increasing cell division.",
+      "Works on increasing vegetative growth.",
+      "Contains phosphorus, which is necessary for the production of energy production.",
+      "Increases the protein content in wheat and rice."
+    ],
+    "components": [
+      "Nitrogen: W/v: 12%",
+      "Phosphorus: W/v: 12%",
+      "Potassium: W/v: 44%"
+    ],
+    "nutrients": [],
+    "sections": [],
+    "image": "mirabelli-12-12-44.jpg",
+    "imageAlt": "Mirabelli 12 - 12 - 44 packaging",
+    "legacyUrl": "https://smartland.com.eg/product/mirabelli-12-12-44/"
+  },
+  {
+    "name": "Mirabelli 24 - 24 - 24",
+    "slug": "mirabelli-24-24-24",
+    "category": "Suspensions",
+    "line": "Fertilizers",
+    "npk": {
+      "n": 24,
+      "p": 24,
+      "k": 24
+    },
+    "features": [
+      "Enhances vegetative growth and stimulate growth.",
+      "Supplies the plant with essential macroelements at all stages of growth.",
+      "Regulates the opening and closing of stomata.",
+      "It provides the plant with the necessary energyfor growth, which helps in flowering.",
+      "Promotes strong root formation and improves root absorption capacity.",
+      "Increases leaf surface area.",
+      "Important in the processes of respiration and DNA production.",
+      "It contains zinc and boron, which are important in the flowering and fruit set.",
+      "It contains auxins that push the plant to bloom and stabilize the nodes.",
+      "Stimulates the activity of certain enzymes related to different stages of growth."
+    ],
+    "components": [
+      "Nitrogen: W/v: 24%",
+      "P2O5 phosphorus: W/v: 24%",
+      "Potassium in K2O: W/v: 24%"
+    ],
+    "nutrients": [],
+    "sections": [],
+    "image": "mirabelli-24-24-24.jpg",
+    "imageAlt": "Mirabelli 24 - 24 - 24 packaging",
+    "legacyUrl": "https://smartland.com.eg/product/mirabelli-24-24-24/"
+  },
+  {
+    "name": "Mirum",
+    "slug": "mirum",
+    "category": "Gel Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Enhances fruit setting, improves fruit qualityand increases sugar content.",
+      "Rich in organic, biological and mineral substances essential for the plant.",
+      "Works on protecting the plant from certain diseases.",
+      "PreventsPreventsfloral tip rot in tomatoes, peppers, cantaloupe, watermelons, zucchini, cucumbers, mangoes, and from the blackheart in celery and cabbage.",
+      "Prevents of burning of leaf edges in lettuce, cabbage and cauliflower.",
+      "Prevents of scar or bitter pit in apples.",
+      "Prevents of the appearance of dead spots in the marrow area with potato tubers and beet roots.",
+      "Prevents of the appearance of a cava heart with potato tubers as well as failure of germination in the case of seeds.",
+      "Prevents of apple fruits from the formation of the inner and outer brown phenophilic layer resulting from boron deficiency.",
+      "Contains suspended substances to increase absorption.",
+      "It contains polyol sugars and many growth stimulants."
+    ],
+    "components": [
+      "Calcium (equals about 19% calcium oxide) (W/V): 14%",
+      "Boron (W/V): 0.2%"
+    ],
+    "nutrients": [
+      {
+        "label": "Calcium",
+        "value": 14
+      },
+      {
+        "label": "Boron",
+        "value": 0.2
+      }
+    ],
+    "sections": [],
+    "image": "mirum.png",
+    "imageAlt": "Mirum packaging",
+    "legacyUrl": "https://smartland.com.eg/product/mirum/"
+  },
+  {
+    "name": "NIGROMATE",
+    "slug": "nigromate",
+    "category": "Powder Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Water-soluble Potassium (K₂O): 10%.",
+      "High-purity natural humic and fulvic acids.",
+      "Improves soil structure and increases organic matter content.",
+      "Stimulates root formation and the development of root hairs.",
+      "Improves the efficiency of absorption of major and Improves.",
+      "Helps plants tolerate salinity and environmental stress.",
+      "Promotes balanced plant growth and increases productivity.",
+      "Used with all field crops, vegetables, fruits, and medicinal and aromatic plants.",
+      "Highly effective in sandy and poor soils to improve fertility.",
+      "Drip irrigation: 1 kg per feddan.",
+      "Flood irrigation: 5 kg per feddan.",
+      "Repeat application according to plant age and growth stage.",
+      "It is recommended to conduct a compatibility test before mixing with other pesticides or fertilizers.",
+      "Store in a cool, dry place away from direct sunlight.",
+      "Keep out of reach of children and animals."
+    ],
+    "components": [
+      "Soluble potassium (K₂O): 10%",
+      "High-purity natural humic and fulvic acids."
+    ],
+    "nutrients": [
+      {
+        "label": "Potassium (K₂O)",
+        "value": 10
+      }
+    ],
+    "sections": [],
+    "image": "nigromate.jpg",
+    "imageAlt": "NIGROMATE packaging",
+    "legacyUrl": "https://smartland.com.eg/product/39264/"
+  },
+  {
+    "name": "Nigromate Plus",
+    "slug": "nigromate-plus",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Provides the plant with its need of potassium.",
+      "Increases the quality and size of fruits.",
+      "Potassium is important in the process of photosynthesis as it regulates the opening and closing of stomata, thus regulating the entry of carbon dioxide.",
+      "Contains alcoholic sugars.",
+      "Potassium stimulates the activity of enzymes within the plant related to different stages of growth.",
+      "It enters into the synthesis of protein and starch inside the plant.",
+      "Potassium contributes to the formation of strong roots.",
+      "It helps in the ripenind of fruits.",
+      "Increases the leaf area, thus raising the efficiency of photosynthesis, which is reflected in plant health."
+    ],
+    "components": [
+      "Potassium (W/V): 15%"
+    ],
+    "nutrients": [
+      {
+        "label": "Potassium",
+        "value": 15
+      }
+    ],
+    "sections": [],
+    "image": "nigromate-plus.png",
+    "imageAlt": "Nigromate Plus packaging",
+    "legacyUrl": "https://smartland.com.eg/product/nigromate-plus/"
+  },
+  {
+    "name": "Nigromate Root",
+    "slug": "nigromate-root",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Contains phosphorus, essential for root growth and development.",
+      "Rich in amino acids which stimulate root growth",
+      "Enhancesplant growth during the beginning of vegetative growth.",
+      "Contains organic compoundsthat help alleviate plant stress and stimulate root system formation.",
+      "Helps in cell division and formation of strong roots.",
+      "Contributes to reducing the harmful effects of soil salinity and adjusting soil pH to facilitate absorption of nutrients.",
+      "Mixable with most fertilizers except potassium silicate",
+      "Please test before mixing"
+    ],
+    "components": [
+      "Phosphorus: 30%",
+      "Potassium: 10%",
+      "Zinc: 2%"
+    ],
+    "nutrients": [
+      {
+        "label": "Phosphorus",
+        "value": 30
+      },
+      {
+        "label": "Potassium",
+        "value": 10
+      },
+      {
+        "label": "Zinc",
+        "value": 2
+      }
+    ],
+    "sections": [],
+    "image": "nigromate-root.png",
+    "imageAlt": "Nigromate Root packaging",
+    "legacyUrl": "https://smartland.com.eg/product/nigromate-root/"
+  },
+  {
+    "name": "Portam 0 - 14 - 48",
+    "slug": "portam-0-14-48",
+    "category": "NPK",
+    "line": "Fertilizers",
+    "npk": {
+      "n": 0,
+      "p": 14,
+      "k": 48
+    },
+    "features": [
+      "Increases fruit size and firmness.",
+      "Enhances sugar content in fruits.",
+      "Boosts polyamine production, leading to larger fruit sizes.",
+      "Contains phosphorus essential for energy compound production.",
+      "Includes various additives that aid in the sizing process.",
+      "Potassium: 48%",
+      "Phosphorus: 14%",
+      "Injection: 2.5 kg per acre."
+    ],
+    "components": [],
+    "nutrients": [],
+    "sections": [],
+    "image": "portam-0-14-48.png",
+    "imageAlt": "Portam 0 - 14 - 48 packaging",
+    "legacyUrl": "https://smartland.com.eg/product/portam-0-14-48/"
+  },
+  {
+    "name": "Portam 10 - 50 - 10 + S",
+    "slug": "portam-10-50-10-s",
+    "category": "NPK",
+    "line": "Fertilizers",
+    "npk": {
+      "n": 10,
+      "p": 50,
+      "k": 10
+    },
+    "features": [
+      "Essential for cell division and new tissue development.",
+      "Supports successful flowering and fruit setting.",
+      "Stimulates root growth, especially during dormancy.",
+      "Promotes early maturation.",
+      "A key component in ATP energy compounds within plants, facilitating biochemical processes and enhancing resilience against harsh environmental conditions like frost and low temperatures.",
+      "Encourages vegetative growth and rapid stress recovery.",
+      "Contains additives that support flowering.",
+      "Enriched with zinc and boron.",
+      "Potassium: 10%",
+      "Phosphorus: 50%",
+      "Nitrogen: 10%",
+      "Injection: 2.5 kg per acre."
+    ],
+    "components": [],
+    "nutrients": [],
+    "sections": [],
+    "image": "portam-10-50-10-s.png",
+    "imageAlt": "Portam 10 - 50 - 10 + S packaging",
+    "legacyUrl": "https://smartland.com.eg/product/portam-10-50-10-s/"
+  },
+  {
+    "name": "Portam 10 - 52 - 10",
+    "slug": "portam-10-52-10",
+    "category": "NPK",
+    "line": "Fertilizers",
+    "npk": {
+      "n": 10,
+      "p": 52,
+      "k": 10
+    },
+    "features": [
+      "Phosphorus is important in cell division and the development of new tissues.",
+      "Helps in the success of flowering and knotting.",
+      "Stimulates root growth, especially in the dormant phase.",
+      "It helps early ripening.",
+      "An essential element in the synthesis of ATP energy Products within the plant, which help in the success of biochemical processes, making",
+      "the plant tolerate unfavorable environmental conditions such as frost and low temperatures.",
+      "Stimulates vegetative growth and rapid recovery from stress.",
+      "Contains additives that help in flowering processes",
+      "Contains zinc and boron."
+    ],
+    "components": [
+      "Potassium: 10%",
+      "Phosphorus: 52%",
+      "Nitrogen: 10%"
+    ],
+    "nutrients": [
+      {
+        "label": "Potassium",
+        "value": 10
+      },
+      {
+        "label": "Phosphorus",
+        "value": 52
+      },
+      {
+        "label": "Nitrogen",
+        "value": 10
+      }
+    ],
+    "sections": [],
+    "image": "portam-10-52-10.png",
+    "imageAlt": "Portam 10 - 52 - 10 packaging",
+    "legacyUrl": "https://smartland.com.eg/product/portam-10-52-10/"
+  },
+  {
+    "name": "Portam 14 - 5 - 40",
+    "slug": "portam-14-5-40",
+    "category": "NPK",
+    "line": "Fertilizers",
+    "npk": {
+      "n": 14,
+      "p": 5,
+      "k": 40
+    },
+    "features": [
+      "Increases the size and hardness of fruits.",
+      "Increases the sugar content of fruits.",
+      "Protects the plant from drought and temperature fluctuations.",
+      "Increases the production of polyamine, which is reflected in the increase in the size of fruits.",
+      "Works to increase cell division.",
+      "Works to increase vegetative growth.",
+      "Contains phosphorus, which is necessary for the production of energy Products.",
+      "Increases the protein content in wheat and rice."
+    ],
+    "components": [
+      "Potassium: 40%",
+      "Phosphorus: 5%",
+      "Nitrogen: 14%"
+    ],
+    "nutrients": [
+      {
+        "label": "Potassium",
+        "value": 40
+      },
+      {
+        "label": "Phosphorus",
+        "value": 5
+      },
+      {
+        "label": "Nitrogen",
+        "value": 14
+      }
+    ],
+    "sections": [],
+    "image": "portam-14-5-40.png",
+    "imageAlt": "Portam 14 - 5 - 40 packaging",
+    "legacyUrl": "https://smartland.com.eg/product/portam-14-5-40/"
+  },
+  {
+    "name": "Portam 17 - 44 - 0",
+    "slug": "portam-17-44-0",
+    "category": "NPK",
+    "line": "Fertilizers",
+    "npk": {
+      "n": 17,
+      "p": 44,
+      "k": 0
+    },
+    "features": [
+      "Phosphorus is important in cell division and the development of new tissues.",
+      "Helps in the success of flowering and knotting.",
+      "Stimulates root growth, especially in the dormant phase.",
+      "It helps early ripening.",
+      "An essential element in the synthesis of ATP energy Products within the plant, which helps in the success of biochemical processes that make the plant withstand unfavorable environmental conditions such as: frost and low temperatures.",
+      "Stimulates vegetative growth and rapid recovery from stress.",
+      "Contains additives that help in flowering processes",
+      "Contains zinc and boron."
+    ],
+    "components": [
+      "Potassium: 44%",
+      "Nitrogen: 17%"
+    ],
+    "nutrients": [
+      {
+        "label": "Potassium",
+        "value": 44
+      },
+      {
+        "label": "Nitrogen",
+        "value": 17
+      }
+    ],
+    "sections": [],
+    "image": "portam-17-44-0.png",
+    "imageAlt": "Portam 17 - 44 - 0 packaging",
+    "legacyUrl": "https://smartland.com.eg/product/portam-17-44-0/"
+  },
+  {
+    "name": "Portam 20 - 20 - 20",
+    "slug": "portam-20-20-20",
+    "category": "NPK",
+    "line": "Fertilizers",
+    "npk": {
+      "n": 20,
+      "p": 20,
+      "k": 20
+    },
+    "features": [
+      "Increase the vegetative total and stimulate growth.",
+      "Supplying the plant with macroelements at all different stages of growth.",
+      "Provides the plant with the energy necessary for growth that helps in flowering.",
+      "Helps with the formation of strong roots and increase the absorption capacity of the roots.",
+      "Contains microelements that help in vegetative growth processes."
+    ],
+    "components": [
+      "Potassium: 20%",
+      "Phosphorus: 20%",
+      "Nitrogen: 20%"
+    ],
+    "nutrients": [
+      {
+        "label": "Potassium",
+        "value": 20
+      },
+      {
+        "label": "Phosphorus",
+        "value": 20
+      },
+      {
+        "label": "Nitrogen",
+        "value": 20
+      }
+    ],
+    "sections": [],
+    "image": "portam-20-20-20.png",
+    "imageAlt": "Portam 20 - 20 - 20 packaging",
+    "legacyUrl": "https://smartland.com.eg/product/portam-20-20-20/"
+  },
+  {
+    "name": "Portam 6 - 6 - 42 + S",
+    "slug": "portam-6-6-42-s",
+    "category": "NPK",
+    "line": "Fertilizers",
+    "npk": {
+      "n": 6,
+      "p": 6,
+      "k": 42
+    },
+    "features": [
+      "Increases the size and hardness of fruits.",
+      "Increases the sugar content of fruits.",
+      "Increases the production of polyamine, which is reflected in the increase in the size of fruits.",
+      "It contains phosphorus, which is necessary for the production of energy Products.",
+      "Contains specialised additives that support fruit sizing."
+    ],
+    "components": [
+      "Potassium: 42%",
+      "Phosphorus: 6%",
+      "Nitrogen: 6%"
+    ],
+    "nutrients": [
+      {
+        "label": "Potassium",
+        "value": 42
+      },
+      {
+        "label": "Phosphorus",
+        "value": 6
+      },
+      {
+        "label": "Nitrogen",
+        "value": 6
+      }
+    ],
+    "sections": [],
+    "image": "portam-6-6-42-s.png",
+    "imageAlt": "Portam 6 - 6 - 42 + S packaging",
+    "legacyUrl": "https://smartland.com.eg/product/portam-6-6-42-s/"
+  },
+  {
+    "name": "Portam 8 - 0 - 32",
+    "slug": "portam-8-0-32",
+    "category": "NPK",
+    "line": "Fertilizers",
+    "npk": {
+      "n": 8,
+      "p": 0,
+      "k": 32
+    },
+    "features": [
+      "Increases fruit size and firmness.",
+      "Enhances sugar content in fruits.",
+      "Protects plants from drought and temperature fluctuations.",
+      "Boosts polyamine production, leading to larger fruit sizes.",
+      "Promotes cell division.",
+      "Enhances vegetative growth.",
+      "Increases protein content in wheat and rice.",
+      "Contains various additives that aid in the sizing process.",
+      "Phosphorus: 32%",
+      "Nitrogen: 8%",
+      "Foliar Spray: 1 kg per acre",
+      "Injection: 3-4 kg per acre"
+    ],
+    "components": [],
+    "nutrients": [],
+    "sections": [],
+    "image": "portam-8-0-32.png",
+    "imageAlt": "Portam 8 - 0 - 32 packaging",
+    "legacyUrl": "https://smartland.com.eg/product/portam-8-0-32/"
+  },
+  {
+    "name": "SALUTEM",
+    "slug": "salutem",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Acts as a dual source of phosphorus and potassium with easy and rapid absorption.",
+      "Helps stimulate the plant’s natural immunity against fungal diseases, particularly diseases of the root system.",
+      "Improves fruit size and quality (colour – taste – firmness).",
+      "Enhances growth efficiency and increases plant productivity.",
+      "Activates root growth and accelerates flowering and fruit set.",
+      "Enhances tolerance to environmental stresses and improves the efficiency of water and nutrient uptake."
+    ],
+    "components": [
+      "Phosphorus ( P2_O5 ): 15% (water-soluble).",
+      "Potassium ( K2O ): 26% (water soluble).",
+      "Source: Potassium phosphite."
+    ],
+    "nutrients": [
+      {
+        "label": "Potassium ( K2O )",
+        "value": 26
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Application Rate",
+        "items": [
+          "Suitable for: All field crops, vegetables, and fruits.",
+          "Foliar spray: … litres per 100 Liters of water.",
+          "Drip irrigation: … Liters per feddan."
+        ]
+      }
+    ],
+    "image": "salutem.jpg",
+    "imageAlt": "SALUTEM packaging",
+    "legacyUrl": "https://smartland.com.eg/product/39268/"
+  },
+  {
+    "name": "SCOBMENT",
+    "slug": "scobment",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Zinc: 7%.",
+      "Source: Zinc phosphite.",
+      "Three times faster absorption, as the presence of zinc in phosphite form allows quicker penetration of plant roots compared to traditional zinc forms.",
+      "Strong stimulation of root growth, as phosphite acts as a root biostimulant, providing the plant with stronger roots and leading to improved water and nutrient uptake.",
+      "Enhancement of the plant’s natural immunity, as phosphite has antifungal properties and helps reduce biotic stress.",
+      "Rapid correction of zinc deficiency symptoms such as small leaf size, weak apical growth, and plant stunting.",
+      "Excellent mixing compatibility, with a stable liquid formulation that can be mixed with most fertilizers, while avoiding mixing with concentrated calcium products.",
+      "Foliar spray: 1–2 Liters per 200 Litres of water.",
+      "Soil application: 2–3 Litres per feddan with irrigation water.",
+      "Repeat application every 10–14 days according to the condition."
+    ],
+    "components": [
+      "Zinc: 7%",
+      "Source: zinc phosphite"
+    ],
+    "nutrients": [
+      {
+        "label": "Zinc",
+        "value": 7
+      }
+    ],
+    "sections": [],
+    "image": "scobment.jpg",
+    "imageAlt": "SCOBMENT packaging",
+    "legacyUrl": "https://smartland.com.eg/product/scobment/"
+  },
+  {
+    "name": "Smart Lata",
+    "slug": "smart-lata",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Phosphoric acid is an important nutrient for plant growth and development. Here are some of the benefits of using phosphoric acid for plants:",
+      "Promote root growth: Phosphoric acid plays a crucial role in the development of plant roots and increases their activity, which increases the plant’s ability to absorb water and nutrients.",
+      "Promote plant bloom: Phosphoric acid helps stimulate flower formation and good development, increasing fruit and seed production.",
+      "Promote overall growth: Phosphorus plays a key role in photosynthesis and the conversion of solar energy into chemical energy, contributing to plant growth and development.",
+      "Promote plant health: Phosphoric acid enhances plant resistance to disease and environmental stress, which helps maintain plant health.",
+      "Increase productivity: By using phosphoric acid properly, fruit and crop production in general can be increased."
+    ],
+    "components": [
+      "Phosphorus: 60%",
+      "phosphoric acid: 85%"
+    ],
+    "nutrients": [
+      {
+        "label": "Phosphorus",
+        "value": 60
+      },
+      {
+        "label": "phosphoric acid",
+        "value": 85
+      }
+    ],
+    "sections": [],
+    "image": "smart-lata.png",
+    "imageAlt": "Smart Lata packaging",
+    "legacyUrl": "https://smartland.com.eg/product/smart-lata/"
+  },
+  {
+    "name": "Smart Tarbrem",
+    "slug": "smart-tarbrem",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "It contains nitrogen and magnesium, which are important in the formation of chlorophyll, which improves photosynthesis.",
+      "The plant helps in the processes of root and vegetative growth.",
+      "The plant helps to build proteins, amino acids, enzymes and vitamins that support vital processes.",
+      "Helps in the process of cell division.",
+      "It contains organic Products that raise the efficiency of the roots, which is reflected in increasing the absorption of elements and increasing vegetative growth.",
+      "It increases the production of lateral branches, especially flowerpots, which increases the number of flowers and fruits, increasing production.",
+      "It contains some additives that stimulate vegetative growth and improve the general condition of the plant."
+    ],
+    "components": [
+      "Nitrogen: 10%",
+      "Magnesium: 14.2%"
+    ],
+    "nutrients": [
+      {
+        "label": "Nitrogen",
+        "value": 10
+      },
+      {
+        "label": "Magnesium",
+        "value": 14.2
+      }
+    ],
+    "sections": [],
+    "image": "smart-tarbrem.png",
+    "imageAlt": "Smart Tarbrem packaging",
+    "legacyUrl": "https://smartland.com.eg/product/smart-tarbrem/"
+  },
+  {
+    "name": "SMARTFRUITS",
+    "slug": "smartfruits",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "This liquid fertilizer product is a complete formula specifically designed to meet the needs of plants during critical growth stages. It combines calcium, potassium, magnesium, and trace elements in highly available and absorbable forms.",
+      "It contributes to enhancing vegetative growth and flowering and improving fruit quality. It also helps strengthen plant tissues and increase plants’ resistance to environmental stresses such as water shortages or temperature changes, making it an ideal choice in modern fertilization programs.",
+      "It promotes healthy plant growth and improves flower and fruit formation.",
+      "It strengthens cell walls and increases fruit firmness and resistance to cracking and spoilage.",
+      "It helps improve coloration, increase sugar content, and market quality.",
+      "It increases photosynthetic efficiency and prevents symptoms of nutrient deficiency.",
+      "It increases plant resistance to harsh environmental conditions and stresses."
+    ],
+    "components": [
+      "Calcium: 14%",
+      "Potassium: 8%",
+      "Magnesium: 3%",
+      "Zinc: 1%",
+      "Boron: 15%",
+      "Nitrogen: 12%"
+    ],
+    "nutrients": [
+      {
+        "label": "Calcium",
+        "value": 14
+      },
+      {
+        "label": "Potassium",
+        "value": 8
+      },
+      {
+        "label": "Magnesium",
+        "value": 3
+      },
+      {
+        "label": "Zinc",
+        "value": 1
+      },
+      {
+        "label": "Boron",
+        "value": 15
+      },
+      {
+        "label": "Nitrogen",
+        "value": 12
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Directions for Use",
+        "items": [
+          "Foliar spray: At a rate of 1 liter per 200 liters of water, depending on the crop type and growth stage.",
+          "Soil fertilization via the irrigation network: At a rate of 2–3 liters per acre, repeated every 10–14 days.",
+          "It is recommended to conduct a test mix before use with any other products.",
+          "Please shake the bottle well before use."
+        ]
+      }
+    ],
+    "image": "smartfruits.jpg",
+    "imageAlt": "SMARTFRUITS packaging",
+    "legacyUrl": "https://smartland.com.eg/product/smartfruits/"
+  },
+  {
+    "name": "Solem",
+    "slug": "solem",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "This compound is easy to absorb due to its complexation with small molecular weight materials, facilitates penetration into the stomata and uptake by the plant .",
+      "It supplies the plant with essential trace elements to support most vital processes at various stages of plant growth.",
+      "It aids in the reducting of nitrates and sulfates.",
+      "It helps in the synthesis of chlorophyll, which increases the efficiency of photosynthesis.",
+      "It contributes to the formation of plant hormones .",
+      "It contributes to the production of energy within the plant through the formation of mitochondria.",
+      "It contains free amino acids and many specialized amino acids such as proline."
+    ],
+    "components": [
+      "Iron: 2%",
+      "Zinc: 2%",
+      "Manganese: 2%",
+      "Boron: 0.25%",
+      "Molybdenum: 0.15%",
+      "Sugar alcohol: 6%"
+    ],
+    "nutrients": [
+      {
+        "label": "Iron",
+        "value": 2
+      },
+      {
+        "label": "Zinc",
+        "value": 2
+      },
+      {
+        "label": "Manganese",
+        "value": 2
+      },
+      {
+        "label": "Boron",
+        "value": 0.25
+      },
+      {
+        "label": "Molybdenum",
+        "value": 0.15
+      },
+      {
+        "label": "Sugar alcohol",
+        "value": 6
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Mixability",
+        "items": [
+          "Mixable with most fertilizers and pesticides, except mineral oils.",
+          "Please conduct a sample test before mixing.",
+          "Liters per acre"
+        ]
+      }
+    ],
+    "image": "solem.png",
+    "imageAlt": "Solem packaging",
+    "legacyUrl": "https://smartland.com.eg/product/solem/"
+  },
+  {
+    "name": "Solem Power",
+    "slug": "solem-power",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "A unique and innovative formula designed to address the problem of soil salinity.",
+      "A specialised Product for correcting salinity in the soil.",
+      "It works to loosen the soil particles and prevent the accumulation of sodium harmful to the soil.",
+      "It helps Facilitates the absorption of essential nutrients by plants.",
+      "It loosens the cohesive soil and enhancing its physical properties.",
+      "Rich in organic, biological and mineral substances essential for the plant.",
+      "It contains calcium and boron, which help expel salts in the soil.",
+      "Contains carboxylic acids and specialised amino acids to combat salt stress.",
+      "Contains many root stimulants."
+    ],
+    "components": [
+      "Calcium : 10%",
+      "Boron : 0.1%"
+    ],
+    "nutrients": [
+      {
+        "label": "Calcium",
+        "value": 10
+      },
+      {
+        "label": "Boron",
+        "value": 0.1
+      }
+    ],
+    "sections": [],
+    "image": "solem-power.png",
+    "imageAlt": "Solem Power packaging",
+    "legacyUrl": "https://smartland.com.eg/product/solem-power/"
+  },
+  {
+    "name": "Tentorium",
+    "slug": "tentorium",
+    "category": "Liquid Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Increases the production of auxins and enhances auxin transport within the plant, which is reflected in increased growth .",
+      "Helps in the successful fruit setand thereby increases production.",
+      "Contains organic compounds that enhance the plant’s ability to withstand stress during flowering and fruit set.",
+      "Works to increase root growth.",
+      "Helps the plant resist drought.",
+      "Important in the metabolism of sugars and carbohydrates.",
+      "Raises the plant’s natural immunity.",
+      "Increases the growth and development of pollen grains and their germination on the stigmas.",
+      "Transports sugar molecules from one cell to another.",
+      "Contains sugar alcohols.",
+      "Zinc: 10%",
+      "Boron: 2.5%",
+      "It can be mixed with most compounds except mineral oils and potassium silicate.",
+      "Please conduct a sample test before mixing.",
+      "1 - 1.5 cm³ / liter of water."
+    ],
+    "components": [
+      "Zinc: 10%",
+      "Boron: 2.5%"
+    ],
+    "nutrients": [
+      {
+        "label": "Zinc",
+        "value": 10
+      },
+      {
+        "label": "Boron",
+        "value": 2.5
+      }
+    ],
+    "sections": [],
+    "image": "tentorium.png",
+    "imageAlt": "Tentorium packaging",
+    "legacyUrl": "https://smartland.com.eg/product/tentorium/"
+  },
+  {
+    "name": "Tentorium Potassium",
+    "slug": "tentorium-potassium",
+    "category": "Fertilizers",
+    "line": "Fertilizers",
+    "npk": null,
+    "features": [
+      "Provides the plant with its potassium needs.",
+      "One of the finest and fastest sources of potassium absorption and movement within the plant.",
+      "Highly soluble in water.",
+      "The salinity rate in the soil does not increase.",
+      "It contains various amino acids that help in the rapid absorption of elements.",
+      "Helps improve the cell walls of the plant cell.",
+      "It helps to increase the delivery of other nutrients to the plant.",
+      "It helps to improve the properties of fruits and accelerates the process of fruit ripening.",
+      "It helps the plant to resist various stresses, especially the increase in irrigation water.",
+      "Improves the general properties of the crop and increases the sugar and carbohydrates percentage.",
+      "Helps in the process of scaling and coloring fruits because it contains proline acid.",
+      "It enters in to the construction of carbohydrates and fats in fruits, and also has a role in transpiration process."
+    ],
+    "components": [
+      "Potassium: 43%",
+      "Amino Acids: 17%"
+    ],
+    "nutrients": [
+      {
+        "label": "Potassium",
+        "value": 43
+      },
+      {
+        "label": "Amino Acids",
+        "value": 17
+      }
+    ],
+    "sections": [],
+    "image": "tentorium-potassium.jpg",
+    "imageAlt": "Tentorium Potassium packaging",
+    "legacyUrl": "https://smartland.com.eg/product/tentorium-potassium/"
+  }
+]

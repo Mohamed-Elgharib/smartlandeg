@@ -1,0 +1,85 @@
+---
+import Base from '~/layouts/Base.astro';
+import PageHeader from '~/components/PageHeader.astro';
+import ContactForm from '~/components/ContactForm.astro';
+import { site } from '~/config/site';
+import { localeParams, useTranslations } from '~/i18n/utils';
+import { getCopy } from '~/i18n/content';
+
+export const getStaticPaths = localeParams;
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const c = getCopy(locale).contact;
+---
+
+<Base locale={locale} title={c.title} description={c.lede}>
+  <PageHeader eyebrow={c.eyebrow} title={c.title} lede={c.lede} />
+
+  <section class="band">
+    <div class="shell grid gap-14 lg:grid-cols-12">
+      <div class="reveal lg:col-span-7">
+        <h2 class="display-md">{t('form.enquiry')}</h2>
+        <div class="mt-7">
+          <ContactForm locale={locale} />
+        </div>
+      </div>
+
+      <div class="reveal lg:col-span-4 lg:col-start-9" data-delay="120">
+        <h2 class="eyebrow">{t('contact.direct')}</h2>
+        <ul class="mt-4 space-y-3">
+          {site.phones.map((phone) => (
+            <li>
+              <a href={phone.href} class="group flex items-baseline justify-between gap-4 border-b border-[var(--color-line)] pb-3">
+                <span class="text-sm text-[var(--color-ink-3)]">
+                  {t(`location.${phone.label.toLowerCase()}` as 'location.office')}
+                </span>
+                <span class="triad text-[var(--color-ink)] group-hover:underline group-hover:underline-offset-4" dir="ltr">
+                  {phone.number}
+                </span>
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href={`mailto:${site.email}`} class="group flex items-baseline justify-between gap-4 border-b border-[var(--color-line)] pb-3">
+              <span class="text-sm text-[var(--color-ink-3)]">{t('form.email')}</span>
+              <span class="text-[var(--color-ink)] group-hover:underline group-hover:underline-offset-4" dir="ltr">
+                {site.email}
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <h2 class="eyebrow mt-10">{t('contact.find')}</h2>
+        <div class="mt-4 space-y-6">
+          {site.locations.map((location) => (
+            <address class="not-italic">
+              <span class="triad block text-[0.6875rem] tracking-[0.12em] text-[var(--color-ink-3)] uppercase">
+                {t(`location.${location.label.toLowerCase()}` as 'location.factory')}
+              </span>
+              <span class="mt-1.5 block text-[var(--color-ink-2)]">
+                {(locale === 'ar' ? location.linesAr : location.lines).map((line) => <span class="block">{line}</span>)}
+              </span>
+            </address>
+          ))}
+        </div>
+
+        <h2 class="eyebrow mt-10">{t('contact.follow')}</h2>
+        <ul class="mt-4 flex gap-4">
+          {site.social.map((social) => (
+            <li>
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm text-[var(--color-nile)] underline underline-offset-4"
+              >
+                {social.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

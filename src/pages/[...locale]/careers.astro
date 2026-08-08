@@ -1,0 +1,54 @@
+---
+import Base from '~/layouts/Base.astro';
+import PageHeader from '~/components/PageHeader.astro';
+import { site } from '~/config/site';
+import { localeParams } from '~/i18n/utils';
+import { getCopy } from '~/i18n/content';
+
+export const getStaticPaths = localeParams;
+
+const { locale } = Astro.props;
+const c = getCopy(locale).careers;
+---
+
+<Base locale={locale} title={c.title} description={c.lede}>
+  <PageHeader eyebrow={c.eyebrow} title={c.title} lede={c.lede} />
+
+  <section class="band">
+    <div class="shell grid gap-12 lg:grid-cols-12">
+      <div class="reveal reveal-inline lg:col-span-4">
+        <p class="eyebrow">{c.areasEyebrow}</p>
+        <h2 class="display-lg mt-3">{c.areasHeading}</h2>
+        <p class="mt-5 text-[var(--color-ink-2)]">{c.areasBody}</p>
+      </div>
+
+      <ul class="lg:col-span-7 lg:col-start-6">
+        {c.areas.map((area, i) => (
+          <li class="reveal border-t border-[var(--color-line)] py-5 last:border-b" data-delay={i * 80}>
+            <h3 class="display-md">{area.name}</h3>
+            <p class="mt-1.5 text-sm text-[var(--color-ink-2)]">{area.note}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="surface-dark band-tight bg-[var(--color-silt)] text-[var(--color-limestone)]">
+    <div class="shell grid gap-10 lg:grid-cols-12">
+      <div class="reveal reveal-inline lg:col-span-5">
+        <p class="eyebrow">{c.applyEyebrow}</p>
+        <h2 class="display-lg mt-3">{c.applyHeading}</h2>
+      </div>
+      <div class="reveal lg:col-span-6 lg:col-start-7" data-delay="90">
+        <p class="lede">{c.applyBody}</p>
+        <a
+          href={`mailto:${site.email}?subject=${encodeURIComponent('Application — Smart Land')}`}
+          class="btn btn-primary mt-7"
+        >
+          {c.applyCta}
+        </a>
+        <p class="triad mt-4 text-xs text-[#7b9086]" dir="ltr">{site.email}</p>
+      </div>
+    </div>
+  </section>
+</Base>

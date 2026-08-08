@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import Base from '~/layouts/Base.astro';
+import { getPosts, relatedPosts, formatDate, postImage } from '~/lib/posts';
+import { site } from '~/config/site';
+import { enabledLocales, defaultLocale, useTranslations, localizePath } from '~/i18n/utils';
+
+export function getStaticPaths() {
+  return enabledLocales.flatMap((locale) =>
+    getPosts(locale).map((post) => ({
+      params: { locale: locale === defaultLocale ? undefined : locale, slug: post.slug },
+      props: { locale, post },
+    })),
+  );
+}
+
+const { locale, post } = Astro.props;
+const t = useTranslations(locale);
+
+const img = postImage(post);
+const related = relatedPosts(post, locale);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.title,
+  datePublished: post.date,
+  description: post.excerpt,
+  inLanguage: post.untranslated ? 'en' : locale,
+  author: { '@type': 'Organization', name: site.legalName },
+  publisher: { '@type': 'Organization', name: site.legalName },
+  mainEntityOfPage: new URL(localizePath(`/blog/${post.slug}/`, locale), site.url).href,
+};
+---
+
+<Base locale={locale} title={post.title} description={post.excerpt.slice(0, 300)} schema={schema}>
+  <article>
+    <header class="surface-dark bg-[var(--color-silt)] text-[var(--color-limestone)]">
+      <div class="shell py-12 md:py-16">
+        <a
+          href={localizePath('/blog/', locale)}
+          class="rise inline-flex items-center gap-2 text-xs text-[#8ba296] transition-colors hover:text-[var(--color-chlorophyll)]"
+          style="--i:0"
+        >
+          <span aria-hidden="true" class="rtl:-scale-x-100">←</span> {t('blog.back')}
+        </a>
+        <p class="eyebrow rise mt-7" style="--i:1">
+          <time datetime={post.date}>{formatDate(post.date, locale)}</time> · {post.readingMinutes} {t('blog.readingTime')}
+        </p>
+        <h1 class="display-lg rise mt-3 max-w-4xl" style="--i:2">{post.title}</h1>
+      </div>
+    </header>
+
+    {img && (
+      <div class="shell -mt-2">
+        <div class="rise aspect-16/9 overflow-hidden rounded-xs bg-[#e7e9e3]" style="--i:2.5">
+          <Image
+            src={img}
+            alt={post.imageAlt}
+            widths={[800, 1200, 1600]}
+            sizes="(min-width: 1280px) 76rem, 96vw"
+            class="h-full w-full object-cover"
+            loading="eager"
+          />
+        </div>
+      </div>
+    )}
+
+    <div class="band-tight">
+      <div class="shell">
+        <div class="mx-auto max-w-[46rem]">
+          {/* This locale has no translation for this post, so English is shown.
+              Say so rather than letting it look like a rendering bug. */}
+          {post.untranslated && (
+            <p
+              class="mb-8 border-s-2 border-[var(--color-chlorophyll)] bg-[#e9ece4] p-4 text-sm text-[var(--color-ink-2)]"
+              lang={locale}
+            >
+              {t('blog.untranslated')}
+            </p>
+          )}
+
+          <div class="article" lang={post.untranslated ? 'en' : locale} dir={post.untranslated ? 'ltr' : undefined} set:html={post.html} />
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="band-tight border-t border-[var(--color-line)]">
+      <div class="shell">
+        <h2 class="display-md reveal">{t('blog.keepReading')}</h2>
+        <ul class="mt-6 grid gap-8 md:grid-cols-3">
+          {related.map((r, i) => (
+            <li class="reveal" data-delay={i * 90}>
+              <a href={localizePath(`/blog/${r.slug}/`, locale)} class="group block">
+                <p class="triad text-[0.6875rem] text-[var(--color-ink-3)]">{formatDate(r.date, locale)}</p>
+                <h3 class="display-md mt-2 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
+                  {r.title}
+                </h3>
+                <p class="mt-2 line-clamp-2 text-sm text-[var(--color-ink-2)]">{r.excerpt}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>

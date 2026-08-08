@@ -1,0 +1,97 @@
+---
+import Logo from './Logo.astro';
+import { site, nav } from '~/config/site';
+import { getCategories } from '~/lib/products';
+import { useTranslations, localizePath, type Locale } from '~/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const t = useTranslations(locale);
+const categories = getCategories(locale);
+const year = new Date().getFullYear();
+---
+
+<footer class="surface-dark bg-[var(--color-silt-900)] text-[#c3d1c9]">
+  <div class="shell grid gap-12 py-16 md:grid-cols-12 md:py-20">
+    <div class="md:col-span-4">
+      <Logo variant="light" width={150} />
+      <p class="mt-5 max-w-xs text-sm leading-relaxed">
+        {site.legalName}. {t('footer.blurb')} {site.founded}.
+      </p>
+      <p class="eyebrow mt-5">{t('site.tagline')}</p>
+    </div>
+
+    <nav class="md:col-span-3" aria-label={t('nav.range')}>
+      <h2 class="eyebrow">{t('nav.range')}</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {categories.slice(0, 6).map((c) => (
+          <li>
+            <a href={`${localizePath('/products/', locale)}?category=${encodeURIComponent(c.name)}`} class="footer-link">
+              {c.label}
+              <span class="triad ms-1.5 text-xs text-[#7b9086]">{c.count}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav class="md:col-span-2" aria-label={t('nav.company')}>
+      <h2 class="eyebrow">{t('nav.company')}</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {nav.map((item) => (
+          <li>
+            <a href={localizePath(item.href, locale)} class="footer-link">
+              {t(`nav.${item.key}` as 'nav.products')}
+            </a>
+          </li>
+        ))}
+        <li><a href={localizePath('/contact/', locale)} class="footer-link">{t('nav.contact')}</a></li>
+      </ul>
+    </nav>
+
+    <div class="md:col-span-3">
+      <h2 class="eyebrow">{t('nav.contact')}</h2>
+      <address class="mt-4 space-y-4 text-sm not-italic">
+        {site.locations.map((loc) => (
+          <div>
+            <span class="triad block text-[0.6875rem] tracking-[0.12em] text-[#7b9086] uppercase">
+              {t(`location.${loc.label.toLowerCase()}` as 'location.factory')}
+            </span>
+            {(locale === 'ar' ? loc.linesAr : loc.lines).map((line) => <span class="block">{line}</span>)}
+          </div>
+        ))}
+        <div class="space-y-1 pt-1">
+          {site.phones.map((p) => (
+            <a href={p.href} class="footer-link triad block" dir="ltr">{p.number}</a>
+          ))}
+          <a href={`mailto:${site.email}`} class="footer-link block break-all" dir="ltr">{site.email}</a>
+        </div>
+      </address>
+
+      <ul class="mt-5 flex gap-3">
+        {site.social.map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener noreferrer" class="footer-link text-xs">{s.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-[var(--color-line-dark)]">
+    <div class="shell flex flex-col gap-2 py-5 text-xs text-[#7b9086] sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {site.legalName}. {t('footer.rights')}</p>
+      <p class="triad">{t('footer.est')}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-link {
+    transition: color 0.18s var(--ease-out-soft);
+  }
+  .footer-link:hover { color: var(--color-chlorophyll); }
+</style>
