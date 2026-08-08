@@ -1,8 +1,29 @@
 import { ui, languages, defaultLocale, enabledLocales, type Locale, type UIKey } from './ui';
 
+/**
+ * The deployment's base path, without a trailing slash: '' on Netlify, where
+ * the site is at the root, '/website' on a GitHub Pages project site.
+ *
+ * Astro rewrites the asset URLs it generates itself, but not hrefs written by
+ * hand — so every internal link goes through `withBase()`.
+ */
+const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+/** Prefixes a root-relative path with the deployment base. */
+export function withBase(path: string): string {
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  return `${BASE}${clean}`;
+}
+
+/** Removes the base again, so path logic can work in site-relative terms. */
+export function stripBase(pathname: string): string {
+  if (!BASE || !pathname.startsWith(BASE)) return pathname;
+  return pathname.slice(BASE.length) || '/';
+}
+
 /** `/ar/products/` -> `ar`; anything unprefixed is the default locale. */
 export function getLocale(url: URL): Locale {
-  const [, first] = url.pathname.split('/');
+  const [, first] = stripBase(url.pathname).split('/');
   return first in languages ? (first as Locale) : defaultLocale;
 }
 
@@ -20,13 +41,17 @@ export function useTranslations(locale: Locale) {
 /** Prefixes a root-relative path with the locale, except for the default. */
 export function localizePath(path: string, locale: Locale): string {
   const clean = path.startsWith('/') ? path : `/${path}`;
-  return locale === defaultLocale ? clean : `/${locale}${clean}`;
+  return withBase(locale === defaultLocale ? clean : `/${locale}${clean}`);
 }
 
-/** Strips the locale prefix, so the switcher can stay on the current page. */
+/**
+ * Strips the locale prefix, so the switcher can stay on the current page.
+ * Base-aware: the pathname it receives at runtime carries the base, but the
+ * result is site-relative because `localizePath` puts the base back on.
+ */
 export function stripLocale(pathname: string): string {
-  const [, first, ...rest] = pathname.split('/');
-  return first in languages ? `/${rest.join('/')}` : pathname;
+  const [, first, ...rest] = stripBase(pathname).split('/');
+  return first in languages ? `/${rest.join('/')}` : stripBase(pathname);
 }
 
 export function dirFor(locale: Locale): 'ltr' | 'rtl' {
