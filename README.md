@@ -174,18 +174,39 @@ URL in both languages — each product, each blog post, the old English page pat
 
 ## The contact form
 
-A static site can't send email. Open `src/config/site.ts` and set:
+A static site can't send email, so delivery is handed off. The form tries three
+things in order, configured in `src/config/site.ts`:
 
-```ts
-formEndpoint: 'https://formspree.io/f/XXXXXXX',
-```
+1. **`formEndpoint`** — a third-party handler (Formspree, Web3Forms, your host).
+   Takes precedence when set. Receives JSON at its own URL.
+2. **`netlifyForm`** — currently `'contact'`. Netlify Forms, which is what the site
+   uses today. Submissions post urlencoded back to the page path.
+3. **Neither** — opens the visitor's mail client with everything they typed,
+   addressed to `email`. Never a dead end.
 
-Any service that accepts a JSON POST works — Formspree, Web3Forms, or your host's form
-handler.
+### How the Netlify path is wired
 
-**Until you set it, the form still works**: it opens the visitor's mail client with
-everything they typed, addressed to `info@smartland.com.eg`. Nothing is lost, but
-setting a real endpoint is better.
+Netlify's build bot scans the **deployed HTML**, so the form carries `name`,
+`data-netlify` and `data-netlify-honeypot` in the static output, plus a hidden
+`form-name` input that a JS-submitted form has to send in its own payload. Break any
+of those and detection silently stops — the form will appear to work and post into
+nothing.
+
+Two things live in Netlify's settings rather than in this repo:
+
+- **Form detection must be enabled.** New Netlify sites ship with
+  `processing_settings.ignore_html_forms: true`, which makes correct markup produce
+  zero detected forms. It is off for this site. Detection runs at deploy time, so
+  enabling it only takes effect on the **next** build.
+- **The email notification** to `info@smartland.com.eg` is a site hook
+  (`type: email`, `event: submission_created`), not a repo setting.
+
+Submissions are also kept in the Netlify dashboard under **Forms**. The free tier
+covers 100 per month; past that Netlify stops accepting them, so if enquiry volume
+ever climbs, move to `formEndpoint` and a paid handler.
+
+The honeypot field (`website`) is declared to Netlify as well as checked client-side,
+so both spam filters agree on which field is the trap.
 
 ---
 
@@ -273,4 +294,6 @@ Two rules hold the whole system together:
    more than any other single change. This is the largest remaining gap, and it needs a
    camera — nothing in the code can fix it.
 
-9. **Set the form endpoint** (see above).
+9. **Test the contact form once DNS moves.** It is wired to Netlify Forms and the
+   notification to `info@smartland.com.eg` is configured, but no submission has been
+   sent through it yet — send one and confirm the mail arrives.
