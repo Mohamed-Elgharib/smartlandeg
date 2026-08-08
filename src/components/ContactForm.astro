@@ -17,7 +17,20 @@ const fields = [
 ] as const;
 ---
 
-<form id="contact-form" class="grid gap-5 sm:grid-cols-2" novalidate>
+{/* `name` + `data-netlify` are what Netlify's build bot scans the deployed HTML
+    for; without them in the static output there is no handler to post to. The
+    honeypot below is declared to Netlify too, so its spam filter and ours agree
+    on which field is the trap. */}
+<form
+  id="contact-form"
+  class="grid gap-5 sm:grid-cols-2"
+  novalidate
+  method="POST"
+  name={site.netlifyForm || undefined}
+  data-netlify={site.netlifyForm ? 'true' : undefined}
+  data-netlify-honeypot={site.netlifyForm ? 'website' : undefined}
+>
+  {site.netlifyForm && <input type="hidden" name="form-name" value={site.netlifyForm} />}
   {fields.map((field) => (
     <p class={field.span}>
       <label for={field.name} class="field-label">
@@ -99,6 +112,7 @@ const fields = [
   is:inline
   define:vars={{
     endpoint: site.formEndpoint,
+    netlifyForm: site.netlifyForm,
     mailto: site.email,
     strings: {
       sending: t('form.sending'),
@@ -144,10 +158,13 @@ const fields = [
 
     const data = Object.fromEntries(new FormData(form));
     delete data.website;
+    // Netlify needs this in the payload, but it is bookkeeping rather than an
+    // answer — keep it out of the mail body and the third-party JSON.
+    delete data['form-name'];
 
-    // No endpoint configured yet — hand off to the visitor's mail client so the
-    // form is never a dead end.
-    if (!endpoint) {
+    // Nothing configured — hand off to the visitor's mail client so the form is
+    // never a dead end.
+    if (!endpoint && !netlifyForm) {
       const body = Object.entries(data)
         .filter(([, value]) => String(value).trim())
         .map(([key, value]) => `${key}: ${value}`)
@@ -161,11 +178,26 @@ const fields = [
     button.disabled = true;
     setStatus(strings.sending);
 
+    // A third-party handler takes JSON at its own URL. Netlify Forms takes a
+    // urlencoded body posted back at the page the form was served from, with
+    // the form's name carried in the payload.
+    const request = endpoint
+      ? {
+          url: endpoint,
+          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        }
+      : {
+          url: location.pathname,
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({ 'form-name': netlifyForm, ...data }).toString(),
+        };
+
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch(request.url, {
         method: 'POST',
-        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        headers: request.headers,
+        body: request.body,
       });
       if (!response.ok) throw new Error(String(response.status));
       form.reset();

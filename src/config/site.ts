@@ -40,13 +40,23 @@ export const site = {
 
   /**
    * Where the contact form posts. A static site cannot send mail on its own, so
-   * paste the endpoint from whichever service you use — Formspree
-   * (https://formspree.io/f/xxxxxxx), Web3Forms, or your host's form handler.
+   * delivery is handed to one of three things, in this order:
    *
-   * Until this is set, the form still works: it opens the visitor's mail client
-   * with everything they typed already filled in, addressed to `email` above.
+   * 1. `formEndpoint` — a third-party handler, if you ever move off Netlify.
+   *    Paste the URL from Formspree (https://formspree.io/f/xxxxxxx), Web3Forms
+   *    or your host. Takes precedence over `netlifyForm` when both are set.
+   *
+   * 2. `netlifyForm` — the name of a Netlify Forms form. Netlify's build bot
+   *    scans the deployed HTML for `<form data-netlify="true">` and provisions
+   *    the handler itself, so there is nothing to sign up for while the site is
+   *    hosted there. Submissions appear in the Netlify dashboard; the email
+   *    notification to info@smartland.com.eg is configured in the UI, not here.
+   *
+   * 3. Neither — the form opens the visitor's mail client with everything they
+   *    typed, addressed to `email` above. Never a dead end.
    */
   formEndpoint: '',
+  netlifyForm: 'contact',
 } as const;
 
 /** Figures quoted on the legacy site. Update here, not in the page markup. */
