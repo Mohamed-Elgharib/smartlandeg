@@ -48,4 +48,17 @@ export const legacyRedirects = {
   '/ar/%d8%a7%d9%84%d9%85%d9%82%d8%a7%d9%84%d8%a7%d8%aa/': '/ar/blog/',
   '/ar/product-category/%d8%a7%d9%84%d8%a7%d8%b3%d9%85%d8%af%d8%a9/': '/ar/products/?category=Fertilizers',
   '/ar/product-category/%d8%a7%d9%84%d9%85%d8%a8%d9%8a%d8%af%d8%a7%d8%aa/': '/ar/products/?category=Pesticides',
+
+  // The legacy site published a real French tree with its own slugs. All eight
+  // of these still return 200 on WordPress, so they are indexed and must not
+  // 404 once the domain moves. The new French routes reuse the English slugs,
+  // so the mapping is by hand rather than derived.
+  '/fr/accueil/': '/fr/',
+  '/fr/a-propos-de-lentreprise/': '/fr/about/',
+  '/fr/nos-services/': '/fr/services/',
+  '/fr/recherche-developpement/': '/fr/research/',
+  '/fr/offres-demploi/': '/fr/careers/',
+  '/fr/contactez-nous/': '/fr/contact/',
+  '/fr/product-category/engrais/': '/fr/products/?category=Fertilizers',
+  '/fr/product-category/les-insecticides/': '/fr/products/?category=Pesticides',
 };

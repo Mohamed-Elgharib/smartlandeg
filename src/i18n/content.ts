@@ -588,11 +588,22 @@ const ar: PageCopy = {
 };
 
 /**
- * French. The legacy site advertised a French option but never published pages
- * behind it, so unlike the Arabic there is no Smart Land original to lift from —
- * this is translated from the English. Product and article bodies are not
- * translated: `getProducts`/`getPosts` have no `fr` overlay, so those fall back
- * to English while the chrome and page copy read French.
+ * French, translated from the English.
+ *
+ * Note this is *not* Smart Land's own French. The legacy WordPress site does
+ * publish a real French tree — /fr/accueil/, /fr/a-propos-de-lentreprise/ and
+ * the rest, with genuinely translated copy — and wp-json exposes French
+ * products and posts alongside the Arabic. None of it is imported here: the
+ * decision was to keep the site we built rather than pull that content across.
+ *
+ * So unlike the Arabic, which is Smart Land's own writing, this needs a French
+ * speaker's review before it is promoted. If you ever do want their originals,
+ * `localeOf` in scripts/import-from-wordpress.mjs already recognises 'fr' — it
+ * is only the translation index that is Arabic-only.
+ *
+ * Product and article bodies are not translated at all: `getProducts`/`getPosts`
+ * have no `fr` overlay, so those fall back to English while the chrome and page
+ * copy read French.
  */
 const fr: PageCopy = {
   home: {

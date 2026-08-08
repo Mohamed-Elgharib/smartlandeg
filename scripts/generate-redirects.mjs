@@ -69,7 +69,17 @@ const netlify = [
   '',
   ...sorted.map(([from, to]) => `${from}  ${to}  301!`),
   '',
-  '# en, ar and fr all build real pages now — nothing folds back to English.',
+  '# The legacy French tree had its own slugs for products (/fr/product/<slug>/)',
+  '# and articles (/fr/<slug>/). This build carries French chrome over English',
+  '# bodies, so there is no per-item French counterpart to point at — these land',
+  '# on the right section instead of 404ing.',
+  '#',
+  '# Deliberately unforced (no `!`): a real French page on disk always wins, so',
+  '# /fr/about/ is served rather than swept into the catch-all below. Order',
+  '# matters — the product rules must precede it.',
+  '/fr/product/*  /fr/products/  301',
+  '/fr/product-category/*  /fr/products/  301',
+  '/fr/*  /fr/blog/  301',
   '',
 ].join('\n');
 
