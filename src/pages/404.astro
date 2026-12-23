@@ -9,10 +9,15 @@
  * visitor can land here from either language, the page carries both.
  */
 import Base from '~/layouts/Base.astro';
+import PageMast from '~/components/PageMast.astro';
+import { getPageWorld } from '~/worlds';
 import { products } from '~/lib/products';
 import { posts } from '~/lib/posts';
 import { ui } from '~/i18n/ui';
 import { withBase } from '~/i18n/utils';
+
+const world = getPageWorld('lost');
+const { Motif } = world;
 ---
 
 <Base
@@ -20,29 +25,81 @@ import { withBase } from '~/i18n/utils';
   title="Page not found"
   description="That page does not exist on smartland.com.eg."
   indexable={false}
+  world={world}
 >
-  <section class="surface-dark bg-[var(--color-silt)] text-[var(--color-limestone)]">
-    <div class="shell py-20 md:py-28">
-      <p class="eyebrow rise" style="--i:0">{ui.en['error.eyebrow']}</p>
-
-      <h1 class="display-lg rise mt-3 max-w-2xl" style="--i:1">{ui.en['error.title']}</h1>
-      <p class="lede rise mt-5 max-w-xl" style="--i:2">{ui.en['error.body']}</p>
-
-      <div class="rise mt-9 flex flex-wrap gap-3" style="--i:3">
+  <div class="world">
+    <div class="wpage">
+      <PageMast
+        world={world}
+        eyebrow={ui.en['error.eyebrow']}
+        title={ui.en['error.title']}
+        lede={ui.en['error.body']}
+      >
         <a href={withBase('/products/')} class="btn btn-primary">{products.length} {ui.en['products.count']}</a>
         <a href={withBase('/blog/')} class="btn btn-outline">{posts.length} {ui.en['blog.notes']}</a>
         <a href={withBase('/contact/')} class="btn btn-outline">{ui.en['nav.contact']}</a>
-      </div>
 
-      <div class="rise mt-14 border-t border-[var(--color-line-dark)] pt-10" style="--i:4" dir="rtl" lang="ar">
-        <h2 class="display-md">{ui.ar['error.title']}</h2>
-        <p class="lede mt-4 max-w-xl">{ui.ar['error.body']}</p>
-        <div class="mt-7 flex flex-wrap gap-3">
-          <a href={withBase('/ar/products/')} class="btn btn-primary">{ui.ar['nav.products']}</a>
-          <a href={withBase('/ar/blog/')} class="btn btn-outline">{ui.ar['nav.blog']}</a>
-          <a href={withBase('/ar/contact/')} class="btn btn-outline">{ui.ar['nav.contact']}</a>
+        {/* The Arabic half sits below the fold; this says so, in Arabic, above it. */}
+        <div slot="hero" class="lost-jump" dir="rtl" lang="ar">
+          <a href="#ar" class="w-eyebrow">{ui.ar['error.title']} <span aria-hidden="true">↓</span></a>
         </div>
+      </PageMast>
+
+      <div class="wrow">
+        <div class="tile tile--scene lost-scene lg:col-span-5" data-scene>
+          <div class="scene">{Motif && <Motif />}</div>
+        </div>
+
+        <section id="ar" class="tile lost-ar lg:col-span-7" dir="rtl" lang="ar">
+          <div class="tile__pad">
+            <div class="flex items-center gap-3">
+              <span class="badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" set:html={world.glyph} />
+              </span>
+              <p class="w-eyebrow">{ui.ar['error.eyebrow']}</p>
+            </div>
+            <h2 class="w-display lost-ar__title mt-auto pt-10">{ui.ar['error.title']}</h2>
+            <p class="w-lede mt-4 max-w-xl">{ui.ar['error.body']}</p>
+            <div class="mt-7 flex flex-wrap gap-2.5">
+              <a href={withBase('/ar/products/')} class="btn btn-primary">{ui.ar['nav.products']}</a>
+              <a href={withBase('/ar/blog/')} class="btn btn-outline">{ui.ar['nav.blog']}</a>
+              <a href={withBase('/ar/contact/')} class="btn btn-outline">{ui.ar['nav.contact']}</a>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
-  </section>
+  </div>
 </Base>
+
+<style>
+  .lost-scene { aspect-ratio: 4 / 3; }
+  .lost-ar { scroll-margin-top: calc(var(--header-h) + var(--gap)); }
+  .lost-ar > .tile__pad {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .lost-ar__title { font-size: clamp(2.2rem, 4.6vw, 4.25rem); }
+
+  .lost-jump {
+    position: absolute;
+    inset-block-start: 1.1rem;
+    inset-inline-end: 1.1rem;
+  }
+  .lost-jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--w-bg) 82%, transparent);
+    color: var(--w-ink);
+  }
+  .lost-jump a:hover { background: var(--w-bg); }
+
+  @media (min-width: 1024px) {
+    .lost-scene { aspect-ratio: auto; min-height: 26rem; }
+  }
+</style>

@@ -1,0 +1,994 @@
+/* ==========================================================================
+   Worlds
+
+   Every page is a place of its own: a palette, scenes drawn for it, motion that
+   suits it. A product page takes its world from the label; every other page has
+   one drawn for its subject. This file is the part they all share — the layout
+   and the furniture — and it reads nothing but the `--w-*` tokens a world sets
+   on <body> (see src/worlds/index.ts).
+
+   Two layouts, one vocabulary of rounded tiles:
+     product pages  one pinned panel that says what the thing is, beside a
+                    scrolling column of tiles that show it (`.world__grid`)
+     site pages     a masthead (title tile + hero scene), then rows of tiles on
+                    a twelve-column grid (`.wpage`, `.wrow`)
+   ========================================================================== */
+
+@import '@fontsource-variable/baloo-2/wght.css';
+@import '@fontsource-variable/baloo-bhaijaan-2/wght.css';
+@import '@fontsource-variable/fraunces/full.css';
+
+body.world-page {
+  background: var(--w-bg);
+  color: var(--w-ink);
+  --header-h: 4rem;
+  --gap: 0.625rem;
+  --radius: 1.5rem;
+  /* The darker of the world's two poles — safe for marks on the paper tile. */
+  --w-deep: var(--w-bg);
+}
+body.world-page--light { --w-deep: var(--w-ink); }
+
+@media (min-width: 768px) {
+  body.world-page { --header-h: 5rem; --gap: 0.75rem; }
+}
+
+/* The header's call to action joins the world too. */
+body.world-page .site-header .btn-primary,
+.world .btn-primary {
+  background: var(--w-accent);
+  color: var(--w-accent-ink);
+  border-radius: 999px;
+}
+body.world-page .site-header .btn-primary:hover,
+.world .btn-primary:hover {
+  background: color-mix(in srgb, var(--w-accent) 86%, var(--w-ink));
+}
+.world .btn { border-radius: 999px; }
+.world .btn-outline {
+  border-color: color-mix(in srgb, var(--w-ink) 30%, transparent);
+  color: var(--w-ink);
+}
+.world .btn-outline:hover { border-color: var(--w-ink); }
+
+body.world-page :focus-visible { outline-color: var(--w-ink); }
+/* A paper tile is light in every world, so the ring there takes the dark pole. */
+body.world-page .tile--paper :focus-visible { outline-color: var(--w-deep); }
+body.world-page ::selection { background: var(--w-accent); color: var(--w-accent-ink); }
+
+.world {
+  padding: var(--gap);
+  padding-bottom: calc(var(--gap) * 4);
+}
+
+.w-display {
+  font-family: var(--w-display);
+  font-variation-settings: var(--w-display-settings);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+[dir='rtl'] .w-display { letter-spacing: 0; line-height: 1.25; }
+
+.w-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--w-muted);
+}
+[dir='rtl'] .w-eyebrow {
+  font-family: 'IBM Plex Sans Arabic', var(--font-sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* --- the grid ------------------------------------------------------------
+   Phones read it as one column: name, then the hero, then the rest of the
+   panel, then the tiles. `display: contents` lets the panel's two halves take
+   their place in that order without duplicating any markup. */
+
+.world__grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  max-width: 104rem;
+  margin-inline: auto;
+}
+.panel,
+.tiles { display: contents; }
+.panel__head { order: 1; }
+.panel__body { order: 3; }
+.tiles > .tile { order: 4; }
+.tiles > .tile--hero { order: 2; }
+
+.panel__head,
+.panel__body,
+.tile {
+  position: relative;
+  border-radius: var(--radius);
+  background: var(--w-surface);
+  border: 1px solid var(--w-line);
+}
+.panel__head,
+.panel__body { padding: 1.5rem; }
+
+@media (min-width: 1024px) {
+  .world__grid {
+    display: grid;
+    grid-template-columns: minmax(20rem, 25rem) minmax(0, 1fr);
+    align-items: start;
+  }
+  .panel {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: calc(var(--header-h) + var(--gap) + 1px);
+    height: calc(100dvh - var(--header-h) - var(--gap) * 2 - 1px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--w-line) transparent;
+    border-radius: var(--radius);
+    background: var(--w-surface);
+    border: 1px solid var(--w-line);
+  }
+  .panel__head,
+  .panel__body {
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .panel__head { padding: 1.75rem 1.75rem 0; }
+  .panel__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.5rem 1.75rem 1.75rem;
+  }
+  .tiles {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    min-width: 0;
+  }
+}
+
+/* --- the panel ----------------------------------------------------------- */
+
+.panel__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--w-muted);
+  transition: color 0.2s var(--ease-out-soft);
+}
+.panel__back:hover { color: var(--w-ink); }
+[dir='rtl'] .panel__back {
+  font-family: 'IBM Plex Sans Arabic', var(--font-sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  background: var(--w-accent);
+  color: var(--w-accent-ink);
+}
+.badge svg { width: 1.6rem; height: 1.6rem; }
+
+/* The name never breaks mid-word: its size also answers to the longest word, measured against the
+   panel's own width (0.84em is the widest the three display faces set a capital). */
+.panel__head { container-type: inline-size; }
+.panel__name {
+  font-size: min(clamp(2.4rem, 3.4vw, 3.5rem), calc(100cqi / (var(--name-chars, 8) * 0.84)));
+  overflow-wrap: anywhere;
+}
+
+.meta { font-size: 0.8125rem; }
+.meta > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.6rem;
+  border-top: 1px solid var(--w-line);
+}
+.meta > div:last-child { border-bottom: 1px solid var(--w-line); }
+.meta dd { text-align: end; }
+
+.more { margin-top: auto; padding-top: 1.75rem; }
+.more ul { margin-top: 0.75rem; display: grid; gap: 0.35rem; }
+.more a {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.3rem;
+  margin-inline: -0.3rem;
+  border-radius: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.2s var(--ease-out-soft);
+}
+.more a:hover { background: color-mix(in srgb, var(--w-ink) 8%, transparent); }
+.w-chip {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.65rem;
+  background: var(--w-accent);
+  color: var(--w-accent-ink);
+  transition: transform 0.3s var(--ease-out-soft);
+}
+.w-chip svg { width: 1.1rem; height: 1.1rem; }
+.more a:hover .w-chip { transform: rotate(-8deg) scale(1.08); }
+
+/* --- tiles --------------------------------------------------------------- */
+
+.tile { overflow: hidden; }
+.tile__pad { padding: 1.5rem; }
+@media (min-width: 768px) {
+  .tile__pad { padding: 2.25rem; }
+}
+.tile__title { font-size: clamp(1.6rem, 2.4vw, 2.25rem); }
+
+/* A drawn scene fills its frame; the SVG decides what gets cropped. */
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+/* Any depth: a family scene arrives inside a display:contents variant wrapper. */
+.scene svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Scenes only move while they are on screen. */
+/* (src/scripts/motion.ts pauses a drawing's animations while it is off screen.) */
+
+/* --- hero ---------------------------------------------------------------- */
+
+.tile--hero {
+  aspect-ratio: 4 / 5;
+  max-height: 82dvh;
+  width: 100%;
+}
+@media (min-width: 640px) {
+  .tile--hero { aspect-ratio: 16 / 10; }
+}
+
+/* A world without drawn scenes still gets a horizon to stand on. */
+.scene--plain {
+  background:
+    radial-gradient(60% 55% at 50% 42%, color-mix(in srgb, var(--w-accent) 30%, transparent), transparent 70%),
+    linear-gradient(to top, color-mix(in srgb, var(--w-bg) 70%, #000) 0 18%, transparent 18%);
+}
+
+.hero__stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6.5%;
+  pointer-events: none;
+}
+
+/* The cut-out product floats; its shadow stays on the ground and breathes. */
+.hero__product {
+  position: relative;
+  height: 66%;
+  animation: w-arrive 1s var(--ease-out-soft) 0.15s backwards;
+}
+.hero__product img {
+  position: relative;
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  filter: drop-shadow(0 18px 22px rgb(0 0 0 / 0.22));
+  animation: w-bob 6s ease-in-out infinite;
+}
+.hero__product::before {
+  content: '';
+  position: absolute;
+  inset-inline: 6%;
+  bottom: -3.5%;
+  height: 7%;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.28);
+  filter: blur(10px);
+  animation: w-shadow 6s ease-in-out infinite;
+}
+
+/* No clean cut-out for this pack shot: pin the photo up as a sticker. */
+.hero__sticker {
+  width: min(74%, 34rem);
+  margin-bottom: 4%;
+  padding: 0.6rem;
+  border-radius: 1.4rem;
+  background: #fff;
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.06), 0 22px 40px -12px rgb(0 0 0 / 0.4);
+  rotate: -3deg;
+  animation: w-arrive 1s var(--ease-out-soft) 0.15s backwards, w-sticker 7s ease-in-out 1.2s infinite;
+}
+.hero__sticker img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.9rem;
+}
+
+.hero__tag {
+  position: absolute;
+  inset-block-start: 1.1rem;
+  inset-inline-start: 1.1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--w-bg) 72%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--w-ink);
+}
+
+/* --- analysis: the back of the label -------------------------------------
+   Always paper, whatever the world. The N/P/K series colours are validated
+   against a light surface, so the surface stays the one they were checked on. */
+
+.tile--paper {
+  background: #fffdf8;
+  border-color: #fffdf8;
+  color: var(--color-ink);
+}
+.tile--paper .w-eyebrow { color: var(--color-ink-3); }
+
+.npk {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+.npk__cell {
+  padding: 1rem 1.1rem 0.9rem;
+  border-radius: 1.1rem;
+  background: color-mix(in srgb, var(--fill) 13%, #fff);
+}
+.npk__sym {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink-2);
+}
+.npk__sym::before {
+  content: '';
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--fill);
+}
+.npk__num {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.npk__num small { font-size: 0.4em; font-weight: 600; opacity: 0.6; }
+
+.elements { width: 100%; font-size: 0.9375rem; }
+.elements tr { border-top: 1px solid var(--color-line); }
+.elements tr:last-child { border-bottom: 1px solid var(--color-line); }
+.elements th {
+  padding-block: 0.7rem;
+  font-weight: 500;
+  text-align: start;
+  white-space: nowrap;
+}
+.elements td { padding-block: 0.7rem; }
+.elements__bar { width: 55%; padding-inline: 1rem; }
+.elements__bar span {
+  display: block;
+  height: 0.6rem;
+  width: var(--share);
+  min-width: 0.6rem;
+  border-radius: 999px;
+  background: var(--w-deep);
+  transform-origin: inline-start;
+}
+.js .reveal .elements__bar span {
+  transform: scaleX(0);
+  transition: transform 0.9s var(--ease-out-soft) calc(var(--i) * 70ms + 200ms);
+}
+.js .reveal.is-in .elements__bar span { transform: none; }
+[dir='rtl'] .elements__bar span { transform-origin: right; }
+
+/* --- motif: the label, redrawn -------------------------------------------- */
+
+.motif__art {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+@media (min-width: 640px) {
+  .motif__art { aspect-ratio: 16 / 9; }
+}
+.motif__words {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+}
+.motif__words p { font-size: clamp(1.5rem, 3vw, 2.75rem); }
+.motif__words p:nth-child(n + 2) { color: var(--w-muted); }
+
+/* --- features -------------------------------------------------------------- */
+
+.features {
+  display: grid;
+  gap: 0.5rem;
+}
+@media (min-width: 1280px) {
+  .features { grid-template-columns: 1fr 1fr; }
+}
+.features li {
+  display: flex;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1.1rem;
+  background: color-mix(in srgb, var(--w-ink) 6%, transparent);
+  line-height: 1.5;
+}
+.features svg {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: 0.1rem;
+  color: var(--w-accent);
+  transition: transform 0.4s var(--ease-out-soft);
+}
+.features li:hover svg { transform: rotate(-12deg) scale(1.2); }
+
+.rows li {
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--w-line);
+  color: var(--w-muted);
+}
+.rows li:last-child { border-bottom: 1px solid var(--w-line); }
+
+/* --- call to action -------------------------------------------------------- */
+
+.tile--cta {
+  background: var(--w-accent);
+  border-color: var(--w-accent);
+  color: var(--w-accent-ink);
+}
+.tile--cta .btn-solid {
+  background: var(--w-accent-ink);
+  color: var(--w-accent);
+  border-radius: 999px;
+}
+.tile--cta .btn-solid:hover { background: color-mix(in srgb, var(--w-accent-ink) 86%, var(--w-accent)); }
+.tile--cta .btn-outline {
+  border-color: color-mix(in srgb, var(--w-accent-ink) 40%, transparent);
+  color: var(--w-accent-ink);
+}
+.tile--cta .btn-outline:hover { border-color: var(--w-accent-ink); }
+.cta__title { font-size: clamp(2rem, 4.4vw, 4rem); }
+.cta__note a { text-decoration: underline; text-underline-offset: 4px; }
+
+/* The world's glyph, scattered large and faint, turning slowly. */
+.cta__glyphs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+}
+.cta__glyphs svg {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  inset-inline-end: var(--x);
+  top: var(--y);
+  animation: w-turn 26s linear infinite;
+  animation-direction: var(--dir, normal);
+}
+
+/* --- next world ------------------------------------------------------------ */
+
+.tile--next {
+  display: block;
+  background: var(--w-bg);
+  border-color: var(--w-line);
+  color: var(--w-ink);
+  min-height: 15rem;
+}
+.next__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 15rem;
+}
+.next__name { font-size: clamp(2rem, 5vw, 4.5rem); }
+.next__go {
+  display: inline-grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--w-accent);
+  color: var(--w-accent-ink);
+  transition: transform 0.35s var(--ease-out-soft);
+}
+.tile--next:hover .next__go { transform: translateX(calc(var(--reveal-dir) * 8px)) scale(1.06); }
+.next__shot {
+  flex: none;
+  align-self: flex-end;
+  height: 13rem;
+  width: auto;
+  margin-bottom: -2.5rem;
+  filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.25));
+  rotate: 6deg;
+  transition: transform 0.5s var(--ease-out-soft);
+}
+[dir='rtl'] .next__shot { rotate: -6deg; }
+.tile--next:hover .next__shot { transform: translateY(-1.25rem) rotate(-4deg); }
+.next__shot--sticker {
+  height: 9rem;
+  margin-bottom: 0;
+  align-self: center;
+  padding: 0.35rem;
+  border-radius: 1rem;
+  background: #fff;
+}
+@media (max-width: 639px) {
+  .next__shot { height: 9rem; }
+  .next__shot--sticker { height: 6rem; }
+}
+
+/* --- site pages -------------------------------------------------------------
+   The same tiles, laid out as rows instead of a panel and a column. A row is a
+   twelve-column grid from 1024px up and a single column below; a tile takes
+   its span from a Tailwind class (`lg:col-span-7`). */
+
+.wpage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  max-width: 104rem;
+  margin-inline: auto;
+}
+.wrow {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1024px) {
+  .wrow { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+
+/* The masthead: what the page is, beside the place it happens in. */
+.mast__title { container-type: inline-size; }
+.mast__title .tile__pad {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.mast__h1 { font-size: clamp(2.5rem, 12cqi, 5.25rem); }
+[dir='rtl'] .mast__h1 { font-size: clamp(2.2rem, 10.5cqi, 4.5rem); }
+.mast__hero {
+  aspect-ratio: 4 / 5;
+  max-height: 82dvh;
+}
+@media (min-width: 640px) {
+  .mast__hero { aspect-ratio: 16 / 10; }
+}
+@media (min-width: 1024px) {
+  .mast__title { grid-column: span 5; }
+  .mast__hero {
+    grid-column: span 7;
+    aspect-ratio: auto;
+    min-height: min(42rem, calc(100dvh - var(--header-h) - var(--gap) * 2));
+    max-height: none;
+  }
+}
+
+/* A tile that is nothing but a drawn scene. Give it a height or an aspect. */
+.tile--scene { min-height: 16rem; }
+
+/* Text sizes that follow the world, for tiles written by hand. */
+.w-lede {
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--w-muted);
+  text-wrap: pretty;
+}
+.w-muted { color: var(--w-muted); }
+.w-accent { color: var(--w-accent); }
+.w-figure {
+  font-family: var(--w-display);
+  font-variation-settings: var(--w-display-settings);
+  font-weight: 700;
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+.w-link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s var(--ease-out-soft);
+}
+.w-link:hover { text-decoration-color: currentColor; }
+
+/* An inset card inside a tile: a list row, a lab, a step. */
+.w-card {
+  padding: 1.1rem 1.25rem;
+  border-radius: 1.1rem;
+  background: color-mix(in srgb, var(--w-ink) 6%, transparent);
+}
+
+/* The tile in the world's darker pole, for a change of key mid-page. */
+.tile--deep {
+  background: color-mix(in srgb, var(--w-deep) 88%, #000);
+  border-color: transparent;
+  color: #f4f6f1;
+  --w-ink: #f4f6f1;
+  --w-muted: #c2cdc6;
+  --w-line: rgb(255 255 255 / 0.16);
+}
+
+/* A glyph in a soft square, for list bullets and section marks. */
+.w-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--w-accent) 22%, transparent);
+  color: var(--w-accent);
+}
+.w-mark svg { width: 1.35rem; height: 1.35rem; }
+.tile--paper .w-mark { color: var(--w-deep); background: color-mix(in srgb, var(--w-deep) 10%, transparent); }
+
+/* Old furniture, when it sits inside a world: follow the world's ink. */
+.world .eyebrow { color: var(--w-muted); }
+.world .lede { color: var(--w-muted); }
+
+/* --- the footer joins the world ----------------------------------------------
+   Always the world's dark pole, so its light text holds on every page. */
+body.world-page .site-footer {
+  margin: 0 var(--gap) var(--gap);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--w-deep) 82%, #000);
+}
+
+/* --- scroll -----------------------------------------------------------------
+   The page answers to the scroll. The rules here draw the resting pose;
+   src/scripts/motion.ts moves things off it by writing the moving property
+   itself on the element that moves (see the note at the top of that file for
+   why it is not done with custom properties). None of it applies to a visitor
+   who prefers reduced motion. */
+
+/* The two values a drawing may ask for in its own CSS (src/scripts/motion.ts
+   sets them on the elements whose rules use them). Registered so that they do
+   not inherit: a value set on a group re-styles that group, not every shape in
+   it. Each starts at its resting pose. */
+@property --p { syntax: '<number>'; inherits: false; initial-value: 0.5; }
+@property --mx { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --my { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+.scroll-meter { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* How far down the page: a hairline in the world's accent, over the header. */
+  .js .scroll-meter {
+    display: block;
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 60;
+    height: 3px;
+    background: var(--w-accent, var(--color-leaf));
+    transform: scaleX(0);
+    will-change: transform;
+    transform-origin: 0 50%;
+    pointer-events: none;
+  }
+  [dir='rtl'] .js .scroll-meter,
+  .js[dir='rtl'] .scroll-meter { transform-origin: 100% 50%; }
+
+  /* Everything below is the resting pose. src/scripts/motion.ts moves each of
+     these off it as the page scrolls, writing the property itself. */
+
+  /* Tiles rise into the grid from the fold, scrubbed by the scroll rather than
+     timed: scroll back and they sink again. Only the fade is a transition. */
+  .js body.world-page .reveal,
+  .js body.world-page .reveal.is-in {
+    transform: none;
+    transform-origin: 50% 0;
+    transition: opacity 0.6s var(--ease-out-soft);
+  }
+
+  /* Every drawn scene is drawn a little larger than its frame and slides behind
+     it as the frame travels: a window onto a place, not a picture stuck to the
+     page. `--depth` is how far it slides, `--zoom` how much larger it is. */
+  .js [data-scene] .scene > svg {
+    transform: scale(var(--zoom, 1.12));
+    will-change: transform;
+  }
+  /* Where a product stands on the scene's ground, the ground moves less. */
+  .js .tile--hero[data-scene] .scene > svg,
+  .js .flag__stage .scene > svg { --depth: 5%; --zoom: 1.07; }
+
+  /* …and the product itself drifts up and leans as its tile goes by. */
+  .js [data-scene] .hero__product { will-change: transform; }
+
+  /* Photographs get the same window treatment. */
+  .js [data-p] > .shot,
+  .js [data-p] > img.shot {
+    transform: scale(1.14);
+    will-change: transform;
+  }
+
+  /* Badges and big glyphs turn with the page. */
+  .js [data-scene] .badge svg,
+  .js [data-p] .badge svg,
+  .js [data-p].spin,
+  .js [data-p] .spin { will-change: transform; }
+}
+
+/* --- band: giant type that slides as the page scrolls ----------------------- */
+
+.band {
+  overflow: clip;
+  padding-block: clamp(0.25rem, 1.2vw, 1rem);
+  color: var(--w-ink);
+  user-select: none;
+}
+.band__row {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  width: max-content;
+  margin-inline-start: -6vw;
+  white-space: nowrap;
+  font-family: var(--w-display);
+  font-variation-settings: var(--w-display-settings);
+  font-weight: 800;
+  font-size: clamp(3.25rem, 10.5vw, 9.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  /* How far the row travels as its band crosses the screen (motion.ts). */
+  --travel: -46vw;
+  will-change: transform;
+}
+.band__row--back {
+  --travel: 46vw;
+  margin-inline-start: -34vw;
+}
+/* Every other word is an outline. The fill is the page's own colour, painted
+   over the stroke, so the overlapping strokes inside a letter stay hidden. */
+.band__item:nth-child(4n + 3) {
+  color: var(--w-bg);
+  -webkit-text-stroke: 0.04em var(--w-ink);
+  paint-order: stroke fill;
+}
+.band__glyph {
+  flex: none;
+  width: 0.62em;
+  height: 0.62em;
+  color: var(--w-accent);
+  will-change: transform;
+}
+/* Arabic joins its letters; an outline draws every join. Dim it instead. */
+[dir='rtl'] .band__row { letter-spacing: 0; line-height: 1.45; }
+[dir='rtl'] .band__item:nth-child(4n + 3) {
+  color: color-mix(in srgb, var(--w-ink) 32%, transparent);
+  -webkit-text-stroke: 0;
+  paint-order: normal;
+}
+
+/* --- stack: cards that pile up as you scroll -------------------------------
+   Each card sticks under the header and the next one slides over it; the card
+   underneath sinks back and dims. Each card is a world of its own:
+   it carries its product's `--w-*` tokens inline. Phones, and short windows
+   where a card could not show whole, get them as plain rows instead. */
+
+.flags {
+  display: grid;
+  gap: var(--gap);
+}
+.flag {
+  --peek: 0.85rem;
+  color: var(--w-ink);
+}
+.flag__inner {
+  position: relative;
+  display: grid;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--w-surface);
+  border: 1px solid var(--w-line);
+}
+.flag__stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--w-bg);
+  overflow: hidden;
+}
+.flag__stage .hero__product { height: 74%; }
+.flag__text {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+.flag__count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--w-muted);
+}
+.flag__name {
+  margin-top: 1rem;
+  font-size: clamp(2.75rem, 6.2vw, 6rem);
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+[dir='rtl'] .flag__name { line-height: 1.25; }
+.flag__quote {
+  margin-top: 1rem;
+  font-family: var(--w-display);
+  font-variation-settings: var(--w-display-settings);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+  line-height: 1.25;
+  color: var(--w-accent);
+}
+.flag__go { margin-top: auto; padding-top: 1.5rem; }
+.flag__shade { display: none; }
+
+@media (min-width: 900px) {
+  .flag__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .flag__stage { order: 2; aspect-ratio: auto; min-height: 26rem; }
+  .flag__text { padding: 2.5rem; }
+}
+@media (min-width: 900px) and (min-height: 640px) {
+  .flag {
+    position: sticky;
+    top: calc(var(--header-h) + var(--gap) + var(--i, 0) * var(--peek));
+    height: min(calc(100dvh - var(--header-h) - var(--gap) * 2 - var(--peek) * 3), 50rem);
+  }
+  .flag__stage { min-height: 0; }
+  .flag__inner {
+    transform-origin: 50% 0;
+    will-change: transform;
+  }
+  /* The card underneath dims: a veil over it, which costs nothing to fade. */
+  .flag__shade {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    will-change: opacity;
+  }
+  /* Room to scroll the last card into place before the pile lets go. */
+  .flags { padding-bottom: 12vh; }
+}
+
+/* --- the sky above the page --------------------------------------------------
+   Pull up past the top and the page opens onto its sun: the world's own glyph,
+   set out like the seeds of a sunflower head, turning. src/scripts/sky.ts. */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: end center;
+  background: #07130f;
+  clip-path: circle(calc(var(--open, 0) * 150vmax) at 50% 0);
+  pointer-events: none;
+  visibility: hidden;
+}
+.sky.is-awake { visibility: visible; }
+.sky__glyph { display: none; }
+.sky.is-open { pointer-events: auto; cursor: s-resize; }
+.sky canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sky__words {
+  position: relative;
+  width: 100%;
+  padding: 9rem 1.5rem clamp(2.5rem, 9vh, 6rem);
+  background: linear-gradient(to top, #07130f 12%, rgb(7 19 15 / 0.6) 55%, transparent);
+  text-align: center;
+  color: #fff;
+  opacity: var(--said, 0);
+  translate: 0 calc((1 - var(--said, 0)) * 1.5rem);
+}
+.sky__title {
+  font-family: var(--w-display);
+  font-variation-settings: var(--w-display-settings);
+  font-weight: 800;
+  font-size: clamp(2.25rem, 6vw, 5rem);
+  line-height: 1.05;
+}
+.sky__hint {
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+[dir='rtl'] .sky__hint {
+  font-family: 'IBM Plex Sans Arabic', var(--font-sans);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* --- shared motion vocabulary ----------------------------------------------
+   Worlds write their own keyframes; these cover the common verbs so a simple
+   scene needs none. All of them leave the drawing in its resting pose, which
+   is what a visitor who prefers reduced motion sees. */
+
+@keyframes w-bob {
+  50% { transform: translateY(-2.2%); }
+}
+@keyframes w-shadow {
+  50% { transform: scale(0.9); opacity: 0.75; }
+}
+@keyframes w-arrive {
+  from { opacity: 0; transform: translateY(8%) scale(0.94); }
+}
+@keyframes w-sticker {
+  50% { rotate: -1deg; translate: 0 -1.5%; }
+}
+@keyframes w-turn {
+  to { transform: rotate(360deg); }
+}
+@keyframes w-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes w-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--drift, 60px)); }
+}
+@keyframes w-float {
+  50% { transform: translateY(var(--float, -12px)); }
+}
+@keyframes w-twinkle {
+  50% { opacity: 0.35; }
+}
+@keyframes w-pulse {
+  50% { transform: scale(var(--pulse, 1.06)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal .elements__bar span { transform: none; transition: none; }
+}

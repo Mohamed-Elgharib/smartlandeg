@@ -64,6 +64,86 @@ features, composition, body). Category, analysis figures and imagery are shared,
 you never enter an NPK twice. Anything without a translation falls back to English
 rather than disappearing.
 
+### Worlds
+
+Every page is themed as a place of its own — a palette, animated cartoon scenes drawn
+for it, its own display face — all in one flat, friendly hand taken from the Aeris
+Super label. A product page takes its world from the product's label, and the
+catalogue card for a product is a window onto the same world. Every other page (home,
+catalogue, research, services, about, field notes, careers, contact, the 404) has a
+world drawn for its subject. One folder per world:
+
+```
+src/worlds/<slug>/world.ts      palette, display face, glyph, words quoted from the label
+src/worlds/<slug>/Hero.astro    the scene the product stands in
+src/worlds/<slug>/Motif.astro   the label's artwork, redrawn large
+src/worlds/page-<key>/          the same three files for a site page, plus extra scenes
+src/assets/products-cut/        pack shots lifted off the brand backdrop (generated)
+src/styles/world.css            the furniture all worlds share: tiles, masthead, motion
+src/scripts/motion.ts           what the page does as it scrolls (see Motion below)
+```
+
+`src/worlds/README.md` is the full contract and style brief. A product without a
+folder falls back to the house world, so adding a product never breaks the build.
+
+```bash
+npm run worlds:check              # contract + colour contrast, every world
+npm run worlds:preview -- <slug>  # render a world's scenes to .world-previews/
+npm run worlds:cutouts            # regenerate cut-outs after adding a pack shot
+```
+
+All 49 pack shots are cut out of the brand backdrop into `src/assets/products-cut/`,
+so every product stands inside its own scene. How each is cut depends on its source:
+
+- **Transparent PNG** — keyed exactly. Nothing to do.
+- **JPEG of the litre jug** — the photos carry a sharpening halo, so the jug itself is
+  taken from a PNG jug (the same 3D mock-up) and only the label comes from the photo.
+  Add the slug to `JUGS` in `scripts/cutout-products.mjs`.
+- **Any other JPEG** — cut to an outline drawn by hand, once, in
+  `scripts/cutout-shapes/<slug>.svg`: one filled path in the photo's own pixel
+  coordinates. Open it over the photo in any vector editor to adjust it.
+
+After adding or replacing a pack shot, run `worlds:cutouts`, then
+`node scripts/cutout-check.mjs <slug>` to see the outline over the photo and the
+result on a light and a dark ground. If a cut-out is missing the page falls back to
+pinning the original shot up as a white sticker card.
+
+**Flagships.** `FLAGSHIPS` in `src/lib/products.ts` names the four products the company
+leads with (Etrowaj, Jewel, Amans, Aeris Super). They open the catalogue, carry a
+mark on their card, and have the home page's stacked showcase to themselves; the
+one-line description of each is `home.flagships` in `src/i18n/content.ts`. The
+catalogue's category order is `CATEGORY_ORDER` in the same file — the N-P-K blends
+come after the specialist lines.
+
+### Motion
+
+The page answers to the scroll. `src/styles/world.css` (the "scroll" section) draws
+the resting pose and `src/scripts/motion.ts` moves things off it:
+
+- wheel and trackpad scrolling is smoothed ([Lenis](https://github.com/darkroomengineering/lenis));
+  touch scrolling is left native
+- tiles (`.reveal`) rise into the grid as they come up from the fold, scrubbed by the
+  scroll; a row with `data-delay` becomes a cascade
+- every drawn scene slides a little behind its frame, and the product in a hero
+  drifts and leans as its tile goes by
+- `<ScrollBand>` is a band of giant type that slides sideways and leans into a fast
+  scroll; `<PageMast band={[…]}>` puts one under a masthead
+- `[data-stack]` (the home page's flagships) piles its cards up under the header
+- a hairline over the header shows how far down the page you are
+- **the sky above the page** (`src/scripts/sky.ts`): scroll up past the top of any
+  page and it opens onto a turning seed-head drawn from that page's own glyph and
+  colours. Scroll down, click or press Escape to close it. Wheel and trackpad only.
+
+None of it runs for a visitor who prefers reduced motion, and the page is complete
+without JavaScript.
+
+It has to stay cheap, because it runs on every frame of a scroll. `motion.ts` writes
+`transform` (in px) straight onto the element that moves rather than setting custom
+properties on tiles: a custom property is inherited by every shape of the drawing
+inside the tile and re-styles all of them. That one difference took the home page
+from about 12 frames a second to a steady 50–60. The note at the top of `motion.ts`
+has the rules; keep to them when adding a new effect.
+
 Page copy (headlines, section intros) is in `src/i18n/content.ts`, interface strings
 in `src/i18n/ui.ts`, and company facts in `src/config/site.ts`.
 

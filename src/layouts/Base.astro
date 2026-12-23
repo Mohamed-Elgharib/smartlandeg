@@ -1,5 +1,8 @@
 ---
 import '~/styles/global.css';
+import '~/styles/world.css';
+import { worldStyle } from '~/worlds/style';
+import type { World } from '~/worlds/types';
 import Header from '~/components/Header.astro';
 import Footer from '~/components/Footer.astro';
 import { site } from '~/config/site';
@@ -21,7 +24,20 @@ interface Props {
   description: string;
   /** Absolute or root-relative image for social cards. Defaults per locale. */
   image?: string;
-  headerTheme?: 'light' | 'dark';
+  /**
+   * The world this page lives in. Sets the `--w-*` tokens on <body>, hands the
+   * header and the browser chrome to its colours, and picks the wordmark.
+   */
+  world?: World;
+  /** `world` hands the bar to a world's own `--w-*` colours (implied by `world`). */
+  headerTheme?: 'light' | 'dark' | 'world';
+  /** Which wordmark the header carries; only read when `headerTheme` is `world`. */
+  headerLogo?: 'light' | 'dark';
+  /** Class and inline custom properties for <body> — how a product world themes the page. */
+  bodyClass?: string;
+  bodyStyle?: string;
+  /** Browser chrome colour. Defaults to the brand's valley green. */
+  themeColor?: string;
   /** Extra JSON-LD, merged with the org graph. */
   schema?: Record<string, unknown>;
   /**
@@ -32,15 +48,13 @@ interface Props {
   indexable?: boolean;
 }
 
-const {
-  locale,
-  title,
-  description,
-  image = locale === 'ar' ? '/og-ar.png' : '/og-default.png',
-  headerTheme = 'light',
-  schema,
-  indexable = true,
-} = Astro.props;
+const { locale, title, description, world, schema, indexable = true } = Astro.props;
+const image = Astro.props.image ?? (locale === 'ar' ? '/og-ar.png' : '/og-default.png');
+const headerTheme = world ? 'world' : (Astro.props.headerTheme ?? 'light');
+const headerLogo = world ? (world.scheme === 'dark' ? 'light' : 'dark') : Astro.props.headerLogo;
+const bodyClass = [world && `world-page world-page--${world.scheme}`, Astro.props.bodyClass].filter(Boolean).join(' ') || undefined;
+const bodyStyle = [world && worldStyle(world), Astro.props.bodyStyle].filter(Boolean).join(';') || undefined;
+const themeColor = Astro.props.themeColor ?? world?.colors.bg ?? '#0C2A21';
 
 const t = useTranslations(locale);
 const dir = dirFor(locale);
@@ -112,7 +126,7 @@ const organization = {
         page, unanimated, rather than a blank one. */}
     <script is:inline>document.documentElement.classList.add('js');</script>
 
-    <meta name="theme-color" content="#0C2A21" />
+    <meta name="theme-color" content={themeColor} />
     <link rel="icon" href={withBase('/favicon.png')} type="image/png" sizes="180x180" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
@@ -121,78 +135,28 @@ const organization = {
     {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}
   </head>
 
-  <body>
-    <Header locale={locale} theme={headerTheme} switcherPath={indexable ? undefined : '/'} />
+  <body class={bodyClass} style={bodyStyle}>
+    <div class="scroll-meter" aria-hidden="true"></div>
+    <Header locale={locale} theme={headerTheme} logo={headerLogo} switcherPath={indexable ? undefined : '/'} />
     <main id="main" class="page-enter">
       <slot />
     </main>
     <Footer locale={locale} />
 
+    {/* The sky above the page: pull up past the top to open it. Decoration,
+        so it is hidden from assistive tech and holds nothing focusable. */}
+    <div class="sky" aria-hidden="true">
+      <canvas></canvas>
+      <svg class="sky__glyph" viewBox="0 0 24 24" set:html={world?.glyph} />
+      <div class="sky__words">
+        <p class="sky__title">{t('sky.title')}</p>
+        <p class="sky__hint">{t('sky.hint')}</p>
+      </div>
+    </div>
+
     <script>
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      // --- reveal on scroll ---------------------------------------------------
-      // Elements are visible by default in CSS when the visitor prefers reduced
-      // motion, so this simply never runs for them.
-      const targets = document.querySelectorAll<HTMLElement>('.reveal');
-
-      if (reduced || !('IntersectionObserver' in window)) {
-        targets.forEach((el) => el.classList.add('is-in'));
-      } else {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              const el = entry.target as HTMLElement;
-              el.style.transitionDelay = `${Number(el.dataset.delay ?? 0)}ms`;
-              el.classList.add('is-in');
-              io.unobserve(el);
-            }
-          },
-          { rootMargin: '0px 0px -10% 0px', threshold: 0.08 },
-        );
-        targets.forEach((el) => io.observe(el));
-      }
-
-      // --- count up -----------------------------------------------------------
-      // Counts the figure rather than fading it in: the number is the content.
-      const counters = document.querySelectorAll<HTMLElement>('[data-count]');
-
-      if (counters.length) {
-        const render = (el: HTMLElement, value: number) => {
-          el.textContent = `${Math.round(value)}${el.dataset.suffix ?? ''}`;
-        };
-
-        if (reduced || !('IntersectionObserver' in window)) {
-          counters.forEach((el) => render(el, Number(el.dataset.count)));
-        } else {
-          counters.forEach((el) => render(el, 0));
-          const co = new IntersectionObserver(
-            (entries) => {
-              for (const entry of entries) {
-                if (!entry.isIntersecting) continue;
-                const el = entry.target as HTMLElement;
-                co.unobserve(el);
-
-                const target = Number(el.dataset.count);
-                const duration = 1100;
-                const start = performance.now();
-
-                const step = (now: number) => {
-                  const progress = Math.min((now - start) / duration, 1);
-                  // easeOutExpo — fast off the mark, settles gently on the value.
-                  const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-                  render(el, target * eased);
-                  if (progress < 1) requestAnimationFrame(step);
-                };
-                requestAnimationFrame(step);
-              }
-            },
-            { threshold: 0.5 },
-          );
-          counters.forEach((el) => co.observe(el));
-        }
-      }
+      import '~/scripts/motion';
+      import '~/scripts/sky';
     </script>
   </body>
 </html>

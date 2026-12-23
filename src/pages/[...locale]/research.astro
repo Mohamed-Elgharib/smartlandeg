@@ -1,87 +1,204 @@
 ---
 import Base from '~/layouts/Base.astro';
-import PageHeader from '~/components/PageHeader.astro';
+import PageMast from '~/components/PageMast.astro';
+import CtaTile from '~/components/CtaTile.astro';
+import Still from '~/worlds/page-research/Still.astro';
+import Papers from '~/worlds/page-research/Papers.astro';
 import { facts, site } from '~/config/site';
-import { localeParams, localizePath } from '~/i18n/utils';
+import { localeParams, localizePath, useTranslations } from '~/i18n/utils';
 import { getCopy, fill } from '~/i18n/content';
+import { getPageWorld } from '~/worlds';
 
 export const getStaticPaths = localeParams;
 
 const { locale } = Astro.props;
+const t = useTranslations(locale);
 const c = getCopy(locale).research;
+const world = getPageWorld('research');
+const { Motif } = world;
 
 const vars = { labs: facts.laboratories, researchers: facts.researchers };
+
+/* One mark per laboratory, in the order the copy lists them. The faint parts
+   are the glass or the ground, the solid part is what the lab works on. */
+const marks = [
+  // Chemistry: a molecule.
+  '<path d="M12 12 5.5 6.5M12 12l7-4M12 12l-1.5 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".45"/><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="5.2" cy="6" r="2.8" fill="currentColor"/><circle cx="19.2" cy="7.8" r="2.3" fill="currentColor"/><circle cx="10.4" cy="20" r="2.3" fill="currentColor"/>',
+  // Physiology: a seedling, roots and all.
+  '<path d="M12 14v3.5m0 0-4 4m4-4 4 4m-4-4V22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".45"/><path d="M12 15V9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 11C6 11.5 3 8.5 3 4c5-.5 9 2 9 7Z" fill="currentColor"/><path d="M12 9c0-4 3-7 8.5-7C21 6.5 17.5 9.5 12 9Z" fill="currentColor"/>',
+  // Plant extracts: a leaf giving up a drop.
+  '<path d="M3 3c9-1.5 15.5 2 15 11.5C9 15 3.5 11 3 3Z" fill="currentColor" opacity=".45"/><path d="M5.5 5.5 17 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18 14.5c2.2 2.6 3 3.7 3 5a3 3 0 0 1-6 0c0-1.3.8-2.4 3-5Z" fill="currentColor"/>',
+  // Microbiology: a culture in its dish.
+  '<circle cx="12" cy="12" r="10.5" fill="currentColor" opacity=".3"/><rect x="5.5" y="6.5" width="9" height="4.2" rx="2.1" transform="rotate(-24 10 8.6)" fill="currentColor"/><rect x="10" y="13.5" width="8.5" height="4.2" rx="2.1" transform="rotate(28 14.25 15.6)" fill="currentColor"/><circle cx="7.6" cy="15.2" r="1.9" fill="currentColor"/><circle cx="17" cy="8.6" r="1.5" fill="currentColor"/>',
+];
+
+/* The bench is laid out two labs to a row, then each of the last two beside a
+   scene of its own work: the still, and the view down the microscope. On a
+   phone each scene follows its lab; on a desktop the last pair swaps sides. */
+const labs = c.labs.map((lab, i) => ({ ...lab, mark: marks[i % marks.length], i }));
+const places = ['lg:col-span-7', 'tile--deep lg:col-span-5', 'lg:col-span-5', 'lg:order-2 lg:col-span-5'];
 ---
 
-<Base locale={locale} title={c.title} description={c.lede}>
-  <PageHeader eyebrow={fill(c.eyebrow, vars)} title={c.title} lede={c.lede} />
+<Base locale={locale} title={c.title} description={c.lede} world={world}>
+  <div class="world">
+    <div class="wpage">
+      <PageMast world={world} band={[t('nav.research')]} eyebrow={fill(c.eyebrow, vars)} title={c.title} lede={c.lede} />
 
-  <section class="band">
-    <div class="shell">
-      <div class="reveal max-w-3xl">
-        <p class="eyebrow">{c.whyEyebrow}</p>
-        <p class="lede mt-4">{c.whyBody}</p>
+      <section class="tile tile--deep reveal" aria-labelledby="why-label">
+        <div class="tile__pad research-why">
+          <p id="why-label" class="w-eyebrow">{c.whyEyebrow}</p>
+          <p class="w-display research-why__text">{c.whyBody}</p>
+        </div>
+      </section>
+
+      <div class="wrow">
+        {labs.map((lab) => (
+          <>
+            <section
+              class:list={['tile reveal', places[lab.i] ?? 'lg:col-span-12']}
+              aria-labelledby={`lab-${lab.i}`}
+              data-delay={lab.i === 1 ? 90 : 0}
+            >
+              <div class="tile__pad flex h-full flex-col">
+                <div class="mb-7 flex items-center gap-4">
+                  <span class="w-mark research-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" set:html={lab.mark} />
+                  </span>
+                  <div>
+                    <h2 id={`lab-${lab.i}`} class="w-display tile__title">{lab.name}</h2>
+                    <p class="w-muted mt-1.5 text-sm">{lab.focus}</p>
+                  </div>
+                </div>
+                <ul class:list={['research-work mt-auto', lab.work.length > 5 && 'research-work--wide']}>
+                  {lab.work.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+            {lab.i === 2 && (
+              <div class="tile tile--scene research-scene reveal lg:col-span-7" data-scene>
+                <div class="scene"><Still /></div>
+              </div>
+            )}
+            {lab.i === 3 && Motif && (
+              <div class="tile tile--scene research-scene reveal lg:order-1 lg:col-span-7" data-scene>
+                <div class="scene"><Motif /></div>
+              </div>
+            )}
+          </>
+        ))}
       </div>
 
-      <div class="mt-14 grid gap-px overflow-hidden rounded-xs bg-[var(--color-line)] md:grid-cols-2">
-        {c.labs.map((lab, i) => (
-          <div class="reveal bg-[var(--color-limestone)] p-7 md:p-8" data-delay={(i % 2) * 90}>
-            <h2 class="display-md">{lab.name}</h2>
-            <p class="mt-2 text-sm text-[var(--color-ink-3)]">{lab.focus}</p>
-            <ul class="mt-5 space-y-2.5">
-              {lab.work.map((item) => (
-                <li class="flex gap-3 text-sm text-[var(--color-ink-2)]">
-                  <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--color-chlorophyll-ink)]" aria-hidden="true"></span>
-                  <span>{item}</span>
+      <div class="wrow">
+        <div class="tile tile--scene research-scene reveal max-lg:order-last lg:col-span-5" data-scene>
+          <div class="scene"><Papers /></div>
+        </div>
+        <section class="tile tile--paper reveal lg:col-span-7" aria-labelledby="papers-heading">
+          <div class="tile__pad">
+            <p class="w-eyebrow">{c.papersEyebrow}</p>
+            <h2 id="papers-heading" class="w-display tile__title mt-2">{c.papersHeading}</h2>
+            <p class="mt-4 max-w-2xl text-[var(--color-ink-2)]">{c.papersLede}</p>
+            <ol class="research-papers mt-7">
+              {c.papers.map((paper) => (
+                <li>
+                  <span class="w-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="currentColor" opacity=".3" />
+                      <path d="M8 11.5h7M8 15h7M8 18.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                      <path d="M14 2l5 5h-5Z" fill="currentColor" />
+                    </svg>
+                  </span>
+                  <span>{paper}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
-        ))}
+        </section>
+      </div>
+
+      <div class="wrow">
+        <section class="tile reveal lg:col-span-7" aria-labelledby="team-heading">
+          <div class="tile__pad flex h-full flex-col">
+            <p class="w-eyebrow">{c.teamEyebrow}</p>
+            <h2 id="team-heading" class="w-display tile__title mt-2">{c.teamHeading}</h2>
+            <p class="w-lede mt-5 mb-7 max-w-2xl">{c.teamBody}</p>
+            <div class="w-card mt-auto flex items-center gap-4">
+              <span class="badge flex-none" aria-hidden="true">
+                <svg viewBox="0 0 24 24" set:html={world.glyph} />
+              </span>
+              <div>
+                <p class="w-display text-xl">{c.directorName}</p>
+                <p class="w-muted mt-1 text-sm">{c.directorRole}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <CtaTile world={world} title={c.hiringNote} class="lg:col-span-5 research-hiring">
+          <a href={localizePath('/careers/', locale)} class="btn btn-solid">{c.hiringLink}</a>
+          <a href={`mailto:${site.email}`} class="btn btn-outline" dir="ltr">{site.email}</a>
+        </CtaTile>
       </div>
     </div>
-  </section>
-
-  <section class="surface-dark band bg-[var(--color-silt)] text-[var(--color-limestone)]" aria-labelledby="papers-heading">
-    <div class="shell grid gap-12 lg:grid-cols-12">
-      <div class="reveal reveal-inline lg:col-span-4">
-        <p class="eyebrow">{c.papersEyebrow}</p>
-        <h2 id="papers-heading" class="display-lg mt-3">{c.papersHeading}</h2>
-        <p class="lede mt-5">{c.papersLede}</p>
-      </div>
-
-      <ol class="lg:col-span-7 lg:col-start-6">
-        {c.papers.map((paper, i) => (
-          <li class="reveal border-t border-[var(--color-line-dark)] py-5 text-[#cddad3] last:border-b" data-delay={i * 90}>
-            {paper}
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="band-tight">
-    <div class="shell grid gap-10 lg:grid-cols-12">
-      <div class="reveal reveal-inline lg:col-span-4">
-        <p class="eyebrow">{c.teamEyebrow}</p>
-        <h2 class="display-lg mt-3">{c.teamHeading}</h2>
-      </div>
-      <div class="reveal lg:col-span-7 lg:col-start-6" data-delay="80">
-        <p class="text-[var(--color-ink-2)]">{c.teamBody}</p>
-
-        <div class="mt-8 border-t border-[var(--color-line)] pt-5">
-          <p class="display-md">{c.directorName}</p>
-          <p class="triad mt-1 text-xs text-[var(--color-ink-3)]">{c.directorRole}</p>
-        </div>
-
-        <p class="mt-8 text-sm text-[var(--color-ink-3)]">
-          {c.hiringNote}{' '}
-          <a href={localizePath('/careers/', locale)} class="text-[var(--color-nile)] underline underline-offset-4">
-            {c.hiringLink}
-          </a>{' '}
-          — <a href={`mailto:${site.email}`} class="text-[var(--color-nile)] underline underline-offset-4" dir="ltr">{site.email}</a>
-        </p>
-      </div>
-    </div>
-  </section>
+  </div>
 </Base>
+
+<style>
+  /* The statement: the label sits in the margin, the words take the room. */
+  .research-why { display: grid; gap: 1.25rem; }
+  .research-why__text {
+    max-width: 62rem;
+    font-size: clamp(1.3rem, 2.3vw, 2.1rem);
+    font-weight: 600;
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+  :global([dir='rtl']) .research-why__text { line-height: 1.6; }
+  @media (min-width: 1024px) {
+    .research-why { grid-template-columns: 11rem minmax(0, 1fr); padding-block: 3.5rem; }
+    .research-why > :first-child { padding-top: 0.7rem; }
+  }
+
+  .research-scene { aspect-ratio: 4 / 3; }
+  @media (min-width: 1024px) {
+    .research-scene { aspect-ratio: auto; min-height: 27rem; }
+  }
+
+  .research-mark { width: 4rem; height: 4rem; border-radius: 1.25rem; }
+  .research-mark svg { width: 2.4rem; height: 2.4rem; }
+
+  .research-work { display: grid; column-gap: 2rem; }
+  .research-work li {
+    position: relative;
+    padding-block: 0.8rem;
+    padding-inline-start: 1.5rem;
+    border-top: 1px solid var(--w-line);
+    line-height: 1.5;
+  }
+  /* A bubble for a bullet. */
+  .research-work li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0.15rem;
+    top: 1.3rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--w-accent);
+  }
+  @media (min-width: 768px) {
+    .research-work--wide { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Five columns wide, not twelve: the ask is set a size down. */
+  :global(.research-hiring .cta__title) { font-size: clamp(1.9rem, 3vw, 2.9rem); }
+
+  .research-papers li {
+    display: flex;
+    gap: 1rem;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--color-line);
+    line-height: 1.55;
+  }
+  .research-papers li:last-child { padding-bottom: 0; }
+</style>

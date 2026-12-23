@@ -5,8 +5,13 @@ import { useTranslations, localizePath, stripLocale, enabledLocales, languages, 
 
 interface Props {
   locale: Locale;
-  /** `dark` lets the bar sit transparently over a dark hero until scrolled. */
-  theme?: 'light' | 'dark';
+  /**
+   * `dark` lets the bar sit transparently over a dark hero until scrolled.
+   * `world` takes its colours from a product world's `--w-*` tokens on <body>.
+   */
+  theme?: 'light' | 'dark' | 'world';
+  /** Wordmark override — a world knows whether its sky is light or dark. */
+  logo?: 'light' | 'dark';
   /**
    * Where the language switcher should point, without a locale prefix.
    * Defaults to the current page — overridden on the 404, whose path has no
@@ -14,7 +19,8 @@ interface Props {
    */
   switcherPath?: string;
 }
-const { locale, theme = 'light', switcherPath } = Astro.props;
+const { locale, theme = 'light', logo, switcherPath } = Astro.props;
+const logoVariant = logo ?? (theme === 'dark' ? 'light' : 'dark');
 
 const t = useTranslations(locale);
 const here = stripLocale(Astro.url.pathname);
@@ -27,13 +33,13 @@ const isCurrent = (href: string) => here === href || (href !== '/' && here.start
   {t('skip')}
 </a>
 
-<header id="site-header" class:list={['site-header', theme === 'dark' && 'site-header--over-dark']} data-theme={theme}>
-  <div class="shell flex h-16 items-center justify-between gap-6 md:h-20">
+<header id="site-header" class:list={['site-header', theme === 'dark' && 'site-header--over-dark', theme === 'world' && 'site-header--world']} data-theme={theme}>
+  <div class="shell flex h-16 items-center justify-between gap-4 md:h-20 xl:gap-6">
     <a href={localizePath('/', locale)} class="shrink-0" aria-label={site.name}>
-      <Logo variant={theme === 'dark' ? 'light' : 'dark'} width={140} class="logo-mark" />
+      <Logo variant={logoVariant} width={140} class="logo-mark" />
     </a>
 
-    <nav class="hidden items-center gap-7 lg:flex" aria-label={t('nav.primary')}>
+    <nav class="hidden items-center gap-4 lg:flex xl:gap-7" aria-label={t('nav.primary')}>
       {nav.map((item) => (
         <a
           href={localizePath(item.href, locale)}
@@ -132,6 +138,15 @@ const isCurrent = (href: string) => here === href || (href !== '/' && here.start
     backdrop-filter: blur(10px);
     border-bottom-color: var(--color-line-dark);
   }
+
+  /* Inside a product world the bar is part of the world: its sky, its ink. */
+  .site-header--world {
+    background: color-mix(in srgb, var(--w-bg) 86%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom-color: color-mix(in srgb, var(--w-line) 70%, transparent);
+    color: var(--w-ink);
+  }
+  .site-header--world .nav-link::after { background: var(--w-accent); }
 
   .logo-mark {
     transition: opacity 0.2s var(--ease-out-soft);
@@ -247,6 +262,25 @@ const isCurrent = (href: string) => here === href || (href !== '/' && here.start
   }
 
   .lang-link--dark { border: 1px solid var(--color-line-dark); }
+
+  /* Inside a world the drawer is that world's surface, set in its display face. */
+  .site-header--world .mobile-menu {
+    background: var(--w-surface);
+    color: var(--w-ink);
+    border-top-color: var(--w-line);
+  }
+  .site-header--world .mobile-link {
+    font-family: var(--w-display);
+    font-variation-settings: var(--w-display-settings);
+    font-weight: 700;
+    border-bottom-color: var(--w-line);
+  }
+  .site-header--world .mobile-link:hover { color: var(--w-accent); }
+  .site-header--world .mobile-menu .border-t { border-color: var(--w-line); }
+  .site-header--world .lang-link--dark { border-color: var(--w-line); }
+  .site-header--world .lang-link,
+  .site-header--world .menu-toggle { border-radius: 999px; }
+  .site-header--world .menu-toggle { border-radius: 0.8rem; }
 
   @media (prefers-reduced-motion: reduce) {
     .mobile-menu[data-open] .mobile-link { animation: none; }

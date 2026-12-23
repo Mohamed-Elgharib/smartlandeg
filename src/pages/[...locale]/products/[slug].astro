@@ -2,8 +2,18 @@
 import { Image } from 'astro:assets';
 import Base from '~/layouts/Base.astro';
 import CompositionBar from '~/components/CompositionBar.astro';
-import SpecimenCard from '~/components/SpecimenCard.astro';
-import { getProducts, relatedProducts, productImage, categoryLabel, compositionNotes } from '~/lib/products';
+import ScrollBand from '~/components/ScrollBand.astro';
+import {
+  getProducts,
+  relatedProducts,
+  nextProduct,
+  productImage,
+  productCutout,
+  categoryLabel,
+  compositionNotes,
+  npkShares,
+} from '~/lib/products';
+import { getWorld, worldStyle } from '~/worlds';
 import { site } from '~/config/site';
 import { enabledLocales, defaultLocale, useTranslations, localizePath } from '~/i18n/utils';
 
@@ -19,11 +29,31 @@ export function getStaticPaths() {
 const { locale, product } = Astro.props;
 const t = useTranslations(locale);
 
-const img = productImage(product);
-const related = relatedProducts(product, locale);
+/* Each product page is its own world: palette, type and drawn scenes come
+   from src/worlds/<slug>/. This template is only the furniture. */
+const world = getWorld(product);
+const { Hero, Motif } = world;
+
+const shot = productImage(product);
+const cutout = productCutout(product);
 const category = categoryLabel(product.category, locale);
+/** Longest word of the name: the panel sizes the heading so that word always fits on one line. */
+const nameChars = Math.max(...product.name.split(/\s+/).map((word) => word.length), 1);
+const related = relatedProducts(product, locale);
+
+const next = nextProduct(product, locale);
+const nextWorld = getWorld(next);
+const nextCutout = productCutout(next);
+const nextShot = productImage(next);
+
+const contactHref = `${localizePath('/contact/', locale)}?product=${encodeURIComponent(product.name)}`;
+const specHref = `mailto:${site.email}?subject=${encodeURIComponent(`Specification sheet: ${product.name}`)}`;
+const categoryHref = `${localizePath('/products/', locale)}?category=${encodeURIComponent(product.category)}`;
 
 const hasCopy = product.features.length > 0 || product.components.length > 0 || product.sections.length > 0;
+const npk = product.npk ? npkShares(product.npk, { n: t('npk.n'), p: t('npk.p'), k: t('npk.k') }) : null;
+const peak = Math.max(...product.nutrients.map((n) => n.value), 1);
+const notes = product.nutrients.length > 0 ? compositionNotes(product) : [];
 
 const description = product.features.length
   ? `${product.name} — ${product.features[0]}`
@@ -46,231 +76,294 @@ const schema = {
     })),
   }),
 };
+
+/* Where the call-to-action tile scatters the world's glyph. */
+const scatter = [
+  { s: '11rem', x: '-2rem', y: '-3rem', dir: 'normal' },
+  { s: '6rem', x: '22%', y: '58%', dir: 'reverse' },
+  { s: '15rem', x: '38%', y: '-45%', dir: 'reverse' },
+  { s: '8rem', x: '4%', y: '62%', dir: 'normal' },
+];
 ---
 
-<Base locale={locale} title={product.name} description={description} schema={schema}>
-  <section class="surface-dark bg-[var(--color-silt)] text-[var(--color-limestone)]">
-    <div class="shell py-12 md:py-16">
-      <a
-        href={localizePath('/products/', locale)}
-        class="rise inline-flex items-center gap-2 text-xs text-[#8ba296] transition-colors hover:text-[var(--color-chlorophyll)]"
-        style="--i:0"
-      >
-        <span aria-hidden="true" class="rtl:-scale-x-100">←</span> {t('products.backToAll')}
-      </a>
+<Base
+  locale={locale}
+  title={product.name}
+  description={description}
+  schema={schema}
+  world={world}
+>
+  <div class="world" data-world={product.slug}>
+    <div class="world__grid">
+      <aside class="panel">
+        <div class="panel__head">
+          <a href={localizePath('/products/', locale)} class="panel__back rise" style="--i:0">
+            <span aria-hidden="true" class="rtl:-scale-x-100">←</span>
+            {t('products.backToAll')}
+          </a>
 
-      <div class="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-14">
-        <div class="rise lg:col-span-5" style="--i:1">
-          {/* 3:2 matches the source pack shots, so the whole artwork shows
-              without letterboxing it into a square. */}
-          <div class="flex aspect-3/2 items-center justify-center overflow-hidden rounded-xs bg-white">
-            {img ? (
-              <Image
-                src={img}
-                alt={product.imageAlt}
-                widths={[400, 640, 900]}
-                sizes="(min-width: 1024px) 30rem, 90vw"
-                class="h-full w-full object-contain"
-                loading="eager"
-              />
-            ) : (
-              <span class="eyebrow text-[var(--color-ink-3)]">{t('products.noImage')}</span>
-            )}
+          <div class="rise mt-7 flex items-center gap-3" style="--i:1">
+            <span class="badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" set:html={world.glyph} />
+            </span>
+            <p class="w-eyebrow">{category}</p>
           </div>
+
+          <h1 class="w-display panel__name rise mt-4" style={`--i:2;--name-chars:${nameChars}`}>{product.name}</h1>
         </div>
 
-        <div class="lg:col-span-7">
-          <p class="eyebrow rise" style="--i:1.5">{category}</p>
-          <h1 class="display-lg rise mt-3" style="--i:2">{product.name}</h1>
-
-          {product.npk && (
-            <div class="rise mt-8 max-w-md" style="--i:2.5">
-              <div class="flex items-baseline justify-between">
-                <h2 class="eyebrow">{t('products.analysis')}</h2>
-                <span class="triad text-sm text-[var(--color-limestone)]" dir="ltr">
-                  {product.npk.n}-{product.npk.p}-{product.npk.k}
-                </span>
+        <div class="panel__body">
+          <dl class="meta rise" style="--i:3">
+            {product.npk && (
+              <div>
+                <dt class="w-eyebrow">N-P-K</dt>
+                <dd class="triad" dir="ltr">{product.npk.n}-{product.npk.p}-{product.npk.k}</dd>
               </div>
-              <CompositionBar npk={product.npk} locale={locale} size="lg" animate class="mt-3" />
+            )}
+            <div>
+              <dt class="w-eyebrow">{t('products.category')}</dt>
+              <dd><a href={categoryHref} class="underline underline-offset-4">{category}</a></dd>
             </div>
+            <div>
+              <dt class="w-eyebrow">{t('products.line')}</dt>
+              <dd>{categoryLabel(product.line, locale)}</dd>
+            </div>
+            {(product.nutrients.length > 0 || product.components.length > 0) && (
+              <div>
+                <dt class="w-eyebrow">{t('products.elements')}</dt>
+                <dd class="triad">{product.nutrients.length || product.components.length}</dd>
+              </div>
+            )}
+          </dl>
+
+          <div class="rise mt-6 flex flex-wrap gap-2.5" style="--i:4">
+            <a href={contactHref} class="btn btn-primary">{t('products.request')}</a>
+            <a href={specHref} class="btn btn-outline">{t('products.spec')}</a>
+          </div>
+
+          {related.length > 0 && (
+            <nav class="more rise" style="--i:5" aria-label={`${t('products.others')} ${category}`}>
+              <p class="w-eyebrow">{t('products.others')} {category}</p>
+              <ul>
+                {related.map((p) => {
+                  const w = getWorld(p);
+                  return (
+                    <li>
+                      <a href={localizePath(`/products/${p.slug}/`, locale)}>
+                        <span class="w-chip" style={worldStyle(w)} aria-hidden="true">
+                          <svg viewBox="0 0 24 24" set:html={w.glyph} />
+                        </span>
+                        {p.name}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          )}
+        </div>
+      </aside>
+
+      <div class="tiles">
+        {/* 1 — the product, standing in its world. */}
+        <section class="tile tile--hero" data-scene data-pointer aria-label={product.name}>
+          {Hero ? (
+            <div class="scene"><Hero /></div>
+          ) : (
+            <div class="scene scene--plain" aria-hidden="true"></div>
           )}
 
-          {product.features.length > 0 && (
-            <div class="mt-9">
-              <h2 class="eyebrow rise" style="--i:3">{t('products.features')}</h2>
-              <ul class="mt-4 space-y-3">
-                {product.features.map((feature, i) => (
-                  <li class="rise flex gap-3.5 text-[#cddad3]" style={`--i:${3.5 + i * 0.3}`}>
-                    <svg
-                      viewBox="0 0 16 16"
-                      width="15"
-                      height="15"
-                      class="mt-1.5 shrink-0 text-[var(--color-chlorophyll)]"
-                      aria-hidden="true"
-                    >
-                      <path d="M2 8.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
+          <div class="hero__stage">
+            {cutout ? (
+              <div class="hero__product">
+                <Image src={cutout} alt={product.imageAlt} loading="eager" />
+              </div>
+            ) : shot ? (
+              <div class="hero__sticker">
+                <Image
+                  src={shot}
+                  alt={product.imageAlt}
+                  widths={[480, 720, 910]}
+                  sizes="(min-width: 1024px) 34rem, 74vw"
+                  loading="eager"
+                />
+              </div>
+            ) : null}
+          </div>
+
+          <p class="hero__tag w-eyebrow">{category}</p>
+        </section>
+
+        {/* 2 — the analysis, as the back of the label. */}
+        {(npk || product.components.length > 0) && (
+          <section class="tile tile--paper reveal">
+            <div class="tile__pad">
+              <p class="w-eyebrow">{t('products.analysis')}</p>
+              <h2 class="w-display tile__title mt-2">{t('products.composition')}</h2>
+
+              {npk && product.npk && (
+                <div class="mt-6">
+                  <div class="npk">
+                    {npk.map((part) => (
+                      <div class="npk__cell" style={`--fill:${part.color}`}>
+                        <p class="npk__sym" dir="ltr">{part.key}</p>
+                        <p class="w-display npk__num mt-2" dir="ltr">
+                          <span data-count={part.value}>{part.value}</span><small>%</small>
+                        </p>
+                        <p class="mt-1 text-xs text-[var(--color-ink-2)]">{part.label}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <CompositionBar npk={product.npk} locale={locale} size="lg" labels={false} class="mt-3" />
+                </div>
+              )}
+
+              {product.components.length > 0 && (
+                <table class="elements mt-6">
+                  <caption class="sr-only">{t('products.composition')} — {product.name}</caption>
+                  <tbody>
+                    {product.nutrients.length > 0
+                      ? product.nutrients.map((n, i) => (
+                          <tr>
+                            <th scope="row">{n.label}</th>
+                            <td class="elements__bar" aria-hidden="true">
+                              <span style={`--share:${(n.value / peak) * 100}%; --i:${i}`}></span>
+                            </td>
+                            <td class="triad text-end font-medium" dir="ltr">{n.value}%</td>
+                          </tr>
+                        ))
+                      : product.components.map((c) => (
+                          <tr>
+                            <td>{c}</td>
+                          </tr>
+                        ))}
+                  </tbody>
+                </table>
+              )}
+
+              {/* Whatever the label declares beyond `element: figure` — the
+                  source salt, the carrier, the amino acids — stays in print. */}
+              {notes.length > 0 && (
+                <ul class="mt-4 space-y-1.5 text-sm text-[var(--color-ink-2)]">
+                  {notes.map((note) => (
+                    <li>{note}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
+        )}
+
+        {/* 3 — the label's own artwork, redrawn, with the words printed on it. */}
+        {(Motif || world.words?.length) && (
+          <section class="tile reveal" data-scene>
+            {Motif && (
+              <div class="motif__art">
+                <div class="scene"><Motif /></div>
+              </div>
+            )}
+            {world.words && world.words.length > 0 && (
+              <div class="tile__pad">
+                <p class="w-eyebrow">{t('products.onLabel')}</p>
+                <div class="motif__words">
+                  {world.words.map((word) => (
+                    <p class="w-display" lang={word.lang} dir={word.lang === 'ar' ? 'rtl' : 'ltr'}>{word.text}</p>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* 4 — what it does. */}
+        {product.features.length > 0 && (
+          <section class="tile reveal">
+            <div class="tile__pad">
+              <h2 class="w-display tile__title">{t('products.features')}</h2>
+              <ul class="features mt-6">
+                {product.features.map((feature) => (
+                  <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" set:html={world.glyph} />
                     <span>{feature}</span>
                   </li>
                 ))}
               </ul>
             </div>
-          )}
+          </section>
+        )}
 
-          <div class="rise mt-10 flex flex-wrap gap-3" style="--i:5">
-            <a
-              href={`${localizePath('/contact/', locale)}?product=${encodeURIComponent(product.name)}`}
-              class="btn btn-primary"
-            >
-              {t('products.request')}
-            </a>
-            <a
-              href={`mailto:${site.email}?subject=${encodeURIComponent(`Specification sheet: ${product.name}`)}`}
-              class="btn btn-outline"
-            >
-              {t('products.spec')}
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  {/* The analysis as a table — the relief that keeps the meter from carrying data alone. */}
-  {(product.components.length > 0 || product.sections.length > 0) && (
-    <section class="band-tight">
-      <div class="shell grid gap-10 lg:grid-cols-12">
-        {product.components.length > 0 && (
-          <div class="reveal lg:col-span-5">
-            <h2 class="display-md">{t('products.composition')}</h2>
-            <table class="mt-5 w-full text-sm">
-              <caption class="sr-only">{t('products.composition')} — {product.name}</caption>
-              <tbody>
-                {product.nutrients.length > 0
-                  ? product.nutrients.map((n) => (
-                      <tr class="border-b border-[var(--color-line)]">
-                        <th scope="row" class="py-2.5 text-start font-normal text-[var(--color-ink-2)]">{n.label}</th>
-                        <td class="triad py-2.5 text-end font-medium" dir="ltr">{n.value}%</td>
-                      </tr>
-                    ))
-                  : product.components.map((c) => (
-                      <tr class="border-b border-[var(--color-line)]">
-                        <td class="py-2.5 text-[var(--color-ink-2)]">{c}</td>
-                      </tr>
-                    ))}
-              </tbody>
-            </table>
-
-            {/* The parsed rows above only carry `element: figure`. Anything else
-                the label declares — the source salt, the carrier, the amino
-                acids — would otherwise vanish the moment a product got parsed. */}
-            {product.nutrients.length > 0 && compositionNotes(product).length > 0 && (
-              <ul class="mt-4 space-y-1.5 text-sm text-[var(--color-ink-2)]">
-                {compositionNotes(product).map((note) => (
-                  <li>{note}</li>
+        {/* 5 — rates, timing and anything else the sheet lists. */}
+        {product.sections.map((section) => (
+          <section class="tile reveal">
+            <div class="tile__pad">
+              <h2 class="w-display tile__title">{section.heading}</h2>
+              <ul class="rows mt-5">
+                {section.items.map((item) => (
+                  <li>{item}</li>
                 ))}
               </ul>
-            )}
-          </div>
-        )}
+            </div>
+          </section>
+        ))}
 
-        {product.sections.length > 0 ? (
-          <div class="reveal lg:col-span-7" data-delay="90">
-            {product.sections.map((section) => (
-              <div class="mb-8 last:mb-0">
-                <h2 class="display-md">{section.heading}</h2>
-                <ul class="mt-4 space-y-2">
-                  {section.items.map((item) => (
-                    <li class="border-b border-[var(--color-line)] py-2.5 text-[var(--color-ink-2)]">{item}</li>
-                  ))}
-                </ul>
-              </div>
+        {/* The name, large, sliding across as the page goes by. */}
+        <ScrollBand world={world} words={[product.name]} />
+
+        {/* 6 — the ask. */}
+        <section class="tile tile--cta reveal">
+          <div class="cta__glyphs" aria-hidden="true">
+            {scatter.map((g) => (
+              <svg viewBox="0 0 24 24" style={`--s:${g.s}; --x:${g.x}; --y:${g.y}; --dir:${g.dir}`} set:html={world.glyph} />
             ))}
           </div>
-        ) : (
-          /* Nothing else to say about this product — fill the row with the
-             facts we do hold rather than leaving half the band empty. */
-          <div class="reveal lg:col-span-5 lg:col-start-8" data-delay="90">
-            <h2 class="display-md">{t('products.glance')}</h2>
-            <dl class="mt-5 text-sm">
-              <div class="flex justify-between gap-4 border-b border-[var(--color-line)] py-2.5">
-                <dt class="text-[var(--color-ink-2)]">{t('products.category')}</dt>
-                <dd>
-                  <a
-                    href={`${localizePath('/products/', locale)}?category=${encodeURIComponent(product.category)}`}
-                    class="underline underline-offset-4"
-                  >
-                    {category}
-                  </a>
-                </dd>
-              </div>
-              <div class="flex justify-between gap-4 border-b border-[var(--color-line)] py-2.5">
-                <dt class="text-[var(--color-ink-2)]">{t('products.line')}</dt>
-                <dd>{categoryLabel(product.line, locale)}</dd>
-              </div>
-              {product.npk && (
-                <div class="flex justify-between gap-4 border-b border-[var(--color-line)] py-2.5">
-                  <dt class="text-[var(--color-ink-2)]">N-P-K</dt>
-                  <dd class="triad" dir="ltr">{product.npk.n}-{product.npk.p}-{product.npk.k}</dd>
-                </div>
+          <div class="tile__pad relative">
+            <h2 class="w-display cta__title max-w-[16ch]">{product.name}</h2>
+            <p class="cta__note mt-4 max-w-xl">
+              {hasCopy ? (
+                <>
+                  {t('products.ratesNote')}{' '}
+                  <a href={contactHref}>{t('products.ratesLink')}</a>.
+                </>
+              ) : (
+                <>
+                  {t('products.preparing')}{' '}
+                  <a href={specHref}>{t('products.preparingLink')}</a>{' '}
+                  {t('products.preparingTail')}
+                </>
               )}
-              <div class="flex justify-between gap-4 border-b border-[var(--color-line)] py-2.5">
-                <dt class="text-[var(--color-ink-2)]">{t('products.elements')}</dt>
-                <dd class="triad">{product.nutrients.length || product.components.length}</dd>
-              </div>
-            </dl>
-            <p class="mt-5 text-sm text-[var(--color-ink-3)]">
-              {t('products.ratesNote')}{' '}
-              <a
-                href={`${localizePath('/contact/', locale)}?product=${encodeURIComponent(product.name)}`}
-                class="text-[var(--color-nile)] underline underline-offset-4"
-              >
-                {t('products.ratesLink')}
-              </a>.
             </p>
-          </div>
-        )}
-      </div>
-    </section>
-  )}
-
-  {!hasCopy && (
-    <section class="band-tight">
-      <div class="shell">
-        <p class="max-w-xl text-[var(--color-ink-2)]">
-          {t('products.preparing')}{' '}
-          <a
-            href={`mailto:${site.email}?subject=${encodeURIComponent(`Specification sheet: ${product.name}`)}`}
-            class="text-[var(--color-nile)] underline underline-offset-4"
-          >
-            {t('products.preparingLink')}
-          </a>{' '}
-          {t('products.preparingTail')}
-        </p>
-      </div>
-    </section>
-  )}
-
-  {related.length > 0 && (
-    <section class="band-tight border-t border-[var(--color-line)]">
-      <div class="shell">
-        <div class="flex items-end justify-between gap-6">
-          <h2 class="display-md reveal">{t('products.others')} {category}</h2>
-          <a
-            href={`${localizePath('/products/', locale)}?category=${encodeURIComponent(product.category)}`}
-            class="triad reveal text-xs text-[var(--color-ink-3)] underline underline-offset-4 hover:text-[var(--color-ink)]"
-          >
-            {t('cta.seeAll')}
-          </a>
-        </div>
-        <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {related.map((p, i) => (
-            <div class="reveal" data-delay={i * 80}>
-              <SpecimenCard product={p} locale={locale} href={localizePath(`/products/${p.slug}/`, locale)} />
+            <div class="mt-7 flex flex-wrap gap-2.5">
+              <a href={contactHref} class="btn btn-solid">{t('products.request')}</a>
+              <a href={specHref} class="btn btn-outline">{t('products.spec')}</a>
             </div>
-          ))}
-        </div>
+          </div>
+        </section>
+
+        {/* 7 — the door to the next world, already painted in its colours. */}
+        <a
+          href={localizePath(`/products/${next.slug}/`, locale)}
+          class="tile tile--next reveal"
+          style={worldStyle(nextWorld)}
+        >
+          <div class="tile__pad next__inner">
+            <div>
+              <p class="w-eyebrow">{t('products.next')}</p>
+              <p class="w-display next__name mt-2">{next.name}</p>
+              <span class="next__go mt-5" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="rtl:-scale-x-100">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </div>
+            {nextCutout ? (
+              <Image src={nextCutout} alt="" class="next__shot" loading="lazy" />
+            ) : nextShot ? (
+              <Image src={nextShot} alt="" widths={[320, 480]} sizes="14rem" class="next__shot next__shot--sticker" loading="lazy" />
+            ) : null}
+          </div>
+        </a>
       </div>
-    </section>
-  )}
+    </div>
+  </div>
+
 </Base>

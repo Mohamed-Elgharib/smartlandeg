@@ -1,0 +1,118 @@
+---
+/**
+ * Aeris Super — hero.
+ * The label's sky: pale halos widening behind a crown of white leaves, a band
+ * of cloud, and the green hills the pouch stands on.
+ */
+---
+
+<svg class="w-aeris-super-hero" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="hero-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2460ae"/>
+      <stop offset="0.55" stop-color="#5a96d9"/>
+      <stop offset="1" stop-color="#c2dcf7"/>
+    </linearGradient>
+    <radialGradient id="hero-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#hero-sky)"/>
+
+  <!-- halos: each ring a little brighter than the one outside it -->
+  <g class="w-aeris-super-far">
+    <circle class="w-aeris-super-halo" style="--i:3" cx="800" cy="540" r="800" fill="#ffffff" fill-opacity="0.07"/>
+    <circle class="w-aeris-super-halo" style="--i:2" cx="800" cy="540" r="620" fill="#ffffff" fill-opacity="0.09"/>
+    <circle class="w-aeris-super-halo" style="--i:1" cx="800" cy="540" r="450" fill="#ffffff" fill-opacity="0.11"/>
+    <circle class="w-aeris-super-halo" style="--i:0" cx="800" cy="540" r="300" fill="url(#hero-glow)"/>
+  </g>
+
+  <!-- sparks of light in the upper sky -->
+  <g fill="#ffffff">
+    <circle class="w-aeris-super-spark" style="--i:0" cx="212" cy="168" r="6"/>
+    <circle class="w-aeris-super-spark" style="--i:1" cx="436" cy="96" r="4"/>
+    <circle class="w-aeris-super-spark" style="--i:2" cx="1180" cy="122" r="5"/>
+    <circle class="w-aeris-super-spark" style="--i:3" cx="1404" cy="232" r="6"/>
+    <circle class="w-aeris-super-spark" style="--i:4" cx="1010" cy="70" r="3.5"/>
+    <circle class="w-aeris-super-spark" style="--i:5" cx="640" cy="150" r="3.5"/>
+  </g>
+
+  <!-- the crown: the label's ring of leaves, turning slowly behind the pouch -->
+  <g class="w-aeris-super-mid">
+    <g class="w-aeris-super-crown">
+      <g transform="translate(800 540) rotate(0) translate(0 -330) rotate(38) scale(1.55)"><path class="w-aeris-super-leaf" style="--i:0" d="M0-46C24-26 26 16 0 46C-26 16-24-26 0-46Z" fill="#ffffff"/></g>
+      <g transform="translate(800 540) rotate(25.7) translate(0 -330) rotate(38) scale(1.55)"><path class="w-aeris-super-leaf" style="--i:1" d="M0-46C24-26 26 16 0 46C-26 16-24-26 0-46Z" fill="#ffffff"/></g>
+      <g transform="translate(800 540) rotate(51.4) translate(0 -330) rotate(38) scale(1.55)"><path class="w-aeris-super-leaf" style="--i:2" d="M0-46C24-26 26 16 0 46C-26 16-24-26 0-46Z" fill="#ffffff"/></g>
+      <g transform="translate(800 540) rotate(77.1) translate(0 -330) rotate(38) scale(1.55)"><path class="w-aeris-super-leaf" style="--i:3" d="M0-46C24-26 26 16 0 46C-26 16-24-26 0-46Z" fill="#ffffff"/></g>
+      <g transform="translate(800 540) rotate(102.9) translate(0 -330) rotate(38) scale(1.55)"><path class="w-aeris-super-leaf" style="--i:4" d="M0-46C24-26 26 16 0 46C-26 16-24-26 0-46Z" fill="#ffffff"/></g>
+      <g transform="translate(800 540) rotate(128.6) translate(0 -330) rotate(38) scale(1.55)"><path class="w-aeris-super-leaf" style="--i:5" d="M0-46C24-26 26 16 0 46C-26 16-24-26 0-46Z" fill="#ffffff"/></g>
+      <g transform="translate(800 540) rotate(154.3) translate(0 -330) rotate(38) scale(1.55)"><path class="w-aeris-super-leaf" style="--i:6" d="M0-46C24-26 26 16 0 46C-26 16-24-26 0-46Z" fill="#ffffff"/></g>
+      <g transform="translate(800 540) rotate(180) translate(0 -330) rotate(38) scale(1.55)"><path class="w-aeris-super-leaf" style="--i:7" d="M0-46C24-26 26 16 0 46C-26 16-24-26 0-46Z" fill="#ffffff"/></g>
+      <g transform="translate(800 540) rotate(205.7) translate(0 -330) rotate(38) scale(1.55)"><path class="w-aeris-super-leaf" style="--i:8" d="M0-46C24-26 26 16 0 46C-26 16-24-26 0-46Z" fill="#ffffff"/></g>
+      <g transform="translate(800 540) rotate(231.4) translate(0 -330) rotate(38) scale(1.55)"><path class="w-aeris-super-leaf" style="--i:9" d="M0-46C24-26 26 16 0 46C-26 16-24-26 0-46Z" fill="#ffffff"/></g>
+      <g transform="translate(800 540) rotate(257.1) translate(0 -330) rotate(38) scale(1.55)"><path class="w-aeris-super-leaf" style="--i:10" d="M0-46C24-26 26 16 0 46C-26 16-24-26 0-46Z" fill="#ffffff"/></g>
+      <g transform="translate(800 540) rotate(282.9) translate(0 -330) rotate(38) scale(1.55)"><path class="w-aeris-super-leaf" style="--i:11" d="M0-46C24-26 26 16 0 46C-26 16-24-26 0-46Z" fill="#ffffff"/></g>
+      <g transform="translate(800 540) rotate(308.6) translate(0 -330) rotate(38) scale(1.55)"><path class="w-aeris-super-leaf" style="--i:12" d="M0-46C24-26 26 16 0 46C-26 16-24-26 0-46Z" fill="#ffffff"/></g>
+      <g transform="translate(800 540) rotate(334.3) translate(0 -330) rotate(38) scale(1.55)"><path class="w-aeris-super-leaf" style="--i:13" d="M0-46C24-26 26 16 0 46C-26 16-24-26 0-46Z" fill="#ffffff"/></g>
+    </g>
+  </g>
+
+  <!-- loose leaves on the breeze -->
+  <g fill="#ffffff" fill-opacity="0.85">
+    <g transform="translate(250 420) rotate(-30) scale(0.7)"><path class="w-aeris-super-stray" style="--i:0" d="M0-46C24-26 26 16 0 46C-26 16-24-26 0-46Z"/></g>
+    <g transform="translate(1370 470) rotate(40) scale(0.85)"><path class="w-aeris-super-stray" style="--i:1" d="M0-46C24-26 26 16 0 46C-26 16-24-26 0-46Z"/></g>
+    <g transform="translate(118 640) rotate(70) scale(0.5)"><path class="w-aeris-super-stray" style="--i:2" d="M0-46C24-26 26 16 0 46C-26 16-24-26 0-46Z"/></g>
+    <g transform="translate(1496 690) rotate(-55) scale(0.55)"><path class="w-aeris-super-stray" style="--i:3" d="M0-46C24-26 26 16 0 46C-26 16-24-26 0-46Z"/></g>
+  </g>
+
+  <!-- cloud band -->
+  <g class="w-aeris-super-cloud w-aeris-super-cloud--back">
+    <circle cx="-40" cy="758.5" r="90" fill="#dcebfb"/><circle cx="110" cy="748" r="120" fill="#dcebfb"/><circle cx="290" cy="756.4" r="96" fill="#dcebfb"/><circle cx="450" cy="744.5" r="130" fill="#dcebfb"/><circle cx="640" cy="753.6" r="104" fill="#dcebfb"/><circle cx="800" cy="746.6" r="124" fill="#dcebfb"/><circle cx="980" cy="755" r="100" fill="#dcebfb"/><circle cx="1150" cy="743.8" r="132" fill="#dcebfb"/><circle cx="1330" cy="755.7" r="98" fill="#dcebfb"/><circle cx="1480" cy="747.3" r="122" fill="#dcebfb"/><circle cx="1640" cy="757.8" r="92" fill="#dcebfb"/><rect x="-200" y="790" width="2000" height="210" fill="#dcebfb"/>
+  </g>
+  <g class="w-aeris-super-cloud w-aeris-super-cloud--front">
+    <circle cx="-80" cy="816.4" r="96" fill="#ffffff"/><circle cx="60" cy="820.6" r="84" fill="#ffffff"/><circle cx="220" cy="809.4" r="116" fill="#ffffff"/><circle cx="400" cy="819.2" r="88" fill="#ffffff"/><circle cx="560" cy="810.8" r="112" fill="#ffffff"/><circle cx="730" cy="818.5" r="90" fill="#ffffff"/><circle cx="900" cy="812.2" r="108" fill="#ffffff"/><circle cx="1070" cy="819.9" r="86" fill="#ffffff"/><circle cx="1240" cy="808.7" r="118" fill="#ffffff"/><circle cx="1420" cy="817.8" r="92" fill="#ffffff"/><circle cx="1580" cy="811.5" r="110" fill="#ffffff"/><circle cx="1720" cy="818.5" r="90" fill="#ffffff"/><rect x="-200" y="850" width="2000" height="150" fill="#ffffff"/>
+  </g>
+
+  <!-- hills -->
+  <g class="w-aeris-super-near">
+    <path d="M-40 900C140 838 330 836 520 880S900 930 1090 872 1440 828 1640 876V1000H-40Z" fill="#6bb37a"/>
+    <path transform="translate(180 846) scale(1)" d="M-72 34C-82 6-60-16-36-10C-30-44 30-50 40-14C68-20 84 12 70 34Z" fill="#3f8f58"/><path transform="translate(1420 838) scale(1.15)" d="M-72 34C-82 6-60-16-36-10C-30-44 30-50 40-14C68-20 84 12 70 34Z" fill="#3f8f58"/>
+    <path d="M-40 946C200 892 420 900 640 928S1040 962 1260 920 1500 902 1640 924V1000H-40Z" fill="#3f9358"/>
+    <path transform="translate(420 898) scale(0.8)" d="M-72 34C-82 6-60-16-36-10C-30-44 30-50 40-14C68-20 84 12 70 34Z" fill="#256e40"/><path transform="translate(1180 908) scale(0.9)" d="M-72 34C-82 6-60-16-36-10C-30-44 30-50 40-14C68-20 84 12 70 34Z" fill="#256e40"/>
+    <path d="M-40 984C260 944 560 946 800 956S1340 968 1640 950V1000H-40Z" fill="#2a7a47"/>
+  </g>
+</svg>
+
+<style is:inline>
+  .w-aeris-super-hero :is(.w-aeris-super-halo, .w-aeris-super-crown, .w-aeris-super-leaf, .w-aeris-super-stray, .w-aeris-super-spark) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* Depth: the far sky lags the scroll, the hills lead it; the pointer nudges both. */
+  .w-aeris-super-far  { transform: translate(calc(var(--mx, 0) * -8px),  calc(var(--p, 0.5) * 40px - 20px)); }
+  .w-aeris-super-mid  { transform: translate(calc(var(--mx, 0) * -16px), calc(var(--p, 0.5) * 20px - 10px)); }
+  .w-aeris-super-near { transform: translate(calc(var(--mx, 0) * 10px), 0); }
+  .w-aeris-super-far, .w-aeris-super-mid, .w-aeris-super-near { transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1); }
+
+  .w-aeris-super-halo  { animation: w-aeris-super-breathe 9s ease-in-out infinite; animation-delay: calc(var(--i) * -1.6s); }
+  .w-aeris-super-crown { animation: w-turn 90s linear infinite; }
+  .w-aeris-super-leaf  { animation: w-aeris-super-flutter 5s ease-in-out infinite; animation-delay: calc(var(--i) * -0.36s); }
+  .w-aeris-super-stray { animation: w-aeris-super-tumble 11s ease-in-out infinite; animation-delay: calc(var(--i) * -2.7s); }
+  .w-aeris-super-spark { animation: w-twinkle 3.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.6s); }
+
+  .w-aeris-super-cloud--back  { --drift: 70px;  animation: w-drift 26s ease-in-out infinite alternate; }
+  .w-aeris-super-cloud--front { --drift: -90px; animation: w-drift 19s ease-in-out infinite alternate; }
+
+  @keyframes w-aeris-super-breathe {
+    50% { transform: scale(1.045); }
+  }
+  @keyframes w-aeris-super-flutter {
+    50% { transform: rotate(9deg) scale(1.06); }
+  }
+  @keyframes w-aeris-super-tumble {
+    50% { transform: translate(26px, -34px) rotate(50deg); }
+  }
+</style>

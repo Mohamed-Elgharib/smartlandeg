@@ -1,54 +1,167 @@
 ---
 import Base from '~/layouts/Base.astro';
-import PageHeader from '~/components/PageHeader.astro';
+import PageMast from '~/components/PageMast.astro';
+import Post from '~/worlds/page-careers/Post.astro';
+import { getPageWorld } from '~/worlds';
 import { site } from '~/config/site';
-import { localeParams } from '~/i18n/utils';
+import { localeParams, useTranslations } from '~/i18n/utils';
 import { getCopy } from '~/i18n/content';
 
 export const getStaticPaths = localeParams;
 
 const { locale } = Astro.props;
+const t = useTranslations(locale);
 const c = getCopy(locale).careers;
+const world = getPageWorld('careers');
+const { Motif } = world;
+
+const applyHref = `mailto:${site.email}?subject=${encodeURIComponent('Application — Smart Land')}`;
+
+/* One growth stage per area, in the order the areas are listed: the seed is
+   studied, the seedling looked after, the plant raised, the fruit sent out.
+   Drawn on a 64 × 64 grid standing on the same soil line; `.fruit` is accent. */
+const stages = [
+  '<path d="M4 34c9-3 19-3 28-2s19 1 28-1v25q0 4-4 4H8q-4 0-4-4Z" opacity=".16"/><path d="M17 33c3-9 27-9 30 0Z" opacity=".34"/><ellipse class="fruit" cx="31" cy="44" rx="9" ry="6" transform="rotate(-24 31 44)"/><path d="M36 48c4 2 3 5 6 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M32 4c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12Z"/>',
+  '<path d="M6 60c4-11 48-11 52 0Z" opacity=".3"/><path d="M32 54V34" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M32 36C19 38 10 31 8 18c13-1 22 6 24 18Z"/><path d="M32 36c0-13 9-21 24-22 0 14-9 23-24 22Z" opacity=".65"/>',
+  '<path class="fruit" d="M17 40h30l-3 18q-.4 2-3 2H23q-2.6 0-3-2Z"/><path d="M32 40V14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M32 34c-10 2-17-3-19-12 10-1 17 4 19 12Z"/><path d="M32 34c0-9 7-14 19-14-1 10-8 15-19 14Z" opacity=".65"/><path d="M32 18C24 18 20 12 20 4c8 1 12 6 12 14Z" opacity=".65"/><path d="M32 18c0-8 4-13 12-14 0 8-4 14-12 14Z"/>',
+  '<path d="M6 60c4-9 48-9 52 0Z" opacity=".3"/><path d="M32 56V12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M32 48c-12 2-20-3-22-13 12-1 20 4 22 13Z"/><path d="M32 48c0-10 8-15 22-15-1 11-9 17-22 15Z" opacity=".65"/><path d="M32 28c-10 1-17-4-18-13 10 0 17 4 18 13Z" opacity=".65"/><path d="M32 28c0-9 7-13 18-13-1 9-8 14-18 13Z"/><path d="M32 14c-5-4-5-9 0-13 5 4 5 9 0 13Z"/><circle class="fruit" cx="23" cy="30" r="5"/><circle class="fruit" cx="42" cy="31" r="5"/><circle class="fruit" cx="24" cy="50" r="5"/><circle class="fruit" cx="42" cy="51" r="5"/>',
+];
+
+const scatter = [
+  { s: '11rem', x: '-2rem', y: '-3rem', dir: 'normal' },
+  { s: '7rem', x: '30%', y: '64%', dir: 'reverse' },
+  { s: '9rem', x: '4%', y: '58%', dir: 'normal' },
+];
 ---
 
-<Base locale={locale} title={c.title} description={c.lede}>
-  <PageHeader eyebrow={c.eyebrow} title={c.title} lede={c.lede} />
+<Base locale={locale} title={c.title} description={c.lede} world={world}>
+  <div class="world">
+    <div class="wpage">
+      <PageMast world={world} band={[t('nav.careers')]} eyebrow={c.eyebrow} title={c.title} lede={c.lede} />
 
-  <section class="band">
-    <div class="shell grid gap-12 lg:grid-cols-12">
-      <div class="reveal reveal-inline lg:col-span-4">
-        <p class="eyebrow">{c.areasEyebrow}</p>
-        <h2 class="display-lg mt-3">{c.areasHeading}</h2>
-        <p class="mt-5 text-[var(--color-ink-2)]">{c.areasBody}</p>
+      <section class="careers-areas" aria-labelledby="careers-areas-title">
+        <div class="wrow">
+          <div class="tile reveal lg:col-span-5">
+            <div class="tile__pad">
+              <p class="w-eyebrow">{c.areasEyebrow}</p>
+              <h2 id="careers-areas-title" class="w-display careers-heading mt-4">{c.areasHeading}</h2>
+              <p class="w-lede mt-5">{c.areasBody}</p>
+            </div>
+          </div>
+          <div class="tile tile--scene careers-growth reveal lg:col-span-7" data-delay="90" data-scene>
+            <div class="scene">{Motif && <Motif />}</div>
+          </div>
+        </div>
+
+        <ul class="careers-cards">
+          {c.areas.map((area, i) => (
+            <li class="tile careers-card reveal" data-delay={i * 80}>
+              <svg class="careers-stage" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true" focusable="false" set:html={stages[i % stages.length]} />
+              <div>
+                <h3 class="w-display careers-card__name">{area.name}</h3>
+                <p class="w-muted mt-2">{area.note}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div class="wrow">
+        <section class="tile tile--cta reveal lg:col-span-7" aria-labelledby="careers-apply-title">
+          <div class="cta__glyphs" aria-hidden="true">
+            {scatter.map((g) => (
+              <svg viewBox="0 0 24 24" style={`--s:${g.s}; --x:${g.x}; --y:${g.y}; --dir:${g.dir}`} set:html={world.glyph} />
+            ))}
+          </div>
+          <div class="tile__pad careers-apply">
+            <p class="w-eyebrow careers-apply__eyebrow">{c.applyEyebrow}</p>
+            <h2 id="careers-apply-title" class="w-display cta__title mt-4">{c.applyHeading}</h2>
+            <p class="careers-apply__body mt-5 max-w-xl">{c.applyBody}</p>
+            <div class="careers-apply__act">
+              <a href={applyHref} class="btn btn-solid">{c.applyCta}</a>
+              <span class="triad text-sm" dir="ltr">{site.email}</span>
+            </div>
+          </div>
+        </section>
+        <div class="tile tile--scene careers-post reveal lg:col-span-5" data-delay="90" data-scene>
+          <div class="scene"><Post /></div>
+        </div>
       </div>
-
-      <ul class="lg:col-span-7 lg:col-start-6">
-        {c.areas.map((area, i) => (
-          <li class="reveal border-t border-[var(--color-line)] py-5 last:border-b" data-delay={i * 80}>
-            <h3 class="display-md">{area.name}</h3>
-            <p class="mt-1.5 text-sm text-[var(--color-ink-2)]">{area.note}</p>
-          </li>
-        ))}
-      </ul>
     </div>
-  </section>
-
-  <section class="surface-dark band-tight bg-[var(--color-silt)] text-[var(--color-limestone)]">
-    <div class="shell grid gap-10 lg:grid-cols-12">
-      <div class="reveal reveal-inline lg:col-span-5">
-        <p class="eyebrow">{c.applyEyebrow}</p>
-        <h2 class="display-lg mt-3">{c.applyHeading}</h2>
-      </div>
-      <div class="reveal lg:col-span-6 lg:col-start-7" data-delay="90">
-        <p class="lede">{c.applyBody}</p>
-        <a
-          href={`mailto:${site.email}?subject=${encodeURIComponent('Application — Smart Land')}`}
-          class="btn btn-primary mt-7"
-        >
-          {c.applyCta}
-        </a>
-        <p class="triad mt-4 text-xs text-[#7b9086]" dir="ltr">{site.email}</p>
-      </div>
-    </div>
-  </section>
+  </div>
 </Base>
+
+<style>
+  .careers-areas {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+  .careers-heading { font-size: clamp(2rem, 3.4vw, 3.25rem); }
+
+  .careers-growth { aspect-ratio: 4 / 3; }
+  .careers-post { aspect-ratio: 5 / 4; }
+  @media (min-width: 640px) {
+    .careers-growth,
+    .careers-post { aspect-ratio: 16 / 9; }
+  }
+  @media (min-width: 1024px) {
+    .careers-growth { aspect-ratio: auto; min-height: 25rem; }
+    .careers-post { aspect-ratio: auto; min-height: 27rem; }
+  }
+
+  /* The seed-to-fruit row reads in the same direction as the cards under it. */
+  :global([dir='rtl']) .careers-growth .scene { transform: scaleX(-1); }
+
+  .careers-cards {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .careers-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+  .careers-card__name { font-size: clamp(1.3rem, 1.7vw, 1.6rem); line-height: 1.12; }
+  .careers-stage {
+    flex: none;
+    width: 4.5rem;
+    height: 4.5rem;
+    transform-origin: 50% 100%;
+    transition: transform 0.5s var(--ease-out-soft);
+  }
+  .careers-stage :global(.fruit) { fill: var(--w-accent); }
+  .careers-card:hover .careers-stage { transform: scale(1.1) rotate(-3deg); }
+  @media (min-width: 640px) {
+    .careers-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .careers-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .careers-card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2.25rem;
+      padding: 1.75rem;
+    }
+    .careers-stage { width: 6rem; height: 6rem; }
+  }
+
+  .careers-apply {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .careers-apply__eyebrow { color: inherit; }
+  .careers-apply__body { font-size: 1.0625rem; line-height: 1.6; }
+  .careers-apply__act {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.25rem;
+    margin-top: auto;
+    padding-top: 2rem;
+  }
+</style>

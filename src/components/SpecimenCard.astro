@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import CompositionBar from './CompositionBar.astro';
-import { productImage, categoryLabel, type Product } from '~/lib/products';
+import { productImage, productCutout, categoryLabel, isFlagship, type Product } from '~/lib/products';
+import { getWorld, worldStyle } from '~/worlds';
 import { useTranslations, type Locale } from '~/i18n/utils';
 
 interface Props {
@@ -13,6 +14,11 @@ interface Props {
 const { product, href, locale = 'en' } = Astro.props;
 const t = useTranslations(locale);
 const img = productImage(product);
+const cutout = productCutout(product);
+
+/* The card is a window onto the product's world: same sky colour, same emblem
+   as the page it opens. See src/worlds/. */
+const world = getWorld(product);
 
 /** Non-NPK products still declare an analysis — show the first few elements. */
 const chips = product.nutrients.slice(0, 4);
@@ -20,26 +26,34 @@ const chips = product.nutrients.slice(0, 4);
 
 <article class="specimen group h-full">
   <a href={href} class="flex h-full flex-col outline-none">
-    {/* The pack shots are 3:2 with a wide brand backdrop behind a centred
-        product. A square tile with object-cover trims the outer backdrop and
-        lets the product itself fill the card. White, not off-white: some shots
-        ship with a baked-in white background that any tint would box in. */}
-    <div class="relative flex aspect-square items-center justify-center overflow-hidden bg-white">
-      {img ? (
-        <Image
-          src={img}
-          alt={product.imageAlt}
-          widths={[240, 400, 640]}
-          sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 90vw"
-          class="h-full w-full object-cover object-center transition-transform duration-[600ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.06]"
-          loading="lazy"
-        />
+    <div class="stage" style={worldStyle(world)}>
+      <svg class="stage__glyph" viewBox="0 0 24 24" aria-hidden="true" set:html={world.glyph} />
+
+      {cutout ? (
+        <Image src={cutout} alt={product.imageAlt} class="stage__cut" loading="lazy" />
+      ) : img ? (
+        /* No clean cut-out for this pack shot, so the photo goes up whole, as
+           a sticker — the same way its own page shows it. */
+        <span class="stage__sticker">
+          <Image
+            src={img}
+            alt={product.imageAlt}
+            widths={[240, 400, 640]}
+            sizes="(min-width: 1024px) 18rem, (min-width: 640px) 38vw, 76vw"
+            loading="lazy"
+          />
+        </span>
       ) : (
-        <span class="eyebrow">{t('products.noImage')}</span>
+        <span class="eyebrow stage__none">{t('products.noImage')}</span>
       )}
-      <span class="eyebrow absolute start-3 top-3 rounded-xs bg-white/85 px-1.5 py-0.5 text-[0.625rem] backdrop-blur-sm">
-        {categoryLabel(product.category, locale)}
-      </span>
+
+      <span class="eyebrow stage__tag">{categoryLabel(product.category, locale)}</span>
+      {isFlagship(product) && (
+        <span class="eyebrow stage__flag">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.4 6.2 19.8l1.5-6.4L2.8 9.1l6.5-.6z" fill="currentColor" /></svg>
+          {t('products.flagship')}
+        </span>
+      )}
     </div>
 
     <div class="flex flex-1 flex-col gap-3 border-t border-[var(--color-line)] p-5">
@@ -66,3 +80,91 @@ const chips = product.nutrients.slice(0, 4);
     </div>
   </a>
 </article>
+
+<style>
+  .stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 2px 2px 0 0;
+    background:
+      radial-gradient(70% 60% at 50% 45%, color-mix(in srgb, var(--w-accent) 26%, transparent), transparent 72%),
+      var(--w-bg);
+  }
+
+  /* The world's emblem, oversized and faint, behind the product. */
+  .stage__glyph {
+    position: absolute;
+    inset-inline-end: -14%;
+    bottom: -16%;
+    width: 68%;
+    height: 68%;
+    color: var(--w-accent);
+    opacity: 0.2;
+    transition: transform 0.8s var(--ease-out-soft);
+  }
+  .group:hover .stage__glyph { transform: rotate(-14deg) scale(1.08); }
+
+  .stage__cut {
+    position: relative;
+    height: 78%;
+    width: auto;
+    max-width: 82%;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.25));
+    transition: transform 0.6s var(--ease-out-soft);
+  }
+  .group:hover .stage__cut { transform: translateY(-5%) rotate(-3deg); }
+
+  .stage__sticker {
+    position: relative;
+    width: 84%;
+    padding: 0.3rem;
+    border-radius: 0.9rem;
+    background: #fff;
+    box-shadow: 0 14px 24px -10px rgb(0 0 0 / 0.4);
+    rotate: -3deg;
+    transition: rotate 0.6s var(--ease-out-soft), transform 0.6s var(--ease-out-soft);
+  }
+  .stage__sticker :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.6rem;
+  }
+  .group:hover .stage__sticker { rotate: 0deg; transform: translateY(-3%); }
+
+  .stage__none { color: var(--w-muted); }
+
+  .stage__tag {
+    position: absolute;
+    inset-inline-start: 0.75rem;
+    top: 0.75rem;
+    padding: 0.2rem 0.45rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--w-bg) 70%, transparent);
+    backdrop-filter: blur(6px);
+    color: var(--w-ink);
+    font-size: 0.625rem;
+  }
+  .stage__flag {
+    position: absolute;
+    inset-inline-end: 0.75rem;
+    top: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.5rem 0.2rem 0.4rem;
+    border-radius: 999px;
+    background: var(--w-accent);
+    color: var(--w-accent-ink);
+    font-size: 0.625rem;
+  }
+  .stage__flag svg { width: 0.75rem; height: 0.75rem; }
+  /* `.surface-dark .eyebrow` would recolour the tag on the dark home band. */
+  :global(.surface-dark) .stage__tag { color: var(--w-ink); }
+  :global(.surface-dark) .stage__flag { color: var(--w-accent-ink); }
+</style>

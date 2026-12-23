@@ -1,6 +1,11 @@
 ---
 import Base from '~/layouts/Base.astro';
-import PageHeader from '~/components/PageHeader.astro';
+import PageMast from '~/components/PageMast.astro';
+import CtaTile from '~/components/CtaTile.astro';
+import Flag from '~/worlds/page-about/Flag.astro';
+import Sapling from '~/worlds/page-about/Sapling.astro';
+import Tree from '~/worlds/page-about/Tree.astro';
+import { getPageWorld } from '~/worlds';
 import { facts } from '~/config/site';
 import { products } from '~/lib/products';
 import { localeParams, useTranslations, localizePath } from '~/i18n/utils';
@@ -12,6 +17,12 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 const c = getCopy(locale).about;
 
+const world = getPageWorld('about');
+const { Motif } = world;
+
+/** One landscape in three panels, one per phase; the road runs through all of them. */
+const milestones = [Flag, Sapling, Tree];
+
 const vars = {
   years: facts.yearsExperience,
   researchers: facts.researchers,
@@ -20,88 +31,170 @@ const vars = {
 };
 ---
 
-<Base locale={locale} title={c.title} description={fill(c.lede, vars)}>
-  <PageHeader eyebrow={c.eyebrow} title={c.title} lede={fill(c.lede, vars)} />
+<Base locale={locale} title={c.title} description={fill(c.lede, vars)} world={world}>
+  <div class="world">
+    <div class="wpage">
+      <PageMast world={world} band={[t('nav.about')]} eyebrow={c.eyebrow} title={c.title} lede={fill(c.lede, vars)} />
 
-  {/* --------------------------------------------------------- the ambition */}
-  <section class="band">
-    <div class="shell grid gap-12 lg:grid-cols-12">
-      <div class="reveal reveal-inline lg:col-span-4">
-        <h2 class="display-lg">{c.ambitionHeading}</h2>
-      </div>
-      <div class="lg:col-span-7 lg:col-start-6">
-        <p class="lede reveal">{c.ambitionLede}</p>
-        <p class="reveal mt-5 text-[var(--color-ink-2)]" data-delay="90">{fill(c.ambitionBody, vars)}</p>
-      </div>
-    </div>
-  </section>
-
-  {/* ------------------------------------------------------------- roadmap */}
-  <section class="surface-dark band bg-[var(--color-silt)] text-[var(--color-limestone)]" aria-labelledby="roadmap-heading">
-    <div class="shell">
-      <div class="reveal">
-        <p class="eyebrow">{c.roadmapEyebrow}</p>
-        <h2 id="roadmap-heading" class="display-lg mt-3 max-w-2xl">{c.roadmapHeading}</h2>
-      </div>
-
-      <ol class="mt-12 grid gap-px overflow-hidden rounded-xs bg-[var(--color-line-dark)] md:grid-cols-3">
-        {c.roadmap.map((phase, i) => (
-          <li class="reveal bg-[var(--color-silt)] p-7" data-delay={i * 110}>
-            <p
-              class:list={['triad text-sm font-medium', phase.future ? 'text-[var(--color-chlorophyll)]' : 'text-[#8ba296]']}
-              dir="ltr"
-            >
-              {phase.span}
-            </p>
-            <h3 class="display-md mt-3">{phase.title}</h3>
-            <p class="mt-3 text-sm leading-relaxed text-[#b9c9c0]">{phase.body}</p>
-          </li>
-        ))}
-      </ol>
-
-      <p class="reveal triad mt-8 text-xs text-[#7b9086]" data-delay="120">{fill(c.roadmapFoot, vars)}</p>
-    </div>
-  </section>
-
-  {/* --------------------------------------------------- vision / mission */}
-  <section class="band">
-    <div class="shell grid gap-10 md:grid-cols-3">
-      {c.pillars.map((block, i) => (
-        <div class="reveal border-t-2 border-[var(--color-chlorophyll)] pt-5" data-delay={i * 100}>
-          <h2 class="eyebrow">{block.label}</h2>
-          <p class="mt-4 text-[var(--color-ink-2)]">{block.body}</p>
+      {/* ------------------------------------------------------ the ambition */}
+      <section class="tile reveal" aria-labelledby="ambition-heading">
+        <div class="tile__pad grid gap-6 lg:grid-cols-12 lg:gap-10">
+          <h2 id="ambition-heading" class="w-display about-ambition__title lg:col-span-5">{c.ambitionHeading}</h2>
+          <div class="lg:col-span-7">
+            <p class="about-ambition__lede">{c.ambitionLede}</p>
+            <p class="w-muted mt-5 max-w-3xl leading-relaxed">{fill(c.ambitionBody, vars)}</p>
+          </div>
         </div>
-      ))}
-    </div>
-  </section>
+      </section>
 
-  {/* ---------------------------------------------------------- principles */}
-  <section class="band-tight border-t border-[var(--color-line)]">
-    <div class="shell grid gap-10 lg:grid-cols-12">
-      <div class="reveal reveal-inline lg:col-span-4">
-        <p class="eyebrow">{c.principlesEyebrow}</p>
-        <h2 class="display-lg mt-3">{c.principlesHeading}</h2>
-      </div>
-      <ul class="lg:col-span-7 lg:col-start-6">
-        {c.principles.map((principle, i) => (
-          <li
-            class="reveal border-t border-[var(--color-line)] py-4 text-[var(--color-ink-2)] first:border-t-0 first:pt-0"
-            data-delay={i * 60}
+      {/* ----------------------------------------------------------- roadmap */}
+      <section class="tile reveal" aria-labelledby="roadmap-heading">
+        <div class="tile__pad">
+          <p class="w-eyebrow">{c.roadmapEyebrow}</p>
+          <h2 id="roadmap-heading" class="w-display tile__title mt-2 max-w-2xl">{c.roadmapHeading}</h2>
+        </div>
+
+        <ol class="about-road">
+          {c.roadmap.map((phase, i) => {
+            const Milestone = milestones[i];
+            return (
+              <li class="about-road__phase">
+                {Milestone && (
+                  <div class="about-road__art" data-scene>
+                    <div class="scene"><Milestone /></div>
+                  </div>
+                )}
+                <div class="about-road__text">
+                  <p class:list={['about-road__span', phase.future && 'about-road__span--future']}>
+                    <span dir="ltr">{phase.span}</span>
+                  </p>
+                  <h3 class="w-display about-road__title mt-3">{phase.title}</h3>
+                  <p class="w-muted mt-2 leading-relaxed">{phase.body}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+
+        <p class="about-road__foot">{fill(c.roadmapFoot, vars)}</p>
+      </section>
+
+      {/* ------------------------------------------------- vision / mission */}
+      <div class="wrow">
+        {c.pillars.map((block, i) => (
+          <section
+            class:list={['tile reveal lg:col-span-4', i === 1 && 'tile--deep']}
+            data-delay={i * 90}
+            aria-labelledby={`pillar-${i}`}
           >
-            {principle}
-          </li>
+            <div class="tile__pad">
+              <h2 id={`pillar-${i}`} class="w-display tile__title">{block.label}</h2>
+              <p class="w-muted mt-4 leading-relaxed">{block.body}</p>
+            </div>
+          </section>
         ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="surface-dark bg-[var(--color-silt-900)] text-[var(--color-limestone)]">
-    <div class="shell flex flex-col items-start justify-between gap-8 py-14 md:flex-row md:items-center">
-      <h2 class="display-md reveal max-w-lg">{c.closerHeading}</h2>
-      <div class="reveal flex flex-wrap gap-3" data-delay="100">
-        <a href={localizePath('/research/', locale)} class="btn btn-primary">{t('cta.labs')}</a>
-        <a href={localizePath('/contact/', locale)} class="btn btn-outline">{t('cta.contact')}</a>
       </div>
+
+      {/* ------------------------------------------- the people, the principles */}
+      <div class="wrow">
+        <div class="tile tile--scene about-team reveal lg:col-span-6" data-scene>
+          <div class="scene">{Motif && <Motif />}</div>
+        </div>
+        <section class="tile reveal lg:col-span-6" data-delay="90" aria-labelledby="principles-heading">
+          <div class="tile__pad">
+            <p class="w-eyebrow">{c.principlesEyebrow}</p>
+            <h2 id="principles-heading" class="w-display tile__title mt-2">{c.principlesHeading}</h2>
+            <ul class="about-principles mt-6">
+              {c.principles.map((principle) => (
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" set:html={world.glyph} />
+                  <span>{principle}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <CtaTile world={world} title={c.closerHeading}>
+        <a href={localizePath('/research/', locale)} class="btn btn-solid">{t('cta.labs')}</a>
+        <a href={localizePath('/contact/', locale)} class="btn btn-outline">{t('cta.contact')}</a>
+      </CtaTile>
     </div>
-  </section>
+  </div>
 </Base>
+
+<style>
+  .about-ambition__title { font-size: clamp(2.1rem, 4vw, 3.75rem); }
+  .about-ambition__lede {
+    font-size: clamp(1.2rem, 1.9vw, 1.65rem);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  :global([dir='rtl']) .about-ambition__lede { line-height: 1.7; }
+
+  /* The three panels touch, so on a wide screen the road is unbroken. */
+  .about-road { display: grid; }
+  .about-road__art {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+  }
+  /* The road is read in the direction of the text. */
+  :global([dir='rtl']) .about-road__art .scene { transform: scaleX(-1); }
+  .about-road__text { padding: 1.5rem; }
+  .about-road__title { font-size: clamp(1.35rem, 1.8vw, 1.7rem); }
+
+  .about-road__span {
+    display: inline-block;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--w-ink) 9%, transparent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .about-road__span--future {
+    background: var(--w-accent);
+    color: var(--w-accent-ink);
+  }
+  .about-road__foot {
+    margin-inline: 1.5rem;
+    padding-block: 1.1rem 1.35rem;
+    border-top: 1px solid var(--w-line);
+    font-size: 0.875rem;
+    color: var(--w-muted);
+  }
+
+  @media (min-width: 768px) {
+    .about-road { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    /* A pixel of overlap hides the seam where two panels meet. */
+    .about-road__art { overflow: visible; }
+    .about-road__art .scene { inset-inline: -1px; }
+    .about-road__text { padding: 1.75rem 2.25rem 2.25rem; }
+    .about-road__foot { margin-inline: 2.25rem; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .about-road__text { padding-inline: 1.25rem; }
+  }
+
+  .about-team { aspect-ratio: 4 / 3; }
+  @media (min-width: 1024px) {
+    .about-team { aspect-ratio: auto; min-height: 34rem; }
+  }
+
+  .about-principles li {
+    display: flex;
+    gap: 0.9rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--w-line);
+    line-height: 1.55;
+  }
+  .about-principles li:last-child { padding-bottom: 0; }
+  .about-principles svg {
+    flex: none;
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-top: 0.1rem;
+    color: var(--w-accent);
+  }
+</style>

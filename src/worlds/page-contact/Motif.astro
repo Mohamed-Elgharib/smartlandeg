@@ -1,0 +1,123 @@
+---
+/**
+ * Contact — motif.
+ * The letter's journey, an hour later: up from a farmhouse, a loop over the
+ * furrows and the canal under a rising moon, and down toward the post box.
+ */
+---
+
+<svg class="w-page-contact-motif" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="motif-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d1a4d"/>
+      <stop offset="0.4" stop-color="#6d3170"/>
+      <stop offset="0.68" stop-color="#e0705f"/>
+    </linearGradient>
+    <path id="motif-frond" d="M0 0C34-46 112-52 158 22C112-8 54-12 0 0Z"/>
+    <g id="motif-crown">
+      <g fill="#24414a"><use href="#motif-frond" transform="rotate(-58)"/><use href="#motif-frond" transform="scale(-1 1) rotate(-58)"/><use href="#motif-frond" transform="rotate(34) scale(0.86)"/><use href="#motif-frond" transform="scale(-1 1) rotate(34) scale(0.86)"/></g>
+      <g fill="#33605f"><use href="#motif-frond" transform="rotate(-20)"/><use href="#motif-frond" transform="scale(-1 1) rotate(-20)"/><use href="#motif-frond" transform="rotate(8) scale(0.94)"/><use href="#motif-frond" transform="scale(-1 1) rotate(8) scale(0.94)"/></g>
+    </g>
+    <path id="motif-trunk" d="M-9 0C-4 120-14 230-26 340H22C14 230 14 120 9 0Z" fill="#3d2048"/>
+    <path id="motif-bush" d="M-72 34C-82 6-60-16-36-10C-30-44 30-50 40-14C68-20 84 12 70 34Z"/>
+    <mask id="motif-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+      <path class="w-page-contact-draw" pathLength="1" stroke-dasharray="1 1" d="M330 560C350 420 440 330 560 330C690 330 700 480 600 478C500 474 520 300 700 262C760 250 800 250 846 256" fill="none" stroke="#ffffff" stroke-width="30"/>
+    </mask>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#motif-sky)"/>
+  <g fill="#ffe3cc">
+    <circle class="w-page-contact-star" style="--i:0" cx="260" cy="130" r="5"/><circle class="w-page-contact-star" style="--i:1" cx="430" cy="210" r="4"/><circle class="w-page-contact-star" style="--i:2" cx="640" cy="104" r="5"/><circle class="w-page-contact-star" style="--i:3" cx="900" cy="80" r="4"/><circle class="w-page-contact-star" style="--i:4" cx="1100" cy="120" r="5"/><circle class="w-page-contact-star" style="--i:5" cx="1500" cy="150" r="4"/><circle class="w-page-contact-star" style="--i:6" cx="96" cy="270" r="4"/>
+  </g>
+
+  <!-- the moon coming up -->
+  <circle class="w-page-contact-moonglow" cx="1262" cy="236" r="190" fill="#ffe9c4" fill-opacity="0.13"/>
+  <circle cx="1262" cy="236" r="112" fill="#ffedcf"/>
+  <g fill="#f6d3ae"><circle cx="1230" cy="204" r="20"/><circle cx="1296" cy="262" r="28"/><circle cx="1238" cy="282" r="12"/></g>
+  <path class="w-page-contact-cloud" style="--drift:-60px" fill="#b5506c" fill-opacity="0.85" d="M1160 346a22 22 0 0 1 22-22h70a42 42 0 0 1 78-10a34 34 0 0 1 56 10h110a22 22 0 0 1 0 44h-314a22 22 0 0 1-22-22Z"/>
+  <path class="w-page-contact-cloud" style="--drift:70px" fill="#a0486c" fill-opacity="0.8" d="M40 420a22 22 0 0 1 22-22h50a42 42 0 0 1 78-10a34 34 0 0 1 56 10h60a22 22 0 0 1 0 44H62a22 22 0 0 1-22-22Z"/>
+
+  <!-- hills, then a patchwork of fields -->
+  <path d="M-40 560C160 480 380 490 600 548S1000 570 1180 520 1480 490 1640 530V900H-40Z" fill="#8a3f68"/>
+  <path d="M-40 610C240 560 480 572 760 600S1320 590 1640 566V900H-40Z" fill="#5d3468"/>
+  <path d="M-40 660C240 616 520 626 800 650S1360 646 1640 622V900H-40Z" fill="#4d6262"/>
+  <g fill="none" stroke="#6b8a78" stroke-width="9" stroke-linecap="round">
+    <path d="M560 660L470 742M640 662L580 744M720 668L692 748M800 672L808 750M880 674L922 750M960 674L1034 748M1040 672L1146 742"/>
+  </g>
+  <!-- the canal -->
+  <path d="M-40 748C260 716 560 768 860 772S1360 742 1640 720V772C1360 792 1140 822 860 822S240 770-40 802Z" fill="#c9607a"/>
+  <path d="M-40 748C260 716 560 768 860 772S1360 742 1640 720V734C1360 758 1140 790 860 788S260 734-40 764Z" fill="#ff9e7c"/>
+  <g fill="none" stroke="#ffe3cc" stroke-width="6" stroke-linecap="round" stroke-opacity="0.8">
+    <path class="w-page-contact-glint" style="--i:0" d="M470 782H550"/><path class="w-page-contact-glint" style="--i:1" d="M760 802H860"/><path class="w-page-contact-glint" style="--i:2" d="M1080 796H1150"/>
+  </g>
+
+  <!-- where the letter starts: a farmhouse with somebody in -->
+  <g transform="translate(330 690)">
+    <g transform="translate(-118 -190) scale(0.62)"><use href="#motif-trunk"/><g class="w-page-contact-crown" style="--i:0"><use href="#motif-crown"/></g></g>
+    <path d="M-86-90H86V20H-86Z" fill="#f0a285"/><path d="M40-90H86V20H40Z" fill="#d17c74"/>
+    <path d="M-106-86L-70-144H70L106-86Z" fill="#53284f"/>
+    <rect x="-60" y="-62" width="38" height="38" rx="6" fill="#ffe9a8"/>
+    <path d="M-6 20V-40A20 20 0 0 1 34-40V20Z" fill="#6d3566"/>
+    <use href="#motif-bush" transform="translate(-100 -4) scale(0.6)" fill="#2f5558"/>
+    <use href="#motif-bush" transform="translate(112 2) scale(0.5)" fill="#2f5558"/>
+  </g>
+
+  <!-- its path through the air -->
+  <g mask="url(#motif-reveal)">
+    <path d="M330 560C350 420 440 330 560 330C690 330 700 480 600 478C500 474 520 300 700 262C760 250 800 250 846 256" fill="none" stroke="#ffe3cc" stroke-width="8" stroke-linecap="round" stroke-dasharray="3 25"/>
+  </g>
+  <g class="w-page-contact-arrive">
+    <g class="w-page-contact-glide">
+      <g transform="translate(956 262) rotate(10) scale(1.35)" stroke-linejoin="round" stroke-width="7">
+        <path d="M124-42L6 26L62 60Z" fill="#ffd2b8" stroke="#ffd2b8"/>
+        <path d="M124-42L-34 12L-22 66L8 28Z" fill="#e58c86" stroke="#e58c86"/>
+        <path d="M124-42L-106-24L-34 12Z" fill="#fff6ee" stroke="#fff6ee"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- near bank, and where it is going -->
+  <path d="M-40 838C200 800 460 816 740 846S1240 836 1640 790V900H-40Z" fill="#24343f"/>
+  <g transform="translate(1490 470) scale(1.1)"><use href="#motif-trunk"/><g class="w-page-contact-crown" style="--i:1"><use href="#motif-crown"/></g></g>
+  <g transform="translate(1240 690) scale(0.86)">
+    <path d="M-18-6H18V190H-18Z" fill="#8a4a5c"/><path d="M3-6H18V190H3Z" fill="#6d3566"/>
+    <g transform="scale(-1 1)">
+      <path d="M-128-146H76V4H-128A10 10 0 0 1-138-6V-136A10 10 0 0 1-128-146Z" fill="#2f8c8c"/>
+      <path d="M-138-44H76V4H-128A10 10 0 0 1-138-6Z" fill="#226e75"/>
+      <path d="M-128-146H76V-122H-138V-136A10 10 0 0 1-128-146Z" fill="#55b3a6"/>
+      <path d="M0 4V-74A76 76 0 0 1 152-74V4Z" fill="#55b3a6"/>
+      <path d="M14 4V-72A62 62 0 0 1 138-72V4Z" fill="#163f4a"/>
+      <path d="M0 0H152V8C152 38 120 52 76 52S0 38 0 8Z" fill="#7fd0bd"/>
+      <path d="M14 8H138C136 30 110 40 76 40S16 30 14 8Z" fill="#55b3a6"/>
+      <path d="M-84-222H-72V-66H-84Z" fill="#fff0dc"/>
+      <path d="M-84-222H-20A8 8 0 0 1-12-214V-182A8 8 0 0 1-20-174H-84Z" fill="#f0573f"/>
+      <circle cx="-78" cy="-70" r="12" fill="#fff0dc"/>
+    </g>
+  </g>
+  <g fill="#33605f"><use href="#motif-bush" transform="translate(1330 832) scale(0.8)"/><use href="#motif-bush" transform="translate(120 832) scale(1.1)"/><use href="#motif-bush" transform="translate(560 850) scale(0.7)"/></g>
+  <path d="M-40 880C260 850 560 862 800 876S1340 868 1640 846V900H-40Z" fill="#1b2732"/>
+  <g fill="#ff9468"><circle cx="250" cy="846" r="8"/><circle cx="690" cy="860" r="8"/><circle cx="1130" cy="850" r="8"/></g>
+  <g fill="#ffe2a6"><circle cx="400" cy="850" r="7"/><circle cx="930" cy="864" r="8"/></g>
+</svg>
+
+<style is:inline>
+  .w-page-contact-motif :is(.w-page-contact-moonglow, .w-page-contact-crown, .w-page-contact-glint, .w-page-contact-glide) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .w-page-contact-motif .w-page-contact-star  { animation: w-twinkle 4.4s ease-in-out infinite; animation-delay: calc(var(--i) * -0.8s); }
+  .w-page-contact-motif .w-page-contact-cloud { animation: w-drift 30s ease-in-out infinite alternate; }
+  .w-page-contact-motif .w-page-contact-crown { transform-origin: 50% 60%; animation: w-sway 8s ease-in-out infinite; animation-delay: calc(var(--i) * -2.6s); }
+  .w-page-contact-moonglow { --pulse: 1.12; animation: w-pulse 9s ease-in-out infinite; }
+  .w-page-contact-glint    { animation: w-page-contact-glint 5s ease-in-out infinite; animation-delay: calc(var(--i) * -1.6s); }
+
+  /* The line draws itself across the fields; the plane arrives at its end. */
+  .w-page-contact-draw   { animation: w-page-contact-draw 2.4s cubic-bezier(0.45, 0.05, 0.4, 1) 0.3s backwards; }
+  .w-page-contact-arrive { animation: w-page-contact-arrive 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) 2s backwards; }
+  .w-page-contact-glide  { animation: w-page-contact-glide 6s ease-in-out infinite; }
+
+  @keyframes w-page-contact-draw { from { stroke-dashoffset: 1; } }
+  @keyframes w-page-contact-arrive { from { opacity: 0; transform: translate(-150px, 20px); } }
+  @keyframes w-page-contact-glide { 50% { transform: translate(14px, -16px) rotate(-3deg); } }
+  @keyframes w-page-contact-glint { 50% { transform: translateX(26px) scaleX(0.6); opacity: 0.4; } }
+</style>

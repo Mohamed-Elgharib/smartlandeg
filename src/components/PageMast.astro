@@ -1,0 +1,74 @@
+---
+/**
+ * The top of every site page: a title tile beside the page world's hero scene.
+ * On phones they stack — title first, then the scene.
+ *
+ *   <PageMast world={world} eyebrow="…" title="…" lede="…">
+ *     <a class="btn btn-primary" …>…</a>            ← actions, under the lede
+ *     <Fragment slot="hero">…</Fragment>            ← anything laid over the scene
+ *   </PageMast>
+ *
+ * Pass `band` (a word or two) to follow the masthead with a band of giant type
+ * that slides as the page starts to scroll.
+ */
+import type { ResolvedWorld } from '~/worlds';
+import ScrollBand from './ScrollBand.astro';
+
+interface Props {
+  world: ResolvedWorld;
+  title: string;
+  eyebrow?: string;
+  lede?: string;
+  /** Breadcrumb-ish back link for detail pages. */
+  back?: { href: string; label: string };
+  /** A short label pinned to the scene's corner. */
+  tag?: string;
+  /** Words for a sliding band of giant type under the masthead. */
+  band?: string[];
+}
+
+const { world, title, eyebrow, lede, back, tag, band } = Astro.props;
+const { Hero } = world;
+---
+
+<div class="wrow mast">
+  <header class="tile mast__title">
+    <div class="tile__pad">
+      {back && (
+        <a href={back.href} class="panel__back rise mb-7" style="--i:0">
+          {/* The arrow points back along the reading direction. */}
+          <span aria-hidden="true" class="rtl:-scale-x-100">←</span>
+          {back.label}
+        </a>
+      )}
+
+      <div class="rise flex items-center gap-3" style="--i:1">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" set:html={world.glyph} />
+        </span>
+        {eyebrow && <p class="w-eyebrow">{eyebrow}</p>}
+      </div>
+
+      <h1 class="w-display mast__h1 rise mt-auto pt-10" style="--i:2">{title}</h1>
+      {lede && <p class="w-lede rise mt-5 max-w-xl" style="--i:3">{lede}</p>}
+
+      {Astro.slots.has('default') && (
+        <div class="rise mt-7 flex flex-wrap gap-2.5" style="--i:4">
+          <slot />
+        </div>
+      )}
+    </div>
+  </header>
+
+  <div class="tile mast__hero" data-scene data-pointer>
+    {Hero ? (
+      <div class="scene"><Hero /></div>
+    ) : (
+      <div class="scene scene--plain"></div>
+    )}
+    {tag && <p class="hero__tag w-eyebrow">{tag}</p>}
+    <slot name="hero" />
+  </div>
+</div>
+
+{band && band.length > 0 && <ScrollBand world={world} words={band} />}

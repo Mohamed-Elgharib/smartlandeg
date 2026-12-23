@@ -1,0 +1,39 @@
+---
+/**
+ * Giant type that slides sideways as the page scrolls, and leans into a fast
+ * scroll. Pure decoration: the words are already on the page as real text, so
+ * the band is hidden from assistive tech.
+ *
+ *   <ScrollBand world={world} words={['Etrowaj', 'Jewel', 'Amans']} />
+ *   <ScrollBand world={world} words={[product.name]} back />     ← slides the other way
+ *
+ * The words repeat to fill the row; the world's glyph turns between them.
+ */
+import type { ResolvedWorld } from '~/worlds';
+
+interface Props {
+  world: ResolvedWorld;
+  words: string[];
+  /** Slide against the scroll instead of with it. Pair two bands for a weave. */
+  back?: boolean;
+  class?: string;
+}
+
+const { world, words, back = false, class: className } = Astro.props;
+
+// Enough copies that the row outruns the widest screen at either end of its travel.
+const letters = words.join('').length || 1;
+const copies = Math.max(2, Math.ceil(64 / letters));
+const row = Array.from({ length: copies }, () => words).flat();
+---
+
+<div class:list={['band', className]} data-p data-band aria-hidden="true">
+  <div class:list={['band__row', back && 'band__row--back']}>
+    {row.map((word) => (
+      <>
+        <span class="band__item">{word}</span>
+        <svg class="band__glyph" viewBox="0 0 24 24" set:html={world.glyph} />
+      </>
+    ))}
+  </div>
+</div>

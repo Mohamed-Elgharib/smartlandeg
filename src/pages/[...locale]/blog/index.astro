@@ -1,22 +1,28 @@
 ---
 import Base from '~/layouts/Base.astro';
-import PageHeader from '~/components/PageHeader.astro';
+import PageMast from '~/components/PageMast.astro';
 import BlogListing from '~/components/BlogListing.astro';
 import { getPosts, PAGE_SIZE } from '~/lib/posts';
 import { localeParams, useTranslations } from '~/i18n/utils';
 import { getCopy } from '~/i18n/content';
+import { getPageWorld } from '~/worlds';
 
 export const getStaticPaths = localeParams;
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const c = getCopy(locale).blog;
+const world = getPageWorld('notes');
 
 const posts = getPosts(locale);
 const lastPage = Math.ceil(posts.length / PAGE_SIZE);
 ---
 
-<Base locale={locale} title={c.title} description={c.lede}>
-  <PageHeader eyebrow={`${posts.length} ${t('blog.notes')}`} title={c.title} lede={c.lede} />
-  <BlogListing locale={locale} posts={posts.slice(0, PAGE_SIZE)} page={1} lastPage={lastPage} />
+<Base locale={locale} title={c.title} description={c.lede} world={world}>
+  <div class="world">
+    <div class="wpage">
+      <PageMast world={world} band={[t('nav.blog')]} eyebrow={`${posts.length} ${t('blog.notes')}`} title={c.title} lede={c.lede} />
+      <BlogListing locale={locale} posts={posts.slice(0, PAGE_SIZE)} page={1} lastPage={lastPage} />
+    </div>
+  </div>
 </Base>

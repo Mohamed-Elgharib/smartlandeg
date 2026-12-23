@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 import Base from '~/layouts/Base.astro';
 import { getPosts, relatedPosts, formatDate, postImage } from '~/lib/posts';
 import { site } from '~/config/site';
+import { getPageWorld } from '~/worlds';
+import Lamp from '~/worlds/page-notes/Lamp.astro';
 import { enabledLocales, defaultLocale, useTranslations, localizePath } from '~/i18n/utils';
 
 export function getStaticPaths() {
@@ -16,9 +18,14 @@ export function getStaticPaths() {
 
 const { locale, post } = Astro.props;
 const t = useTranslations(locale);
+const world = getPageWorld('notes');
+const { Hero } = world;
 
 const img = postImage(post);
 const related = relatedPosts(post, locale);
+
+/** Titles run from one word to a full sentence; the type steps down to suit. */
+const titleSize = post.title.length > 64 ? 'long' : post.title.length > 32 ? 'mid' : 'short';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -33,77 +40,179 @@ const schema = {
 };
 ---
 
-<Base locale={locale} title={post.title} description={post.excerpt.slice(0, 300)} schema={schema}>
-  <article>
-    <header class="surface-dark bg-[var(--color-silt)] text-[var(--color-limestone)]">
-      <div class="shell py-12 md:py-16">
-        <a
-          href={localizePath('/blog/', locale)}
-          class="rise inline-flex items-center gap-2 text-xs text-[#8ba296] transition-colors hover:text-[var(--color-chlorophyll)]"
-          style="--i:0"
-        >
-          <span aria-hidden="true" class="rtl:-scale-x-100">←</span> {t('blog.back')}
-        </a>
-        <p class="eyebrow rise mt-7" style="--i:1">
-          <time datetime={post.date}>{formatDate(post.date, locale)}</time> · {post.readingMinutes} {t('blog.readingTime')}
-        </p>
-        <h1 class="display-lg rise mt-3 max-w-4xl" style="--i:2">{post.title}</h1>
-      </div>
-    </header>
-
-    {img && (
-      <div class="shell -mt-2">
-        <div class="rise aspect-16/9 overflow-hidden rounded-xs bg-[#e7e9e3]" style="--i:2.5">
-          <Image
-            src={img}
-            alt={post.imageAlt}
-            widths={[800, 1200, 1600]}
-            sizes="(min-width: 1280px) 76rem, 96vw"
-            class="h-full w-full object-cover"
-            loading="eager"
-          />
-        </div>
-      </div>
-    )}
-
-    <div class="band-tight">
-      <div class="shell">
-        <div class="mx-auto max-w-[46rem]">
-          {/* This locale has no translation for this post, so English is shown.
-              Say so rather than letting it look like a rendering bug. */}
-          {post.untranslated && (
-            <p
-              class="mb-8 border-s-2 border-[var(--color-chlorophyll)] bg-[#e9ece4] p-4 text-sm text-[var(--color-ink-2)]"
-              lang={locale}
-            >
-              {t('blog.untranslated')}
-            </p>
-          )}
-
-          <div class="article" lang={post.untranslated ? 'en' : locale} dir={post.untranslated ? 'ltr' : undefined} set:html={post.html} />
-        </div>
-      </div>
-    </div>
-  </article>
-
-  {related.length > 0 && (
-    <section class="band-tight border-t border-[var(--color-line)]">
-      <div class="shell">
-        <h2 class="display-md reveal">{t('blog.keepReading')}</h2>
-        <ul class="mt-6 grid gap-8 md:grid-cols-3">
-          {related.map((r, i) => (
-            <li class="reveal" data-delay={i * 90}>
-              <a href={localizePath(`/blog/${r.slug}/`, locale)} class="group block">
-                <p class="triad text-[0.6875rem] text-[var(--color-ink-3)]">{formatDate(r.date, locale)}</p>
-                <h3 class="display-md mt-2 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
-                  {r.title}
-                </h3>
-                <p class="mt-2 line-clamp-2 text-sm text-[var(--color-ink-2)]">{r.excerpt}</p>
+<Base locale={locale} title={post.title} description={post.excerpt.slice(0, 300)} schema={schema} world={world}>
+  <div class="world">
+    <div class="wpage">
+      <article class="contents">
+        <div class="wrow mast">
+          <header class="tile mast__title">
+            <div class="tile__pad">
+              <a href={localizePath('/blog/', locale)} class="panel__back rise mb-7" style="--i:0">
+                <span aria-hidden="true" class="rtl:-scale-x-100">←</span>
+                {t('blog.back')}
               </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )}
+
+              <div class="rise flex items-center gap-3" style="--i:1">
+                <span class="badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" set:html={world.glyph} />
+                </span>
+                <p class="w-eyebrow">
+                  <time datetime={post.date}>{formatDate(post.date, locale)}</time> · {post.readingMinutes} {t('blog.readingTime')}
+                </p>
+              </div>
+
+              <h1 class:list={['w-display notes-h1 rise mt-auto pt-10', `notes-h1--${titleSize}`]} style="--i:2">{post.title}</h1>
+            </div>
+          </header>
+
+          {/* The photograph takes the scene's place; a note without one gets the desk. */}
+          {img ? (
+            <div class="tile mast__hero notes-shot">
+              <Image
+                src={img}
+                alt={post.imageAlt}
+                widths={[640, 960, 1280, 1600]}
+                sizes="(min-width: 1024px) 58vw, 96vw"
+                class="notes-shot__img"
+                loading="eager"
+              />
+            </div>
+          ) : (
+            <div class="tile mast__hero" data-scene data-pointer>
+              <div class="scene">{Hero && <Hero />}</div>
+            </div>
+          )}
+        </div>
+
+        <div class="tile tile--paper notes-paper">
+          <div class="tile__pad">
+            <div class="notes-body">
+              {/* This locale has no translation for this post, so English is shown.
+                  Say so rather than letting it look like a rendering bug. */}
+              {post.untranslated && (
+                <p class="notes-notice" lang={locale}>{t('blog.untranslated')}</p>
+              )}
+
+              <div class="article" lang={post.untranslated ? 'en' : locale} dir={post.untranslated ? 'ltr' : undefined} set:html={post.html} />
+            </div>
+          </div>
+        </div>
+      </article>
+
+      {related.length > 0 && (
+        <section class="notes-related" aria-labelledby="keep-reading">
+          <div class="tile notes-related__head reveal" data-scene>
+            <div class="tile__pad">
+              <h2 id="keep-reading" class="w-display tile__title">{t('blog.keepReading')}</h2>
+            </div>
+            <div class="notes-related__art">
+              <div class="scene"><Lamp /></div>
+            </div>
+          </div>
+          <ul class="notes-related__list">
+            {related.map((r, i) => (
+              <li class="tile reveal" data-delay={(i + 1) * 90}>
+                <a href={localizePath(`/blog/${r.slug}/`, locale)} class="notes-next">
+                  <p class="w-eyebrow">{formatDate(r.date, locale)}</p>
+                  <h3 class="w-display notes-next__title">{r.title}</h3>
+                  <p class="w-muted line-clamp-2 text-sm">{r.excerpt.replaceAll('&hellip;', '…')}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  </div>
 </Base>
+
+<style>
+  .notes-h1 { overflow-wrap: anywhere; }
+  .notes-h1--short { font-size: clamp(2.2rem, 11cqi, 4.5rem); }
+  .notes-h1--mid { font-size: clamp(1.95rem, 8.4cqi, 3.5rem); line-height: 1.06; }
+  .notes-h1--long { font-size: clamp(1.7rem, 6.6cqi, 2.75rem); line-height: 1.1; }
+  :global([dir='rtl']) .notes-h1 { line-height: 1.3; }
+
+  .notes-shot { aspect-ratio: 16 / 10; }
+  .notes-shot__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: w-arrive 1s var(--ease-out-soft) 0.1s backwards;
+  }
+  /* The photographs are wide; a shorter masthead crops less of them. */
+  @media (min-width: 1024px) {
+    .notes-shot { aspect-ratio: auto; min-height: min(34rem, calc(100dvh - var(--header-h) - var(--gap) * 2)); }
+  }
+
+  /* The page of the notebook: one comfortable measure, a ruled margin beside it. */
+  .notes-body {
+    position: relative;
+    max-width: 70ch;
+    margin-inline: auto;
+    padding-block: 0.25rem;
+    font-size: 1.0625rem;
+    overflow-wrap: break-word;
+  }
+  @media (min-width: 1024px) {
+    .notes-paper .tile__pad { padding-block: 3.5rem; }
+    .notes-body::before {
+      content: '';
+      position: absolute;
+      inset-block: -3.5rem;
+      inset-inline-start: -2.5rem;
+      width: 2px;
+      background: color-mix(in srgb, var(--w-accent) 45%, transparent);
+    }
+  }
+  .notes-body :global(.article > :first-child) { margin-top: 0; }
+  .notes-body :global(.article > :last-child) { margin-bottom: 0; }
+  /* A bare table scrolls inside itself rather than pushing the page. */
+  .notes-body :global(.article table) { display: block; overflow-x: auto; }
+  /* The world's focus ring is cream — invisible on paper. */
+  .notes-paper :global(:focus-visible) { outline-color: var(--w-deep); }
+
+  .notes-notice {
+    margin-bottom: 2rem;
+    padding: 1rem 1.25rem;
+    border-radius: 1.1rem;
+    background: color-mix(in srgb, var(--w-accent) 20%, transparent);
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+  }
+
+  .notes-related { display: grid; gap: var(--gap); }
+  .notes-related__head { display: flex; flex-direction: column; }
+  .notes-related__art { position: relative; flex: 1; min-height: 14rem; }
+  .notes-related__list { display: grid; gap: var(--gap); }
+  @media (min-width: 768px) {
+    .notes-related__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .notes-related { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+  }
+  .notes-next {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 1.5rem;
+  }
+  .notes-next:focus-visible { outline-offset: -5px; border-radius: var(--radius); }
+  .notes-next__title {
+    margin-block: auto 0;
+    padding-top: 1.5rem;
+    font-size: clamp(1.35rem, 1.75vw, 1.7rem);
+    line-height: 1.14;
+    overflow-wrap: anywhere;
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.16em;
+    transition: text-decoration-color 0.25s var(--ease-out-soft);
+  }
+  :global([dir='rtl']) .notes-next__title { line-height: 1.35; }
+  .notes-next:hover .notes-next__title { text-decoration-color: var(--w-accent); }
+</style>

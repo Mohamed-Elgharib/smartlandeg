@@ -23,7 +23,34 @@ const overlays: Record<Locale, Record<string, Overlay>> = {
   fr: {},
 };
 
-const base = (postsData as Post[]).slice().sort((a, b) => b.date.localeCompare(a.date));
+/**
+ * Titles and excerpts were exported from WordPress with HTML entities in them
+ * (`&hellip;`, `&amp;`, `&#8217;`). They are printed as text, not as markup, so
+ * the entities are decoded here once instead of showing up literally on a card.
+ */
+const ENTITIES: Record<string, string> = { amp: '&', nbsp: ' ', hellip: '…', quot: '"', apos: "'", lt: '<', gt: '>' };
+const decode = (text: string) =>
+  text.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (match, code: string) => {
+    if (code[0] !== '#') return ENTITIES[code.toLowerCase()] ?? match;
+    const point = /^#x/i.test(code) ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
+    return Number.isFinite(point) ? String.fromCodePoint(point) : match;
+  });
+
+function plain<T extends Overlay & { imageAlt?: string }>(post: T): T {
+  return {
+    ...post,
+    ...(post.title != null && { title: decode(post.title) }),
+    ...(post.excerpt != null && { excerpt: decode(post.excerpt) }),
+    ...(post.imageAlt != null && { imageAlt: decode(post.imageAlt) }),
+    // Article bodies are trusted markup from the old site, but nothing in them
+    // should ever execute: one export arrived with a third-party script appended.
+    ...(post.html != null && { html: post.html.replace(/<script\b[\s\S]*?<\/script\s*>/gi, '') }),
+  };
+}
+
+const base = (postsData as Post[])
+  .map(plain)
+  .sort((a, b) => b.date.localeCompare(a.date));
 
 /**
  * Posts in a given locale. A post with no translation still appears, marked
@@ -34,7 +61,7 @@ export function getPosts(locale: Locale = 'en'): Post[] {
   if (!Object.keys(overlay).length) return base;
   return base.map((post) => {
     const t = overlay[post.slug];
-    return t ? { ...post, ...t } : { ...post, untranslated: true };
+    return t ? { ...post, ...plain(t) } : { ...post, untranslated: true };
   });
 }
 

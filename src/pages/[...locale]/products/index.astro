@@ -1,16 +1,22 @@
 ---
 import Base from '~/layouts/Base.astro';
 import SpecimenCard from '~/components/SpecimenCard.astro';
-import PageHeader from '~/components/PageHeader.astro';
+import PageMast from '~/components/PageMast.astro';
 import { getProducts, getCategories, products as allProducts, type Product } from '~/lib/products';
 import { localeParams, useTranslations, localizePath } from '~/i18n/utils';
 import { getCopy } from '~/i18n/content';
+import { getPageWorld } from '~/worlds';
+import Empty from '~/worlds/page-products/Empty.astro';
 
 export const getStaticPaths = localeParams;
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const c = getCopy(locale).products;
+
+/* The packing shed. Kept quiet on purpose: every card below is a world of its own. */
+const world = getPageWorld('products');
+const { Motif } = world;
 
 const products = getProducts(locale);
 const categories = getCategories(locale);
@@ -37,45 +43,52 @@ const searchIndex = (p: Product, i: number) =>
   locale={locale}
   title={c.title}
   description={c.lede}
+  world={world}
 >
-  <PageHeader
-    eyebrow={`${allProducts.length} ${t('products.count')} · ${categories.length}`}
-    title={c.title}
-    lede={c.lede}
-  />
+  <div class="world">
+    <div class="wpage">
+      <PageMast
+        world={world}
+        eyebrow={`${allProducts.length} ${t('products.count')} · ${categories.length} ${t('products.categories')}`}
+        title={c.title}
+        lede={c.lede}
+      />
 
-  <section class="band-tight">
-    <div class="shell">
-      {/* Filters sit in one row above the grid. */}
-      <div class="flex flex-col gap-5 border-b border-[var(--color-line)] pb-6 lg:flex-row lg:items-center lg:justify-between">
-        <div class="flex flex-wrap gap-2" role="group" aria-label={t('products.filter')}>
-          <button type="button" class="chip chip--on" data-category="">
-            {t('products.all')} <span class="triad text-xs opacity-60">{allProducts.length}</span>
-          </button>
-          {categories.map((cat) => (
-            <button type="button" class="chip" data-category={cat.name}>
-              {cat.label} <span class="triad text-xs opacity-60">{cat.count}</span>
+      {/* Filters sit in one tile above the grid. */}
+      <div class="tile">
+        <div class="products-bar">
+          <div class="products-search">
+            <label for="product-search" class="sr-only">{t('products.search')}</label>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.5 15.5 20.5 20.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+            <input
+              id="product-search"
+              type="search"
+              placeholder={t('products.searchPlaceholder')}
+              autocomplete="off"
+            />
+          </div>
+
+          <p class="products-count" aria-live="polite">
+            <span id="result-count" class="w-display">{allProducts.length}</span> {t('products.count')}
+          </p>
+
+          <div class="products-chips" role="group" aria-label={t('products.filter')}>
+            <button type="button" class="chip chip--on" data-category="" aria-pressed="true">
+              {t('products.all')} <span class="triad chip__n">{allProducts.length}</span>
             </button>
-          ))}
-        </div>
-
-        <div class="lg:w-72">
-          <label for="product-search" class="sr-only">{t('products.search')}</label>
-          <input
-            id="product-search"
-            type="search"
-            placeholder={t('products.searchPlaceholder')}
-            autocomplete="off"
-            class="w-full rounded-xs border border-[var(--color-line)] bg-[var(--color-paper)] px-3.5 py-2.5 text-sm placeholder:text-[var(--color-ink-3)] focus:border-[var(--color-ink)]"
-          />
+            {categories.map((cat) => (
+              <button type="button" class="chip" data-category={cat.name} aria-pressed="false">
+                {cat.label} <span class="triad chip__n">{cat.count}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      <p class="triad mt-5 text-xs text-[var(--color-ink-3)]" aria-live="polite">
-        <span id="result-count">{allProducts.length}</span> {t('products.count')}
-      </p>
-
-      <ul id="product-grid" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {/* The cards sit straight on the page: each one is its own tile. */}
+      <ul id="product-grid" class="products-grid grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {products.map((product, i) => (
           <li data-category={product.category} data-search={searchIndex(product, i)} class="reveal" data-delay={Math.min(i, 7) * 55}>
             <SpecimenCard product={product} locale={locale} href={localizePath(`/products/${product.slug}/`, locale)} />
@@ -83,32 +96,124 @@ const searchIndex = (p: Product, i: number) =>
         ))}
       </ul>
 
-      <p id="no-results" class="hidden py-16 text-center text-[var(--color-ink-2)]">
-        {t('products.none')}
-        <button type="button" id="clear-filters" class="underline underline-offset-4">{t('products.clear')}</button>
-      </p>
+      <div id="no-results" class="tile hidden">
+        <div class="products-empty">
+          <div class="products-empty__art" data-scene>
+            <div class="scene"><Empty /></div>
+          </div>
+          <div class="tile__pad">
+            <p class="w-display tile__title">{t('products.none')}</p>
+            <button type="button" id="clear-filters" class="btn btn-primary mt-6">{t('products.clear')}</button>
+          </div>
+        </div>
+      </div>
+
+      {Motif && (
+        <div class="tile tile--scene products-line" data-scene>
+          <div class="scene"><Motif /></div>
+        </div>
+      )}
     </div>
-  </section>
+  </div>
 </Base>
 
 <style>
+  .products-bar {
+    display: grid;
+    gap: 1rem 1.5rem;
+    padding: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .products-bar {
+      grid-template-columns: minmax(0, 26rem) auto;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem;
+    }
+    .products-count { justify-self: end; }
+    .products-chips { grid-column: 1 / -1; }
+  }
+
+  .products-search { position: relative; }
+  .products-search svg {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 1.1rem;
+    width: 1.15rem;
+    height: 1.15rem;
+    translate: 0 -50%;
+    color: var(--w-accent);
+    pointer-events: none;
+  }
+  /* 16px type: anything smaller makes iOS zoom the page on focus. */
+  .products-search input {
+    width: 100%;
+    padding: 0.75rem;
+    padding-inline-start: 2.9rem;
+    border: 1px solid color-mix(in srgb, var(--w-ink) 55%, transparent);
+    border-radius: 999px;
+    background: var(--w-bg);
+    color: var(--w-ink);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .products-search input::placeholder { color: var(--w-muted); opacity: 1; }
+  .products-search input:focus { border-color: var(--w-ink); }
+  .products-search input:focus-visible { outline-offset: 2px; border-radius: 999px; }
+
+  .products-count { color: var(--w-muted); font-size: 0.9375rem; }
+  .products-count span {
+    margin-inline-end: 0.15rem;
+    color: var(--w-ink);
+    font-size: 1.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .products-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.45rem 0.85rem;
-    border: 1px solid var(--color-line);
-    border-radius: 2px;
-    font-size: 0.8125rem;
-    background: transparent;
-    transition: border-color 0.18s var(--ease-out-soft), background-color 0.18s var(--ease-out-soft),
-      color 0.18s var(--ease-out-soft);
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--w-ink) 7%, transparent);
+    color: var(--w-ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 0.18s var(--ease-out-soft), color 0.18s var(--ease-out-soft);
   }
-  .chip:hover { border-color: var(--color-ink-3); }
-  .chip--on {
-    background: var(--color-silt);
-    border-color: var(--color-silt);
-    color: var(--color-limestone);
+  .chip:hover { background: color-mix(in srgb, var(--w-accent) 20%, transparent); }
+  .chip:focus-visible { border-radius: 999px; }
+  .chip__n { font-size: 0.75rem; color: var(--w-muted); }
+  .chip--on,
+  .chip--on:hover { background: var(--w-accent); color: var(--w-accent-ink); }
+  .chip--on .chip__n { color: inherit; }
+
+  /* Specimen cards take the tiles' corners here. */
+  .products-grid { gap: var(--gap); }
+  .products-grid :global(.specimen) {
+    border-color: var(--w-line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .products-grid :global(.specimen:hover) { border-color: var(--w-accent); }
+  .products-grid :global(.specimen:has(a:focus-visible)) { outline: 3px solid var(--w-ink); outline-offset: 2px; }
+
+  /* Nothing found: the cleared shelf beside the way back. */
+  .products-empty__art { position: relative; aspect-ratio: 8 / 5; }
+  @media (min-width: 768px) {
+    .products-empty {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+  }
+
+  .products-line { aspect-ratio: 4 / 3; }
+  @media (min-width: 640px) {
+    .products-line { aspect-ratio: 21 / 9; }
   }
 </style>
 
@@ -148,7 +253,11 @@ const searchIndex = (p: Product, i: number) =>
 
     function selectCategory(value: string) {
       category = value;
-      for (const chip of chips) chip.classList.toggle('chip--on', (chip.dataset.category ?? '') === value);
+      for (const chip of chips) {
+        const on = (chip.dataset.category ?? '') === value;
+        chip.classList.toggle('chip--on', on);
+        chip.setAttribute('aria-pressed', String(on));
+      }
       apply();
     }
 

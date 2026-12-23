@@ -23,7 +23,7 @@ const fields = [
     on which field is the trap. */}
 <form
   id="contact-form"
-  class="grid gap-5 sm:grid-cols-2"
+  class="contact-form grid gap-5 sm:grid-cols-2"
   novalidate
   method="POST"
   name={site.netlifyForm || undefined}
@@ -35,7 +35,7 @@ const fields = [
     <p class={field.span}>
       <label for={field.name} class="field-label">
         {field.label}
-        {field.required && <span class="text-[var(--color-chlorophyll-ink)]" aria-hidden="true"> *</span>}
+        {field.required && <span class="field-star" aria-hidden="true"> *</span>}
       </label>
       <input
         id={field.name}
@@ -51,7 +51,7 @@ const fields = [
 
   <p class="sm:col-span-2">
     <label for="message" class="field-label">
-      {t('form.message')}<span class="text-[var(--color-chlorophyll-ink)]" aria-hidden="true"> *</span>
+      {t('form.message')}<span class="field-star" aria-hidden="true"> *</span>
     </label>
     <textarea id="message" name="message" rows="5" required class="field-input resize-y"></textarea>
   </p>
@@ -72,40 +72,58 @@ const fields = [
 </form>
 
 <style>
+  /* The form always sits on a paper tile, so inside it the world's tokens are
+     re-pointed at that paper: dark ink (the world's deep pole), pale lines. The
+     accent keeps its own colour. The status line's two colours, set by the
+     script below, were chosen for a light ground too. */
+  .contact-form {
+    --w-ink: var(--w-deep);
+    --w-muted: color-mix(in srgb, var(--w-deep) 78%, #fff);
+    --w-surface: color-mix(in srgb, var(--w-deep) 5%, #fff);
+    --w-line: color-mix(in srgb, var(--w-deep) 52%, #fff);
+  }
+
   .field-label {
     display: block;
-    margin-bottom: 0.45rem;
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-ink-3);
+    margin-bottom: 0.4rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--w-muted);
   }
-
-  :global([dir='rtl']) .field-label {
-    font-family: 'IBM Plex Sans Arabic', var(--font-sans);
-    font-size: 0.8125rem;
-    letter-spacing: 0;
-    text-transform: none;
-  }
+  .field-star { color: #b3261e; }
 
   .field-input {
+    display: block;
     width: 100%;
-    padding: 0.7rem 0.85rem;
-    background: var(--color-paper);
-    border: 1px solid var(--color-line);
-    border-radius: 2px;
+    padding: 0.8rem 1rem;
+    background: var(--w-surface);
+    border: 1px solid var(--w-line);
+    border-radius: 0.9rem;
     font: inherit;
-    color: var(--color-ink);
+    color: var(--w-ink);
     transition: border-color 0.18s var(--ease-out-soft), box-shadow 0.18s var(--ease-out-soft);
   }
-  .field-input:hover { border-color: var(--color-ink-3); }
+  textarea.field-input { border-radius: 1.1rem; }
+  .field-input:hover { border-color: var(--w-ink); }
   .field-input:focus {
-    border-color: var(--color-ink);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-chlorophyll) 28%, transparent);
+    border-color: var(--w-ink);
+    outline: 2px solid var(--w-ink);
+    outline-offset: 0;
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--w-accent) 45%, transparent);
   }
-  .field-input[aria-invalid='true'] { border-color: #b3261e; }
+  .field-input[aria-invalid='true'] { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e; }
+  .field-input[aria-invalid='true']:focus {
+    outline-color: #b3261e;
+    box-shadow: 0 0 0 5px color-mix(in srgb, #b3261e 20%, transparent);
+  }
+
+  .contact-form .btn-solid {
+    background: var(--w-accent);
+    color: var(--w-accent-ink);
+  }
+  .contact-form .btn-solid:hover { background: color-mix(in srgb, var(--w-accent) 86%, var(--w-ink)); }
+  .contact-form .btn-solid:focus-visible { border-radius: 999px; }
+  .contact-form .btn-solid:disabled { opacity: 0.6; cursor: progress; }
 </style>
 
 <script

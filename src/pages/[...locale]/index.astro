@@ -1,9 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '~/layouts/Base.astro';
-import CompositionBar from '~/components/CompositionBar.astro';
+import CtaTile from '~/components/CtaTile.astro';
+import ScrollBand from '~/components/ScrollBand.astro';
 import SpecimenCard from '~/components/SpecimenCard.astro';
-import { getProducts, getCategories, npkLadder, products as allProducts } from '~/lib/products';
+import { getPageWorld, getWorld, worldStyle } from '~/worlds';
+import Lab from '~/worlds/page-home/Lab.astro';
+import Field from '~/worlds/page-home/Field.astro';
+import { getProducts, getCategories, getFlagships, isFlagship, productCutout, productImage, categoryLabel, products as allProducts } from '~/lib/products';
 import { getPosts, formatDate, postImage } from '~/lib/posts';
 import { site, facts } from '~/config/site';
 import { localeParams, useTranslations, localizePath } from '~/i18n/utils';
@@ -15,12 +19,28 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 const c = getCopy(locale).home;
 
+/* The front door's world: the valley at sunrise. See src/worlds/page-home/. */
+const world = getPageWorld('home');
+const { Hero, Motif } = world;
+
 const products = getProducts(locale);
 const categories = getCategories(locale);
 const posts = getPosts(locale);
 
-const ladder = npkLadder(locale, 7);
-const featured = products.filter((p) => p.image && p.features.length).slice(0, 4);
+/* The four the company leads with: each gets a card in its own world. */
+const flagships = getFlagships(locale).map((product) => ({
+  product,
+  world: getWorld(product),
+  cutout: productCutout(product),
+  shot: productImage(product),
+}));
+
+/* Under the range: one product from each of four other lines, to show its breadth. */
+const featured = categories
+  .filter((cat) => cat.name !== 'NPK')
+  .map((cat) => products.find((p) => p.category === cat.name && !isFlagship(p) && p.image))
+  .filter((p) => p !== undefined)
+  .slice(0, 4);
 const latest = posts.slice(0, 3);
 
 const vars = { products: allProducts.length, researchers: facts.researchers, labs: facts.laboratories };
@@ -33,255 +53,355 @@ const stats = [
 ];
 
 const labs = getCopy(locale).research.labs;
+
 ---
 
-<Base
-  locale={locale}
-  title={site.name}
-  description={fill(c.lede, vars)}
-  headerTheme="dark"
->
-  {/* ---------------------------------------------------------------- hero */}
-  <section class="surface-dark relative -mt-16 overflow-hidden bg-[var(--color-silt-900)] pt-16 text-[var(--color-limestone)] md:-mt-20 md:pt-20">
-    <div
-      class="pointer-events-none absolute inset-0 opacity-70"
-      style="background:radial-gradient(120% 80% at 78% 8%, #143c30 0%, transparent 58%)"
-      aria-hidden="true"
-    >
-    </div>
+<Base locale={locale} title={site.name} description={fill(c.lede, vars)} world={world}>
+  <div class="world">
+    <div class="wpage">
+      {/* 1 — the masthead. PageMast's markup by hand: the headline is two lines. */}
+      <div class="wrow mast">
+        <header class="tile mast__title">
+          <div class="tile__pad">
+            <div class="rise flex items-center gap-3" style="--i:1">
+              <span class="badge flex-none" aria-hidden="true">
+                <svg viewBox="0 0 24 24" set:html={world.glyph} />
+              </span>
+              <p class="w-eyebrow">{c.eyebrow}</p>
+            </div>
 
-    <div class="shell relative grid gap-14 py-16 md:py-24 lg:grid-cols-12 lg:gap-16 lg:py-28">
-      <div class="lg:col-span-6">
-        <p class="eyebrow rise" style="--i:0">{c.eyebrow}</p>
+            <h1 class="w-display mast__h1 rise mt-auto pt-10" style="--i:2">
+              {c.headline[0]}<br />{c.headline[1]}
+            </h1>
+            <p class="w-lede rise mt-5 max-w-xl" style="--i:3">{fill(c.lede, vars)}</p>
 
-        <h1 class="display-xl rise mt-5" style="--i:1">
-          {c.headline[0]}<br />{c.headline[1]}
-        </h1>
+            <div class="rise mt-7 flex flex-wrap gap-2.5" style="--i:4">
+              <a href={localizePath('/products/', locale)} class="btn btn-primary">{t('cta.browse')}</a>
+              <a href={localizePath('/contact/', locale)} class="btn btn-outline">{t('cta.agronomist')}</a>
+            </div>
+          </div>
+        </header>
 
-        <p class="lede rise mt-6 max-w-lg" style="--i:2">
-          {fill(c.lede, vars)}
-        </p>
-
-        <div class="rise mt-9 flex flex-wrap gap-3" style="--i:3">
-          <a href={localizePath('/products/', locale)} class="btn btn-primary">{t('cta.browse')}</a>
-          <a href={localizePath('/contact/', locale)} class="btn btn-outline">{t('cta.agronomist')}</a>
+        <div class="tile mast__hero" data-scene data-pointer>
+          <div class="scene">{Hero && <Hero />}</div>
         </div>
       </div>
 
-      {/* The thesis: the range itself, read as composition data. */}
-      <div class="lg:col-span-6 lg:ps-6">
-        <div class="rise flex items-baseline justify-between gap-4 border-b border-[var(--color-line-dark)] pb-3" style="--i:2">
-          <h2 class="eyebrow">{t('products.analysis')}</h2>
-          <span class="triad text-[0.6875rem] text-[#7b9086]" dir="ltr">N · P · K</span>
+      {/* 2 — the four flagships. Each card is that product's own world; on a
+          tall enough screen they pile up as you scroll (see `.flags`). */}
+      <section aria-labelledby="flag-heading">
+        <div class="tile reveal">
+          <div class="tile__pad flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p class="w-eyebrow">{c.flagEyebrow}</p>
+              <h2 id="flag-heading" class="w-display home-h2 mt-3">{c.flagHeading}</h2>
+            </div>
+            <a href={localizePath('/products/', locale)} class="btn btn-outline">{t('cta.allProducts')}</a>
+          </div>
         </div>
 
-        <ul class="mt-5 space-y-4">
-          {ladder.map((product, i) => (
-            <li class="rise" style={`--i:${3 + i * 0.5}`}>
-              <a href={localizePath(`/products/${product.slug}/`, locale)} class="group block py-0.5">
-                <div class="flex items-baseline justify-between gap-4">
-                  <span class="truncate text-sm font-medium text-[var(--color-limestone)] transition-colors group-hover:text-[var(--color-chlorophyll)]">
-                    {product.name}
-                  </span>
-                  <span class="triad shrink-0 text-xs text-[#8ba296]" dir="ltr">
-                    {product.npk!.n}-{product.npk!.p}-{product.npk!.k}
-                  </span>
+        <div class="flags home-flags" data-stack>
+          {flagships.map(({ product, world: w, cutout, shot }, i) => {
+            const word = w.words?.[0];
+            return (
+              <article class="flag" style={`${worldStyle(w)}; --i:${i}`} data-scene data-pointer>
+                <div class="flag__inner" data-cover="sink">
+                  <div class="flag__stage">
+                    {w.Hero ? <div class="scene"><w.Hero /></div> : <div class="scene scene--plain" aria-hidden="true"></div>}
+                    <div class="hero__stage">
+                      {cutout ? (
+                        <div class="hero__product">
+                          <Image src={cutout} alt={product.imageAlt} loading="lazy" />
+                        </div>
+                      ) : shot ? (
+                        <div class="hero__sticker">
+                          <Image src={shot} alt={product.imageAlt} widths={[480, 720]} sizes="(min-width: 900px) 30rem, 74vw" loading="lazy" />
+                        </div>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  <div class="flag__text">
+                    <p class="flag__count">
+                      <span dir="ltr">0{i + 1} / 0{flagships.length}</span> · {categoryLabel(product.category, locale)}
+                    </p>
+                    <h3 class="w-display flag__name">{product.name}</h3>
+                    {word && <p class="flag__quote" lang={word.lang} dir={word.lang === 'ar' ? 'rtl' : 'ltr'}>“{word.text}”</p>}
+                    <p class="w-lede mt-4 max-w-md">{c.flagships[product.slug]}</p>
+                    <div class="flag__go">
+                      <a href={localizePath(`/products/${product.slug}/`, locale)} class="btn btn-primary">
+                        {c.flagCta} <span aria-hidden="true" class="inline-block rtl:-scale-x-100">→</span>
+                      </a>
+                    </div>
+                  </div>
+                  <span class="flag__shade" data-cover="shade" aria-hidden="true"></span>
                 </div>
-                <CompositionBar npk={product.npk!} locale={locale} labels={false} animate class="mt-2" />
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div class="rise mt-6 flex flex-wrap items-center gap-x-5 gap-y-2" style="--i:7">
-          <span class="triad flex items-center gap-1.5 text-[0.6875rem] text-[#8ba296]">
-            <span class="h-2 w-2 rounded-[1px]" style="background:var(--series-n)"></span> {t('npk.n')}
-          </span>
-          <span class="triad flex items-center gap-1.5 text-[0.6875rem] text-[#8ba296]">
-            <span class="h-2 w-2 rounded-[1px]" style="background:var(--series-p)"></span> {t('npk.p')}
-          </span>
-          <span class="triad flex items-center gap-1.5 text-[0.6875rem] text-[#8ba296]">
-            <span class="h-2 w-2 rounded-[1px]" style="background:var(--series-k)"></span> {t('npk.k')}
-          </span>
-          <a
-            href={localizePath('/products/', locale)}
-            class="ms-auto text-[0.6875rem] text-[var(--color-chlorophyll)] hover:underline"
-          >
-            {t('cta.allProducts')} →
-          </a>
+              </article>
+            );
+          })}
         </div>
-      </div>
-    </div>
+      </section>
 
-    {/* Figures that describe the company, not decoration. */}
-    <div class="relative border-t border-[var(--color-line-dark)]">
-      <dl class="shell grid grid-cols-2 gap-x-6 gap-y-8 py-10 md:grid-cols-4">
-        {stats.map((stat) => (
-          <div>
+      <ScrollBand world={world} words={flagships.map((f) => f.product.name)} />
+
+      {/* Figures that describe the company, not decoration. */}
+      <dl class="home-stats">
+        {stats.map((stat, i) => (
+          <div class:list={['tile home-stat reveal', i === 0 && 'home-stat--sun']} data-delay={i * 80} data-p>
+            <svg class="home-stat__glyph spin" viewBox="0 0 24 24" aria-hidden="true" set:html={world.glyph} />
             <dt class="sr-only">{stat.label}</dt>
-            <dd>
-              <span class="triad block text-4xl font-semibold text-[var(--color-chlorophyll)] md:text-5xl">
+            <dd class="relative">
+              <span class="w-figure block">
                 {/* <bdi dir="ltr"> keeps "18+" from rendering as "+18" in Arabic.
                     It has to be inline — dir on the block would also flip the
                     figure's alignment. */}
-                <bdi dir="ltr" data-count={stat.value} data-suffix={stat.suffix}>
-                  {stat.value}{stat.suffix}
-                </bdi>
+                <bdi dir="ltr" data-count={stat.value} data-suffix={stat.suffix}>{stat.value}{stat.suffix}</bdi>
               </span>
-              <span class="mt-2 block text-xs text-[#8ba296]">{stat.label}</span>
+              <span class="home-stat__label" aria-hidden="true">{stat.label}</span>
             </dd>
           </div>
         ))}
       </dl>
-    </div>
-  </section>
 
-  {/* ------------------------------------------------------------ the range */}
-  <section class="band" aria-labelledby="range-heading">
-    <div class="shell">
-      <div class="flex flex-wrap items-end justify-between gap-6">
-        <div class="reveal max-w-2xl">
-          <p class="eyebrow">{c.rangeEyebrow}</p>
-          <h2 id="range-heading" class="display-lg mt-3">{c.rangeHeading}</h2>
-          <p class="lede mt-4">{c.rangeLede}</p>
+      {/* 3 — the range. */}
+      <section class="wrow" aria-labelledby="range-heading">
+        <div class="tile tile--scene home-earth reveal lg:col-span-6" data-scene>
+          <div class="scene">{Motif && <Motif />}</div>
         </div>
-        <a href={localizePath('/products/', locale)} class="btn btn-outline reveal" data-delay="120">
-          {t('cta.allProducts')}
-        </a>
-      </div>
 
-      <ul class="reveal mt-10 flex flex-wrap gap-2" data-delay="60">
-        {categories.map((cat) => (
-          <li>
-            <a
-              href={`${localizePath('/products/', locale)}?category=${encodeURIComponent(cat.name)}`}
-              class="inline-flex items-center gap-2 rounded-xs border border-[var(--color-line)] px-3.5 py-2 text-sm transition-colors hover:border-[var(--color-ink)]"
-            >
-              {cat.label}
-              <span class="triad text-xs text-[var(--color-ink-3)]">{cat.count}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+        <div class="tile reveal lg:col-span-6">
+          <div class="tile__pad flex h-full flex-col">
+            <p class="w-eyebrow">{c.rangeEyebrow}</p>
+            <h2 id="range-heading" class="w-display home-h2 mt-3">{c.rangeHeading}</h2>
+            <p class="w-lede mt-4">{c.rangeLede}</p>
 
-      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {featured.map((product, i) => (
-          <div class="reveal" data-delay={i * 80}>
-            <SpecimenCard product={product} locale={locale} href={localizePath(`/products/${product.slug}/`, locale)} />
+            <ul class="mt-7 flex flex-wrap gap-2">
+              {categories.map((cat) => (
+                <li>
+                  <a href={`${localizePath('/products/', locale)}?category=${encodeURIComponent(cat.name)}`} class="home-pill">
+                    {cat.label}
+                    <span class="triad text-xs">{cat.count}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-auto pt-7">
+              <a href={localizePath('/products/', locale)} class="btn btn-outline">{t('cta.allProducts')}</a>
+            </div>
           </div>
-        ))}
-      </div>
-    </div>
-  </section>
+        </div>
 
-  {/* ------------------------------------------------------------------ R&D */}
-  <section class="surface-dark band bg-[var(--color-silt)] text-[var(--color-limestone)]" aria-labelledby="rd-heading">
-    <div class="shell grid gap-12 lg:grid-cols-12">
-      <div class="reveal reveal-inline lg:col-span-5">
-        <p class="eyebrow">{c.rdEyebrow}</p>
-        <h2 id="rd-heading" class="display-lg mt-3">{c.rdHeading}</h2>
-        <p class="lede mt-5">{c.rdLede}</p>
-        <a href={localizePath('/research/', locale)} class="btn btn-outline mt-8">{t('cta.labs')}</a>
-      </div>
+        <div class="home-cards lg:col-span-12">
+          {featured.map((product, i) => (
+            <div class="home-card reveal" data-delay={i * 80}>
+              <SpecimenCard product={product} locale={locale} href={localizePath(`/products/${product.slug}/`, locale)} />
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <div class="lg:col-span-7">
-        <ul class="grid gap-px overflow-hidden rounded-xs bg-[var(--color-line-dark)] sm:grid-cols-2">
+      {/* 4 — R&D: the bench, then its four laboratories. */}
+      <section class="wrow" aria-labelledby="rd-heading">
+        <div class="tile reveal lg:col-span-5">
+          <div class="tile__pad flex h-full flex-col">
+            <p class="w-eyebrow">{c.rdEyebrow}</p>
+            <h2 id="rd-heading" class="w-display home-h2 mt-3">{c.rdHeading}</h2>
+            <p class="w-lede mt-4">{c.rdLede}</p>
+            <div class="mt-auto pt-7">
+              <a href={localizePath('/research/', locale)} class="btn btn-outline">{t('cta.labs')}</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tile tile--scene home-lab reveal lg:col-span-7" data-scene>
+          <div class="scene"><Lab /></div>
+        </div>
+
+        <ul class="home-labs lg:col-span-12">
           {labs.map((lab, i) => (
-            <li class="reveal bg-[var(--color-silt)] p-6" data-delay={i * 90}>
-              <h3 class="display-md text-[var(--color-chlorophyll)]">{lab.name}</h3>
-              <p class="mt-3 text-sm leading-relaxed text-[#b9c9c0]">{lab.focus}</p>
+            <li class="tile reveal" data-delay={i * 80}>
+              <div class="tile__pad">
+                <h3 class="w-display w-accent text-2xl">{lab.name}</h3>
+                <p class="w-muted mt-2 leading-relaxed">{lab.focus}</p>
+              </div>
             </li>
           ))}
         </ul>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  {/* ------------------------------------------------------------- services */}
-  <section class="band" aria-labelledby="services-heading">
-    <div class="shell grid gap-12 lg:grid-cols-12">
-      <div class="reveal reveal-inline lg:col-span-4">
-        <p class="eyebrow">{c.servicesEyebrow}</p>
-        <h2 id="services-heading" class="display-lg mt-3">{c.servicesHeading}</h2>
-        <p class="lede mt-4">{c.servicesLede}</p>
-        <a href={localizePath('/services/', locale)} class="btn btn-solid mt-7">{t('cta.allServices')}</a>
-      </div>
-
-      <ul class="lg:col-span-8 lg:mt-2">
-        {c.servicesShort.map((service, i) => (
-          <li class="reveal flex gap-5 border-t border-[var(--color-line)] py-4 last:border-b" data-delay={i * 55}>
-            {/* Not mirrored for RTL — a tick is a symbol, not a direction. */}
-            <svg viewBox="0 0 16 16" width="16" height="16" class="mt-1.5 shrink-0 text-[var(--color-chlorophyll-ink)]" aria-hidden="true">
-              <path d="M2 8.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span class="text-[var(--color-ink-2)]">{service}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  {/* ---------------------------------------------------------- field notes */}
-  <section class="band-tight border-t border-[var(--color-line)]" aria-labelledby="notes-heading">
-    <div class="shell">
-      <div class="flex flex-wrap items-end justify-between gap-6">
-        <div class="reveal">
-          <p class="eyebrow">{c.notesEyebrow}</p>
-          <h2 id="notes-heading" class="display-lg mt-3">{c.notesHeading}</h2>
+      {/* 5 — services, out in the rows. */}
+      <section class="tile reveal" aria-labelledby="services-heading" data-scene>
+        <div class="home-field">
+          <div class="scene"><Field /></div>
         </div>
-        <a href={localizePath('/blog/', locale)} class="btn btn-outline reveal" data-delay="100">
-          {t('cta.allNotes')}
-        </a>
-      </div>
+        <div class="tile__pad grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <p class="w-eyebrow">{c.servicesEyebrow}</p>
+            <h2 id="services-heading" class="w-display home-h2 mt-3">{c.servicesHeading}</h2>
+            <p class="w-lede mt-4">{c.servicesLede}</p>
+            <a href={localizePath('/services/', locale)} class="btn btn-primary mt-7">{t('cta.allServices')}</a>
+          </div>
+          <ul class="features content-start lg:col-span-7">
+            {c.servicesShort.map((service) => (
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true" set:html={world.glyph} />
+                <span>{service}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      <div class="mt-10 grid gap-8 md:grid-cols-3">
+      {/* 6 — field notes. */}
+      <section class="wrow" aria-labelledby="notes-heading">
+        <div class="tile reveal lg:col-span-12">
+          <div class="tile__pad flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p class="w-eyebrow">{c.notesEyebrow}</p>
+              <h2 id="notes-heading" class="w-display home-h2 mt-3">{c.notesHeading}</h2>
+            </div>
+            <a href={localizePath('/blog/', locale)} class="btn btn-outline">{t('cta.allNotes')}</a>
+          </div>
+        </div>
+
         {latest.map((post, i) => {
           const img = postImage(post);
           return (
-            <a href={localizePath(`/blog/${post.slug}/`, locale)} class="group reveal block" data-delay={i * 90}>
+            <a href={localizePath(`/blog/${post.slug}/`, locale)} class="tile home-note group reveal lg:col-span-4" data-delay={i * 90}>
               {/* The box is always rendered, image or not — one post has no
                   artwork, and skipping the box would drop that card's text
                   half a card higher than its neighbours. */}
-              <div class="mb-4 aspect-16/10 overflow-hidden rounded-xs bg-[#e7e9e3]">
+              <div class="home-note__shot">
                 {img ? (
                   <Image
                     src={img}
                     alt={post.imageAlt}
-                    widths={[360, 600]}
-                    sizes="(min-width: 768px) 24rem, 90vw"
+                    widths={[360, 600, 900]}
+                    sizes="(min-width: 1024px) 32vw, 94vw"
                     class="h-full w-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.05]"
                     loading="lazy"
                   />
                 ) : (
                   <div class="flex h-full items-center justify-center">
-                    <span class="eyebrow">Smart Land</span>
+                    <span class="w-eyebrow">{site.name}</span>
                   </div>
                 )}
               </div>
-              <p class="triad text-[0.6875rem] text-[var(--color-ink-3)]">
-                {formatDate(post.date, locale)} · {post.readingMinutes} {t('blog.readingTime')}
-              </p>
-              <h3 class="display-md mt-2 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
-                {post.title}
-              </h3>
-              <p class="mt-2 line-clamp-3 text-sm text-[var(--color-ink-2)]">{post.excerpt}</p>
+              <div class="p-6">
+                <p class="triad w-muted text-xs">
+                  {formatDate(post.date, locale)} · {post.readingMinutes} {t('blog.readingTime')}
+                </p>
+                <h3 class="w-display mt-2 text-2xl group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
+                  {post.title}
+                </h3>
+                <p class="w-muted mt-2 line-clamp-3 text-sm leading-relaxed">{post.excerpt}</p>
+              </div>
             </a>
           );
         })}
-      </div>
-    </div>
-  </section>
+      </section>
 
-  {/* --------------------------------------------------------------- closer */}
-  <section class="surface-dark bg-[var(--color-silt-900)] text-[var(--color-limestone)]">
-    <div class="shell flex flex-col items-start justify-between gap-8 py-16 md:flex-row md:items-center md:py-20">
-      <div class="reveal">
-        <h2 class="display-lg max-w-xl">{c.closerHeading}</h2>
-        <p class="lede mt-4 max-w-lg">{c.closerLede}</p>
-      </div>
-      <a href={localizePath('/contact/', locale)} class="btn btn-primary reveal shrink-0" data-delay="120">
-        {t('cta.agronomist')}
-      </a>
+      {/* 7 — the ask. */}
+      <CtaTile world={world} title={c.closerHeading} lede={c.closerLede}>
+        <a href={localizePath('/contact/', locale)} class="btn btn-solid">{t('cta.agronomist')}</a>
+      </CtaTile>
     </div>
-  </section>
+  </div>
 </Base>
+
+<style>
+  .home-h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); }
+
+  .home-flags { margin-top: var(--gap); }
+
+  .home-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+  .home-stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 11rem;
+    padding: 1.25rem;
+  }
+  .home-stat__glyph {
+    position: absolute;
+    inset-inline-end: -1.25rem;
+    top: -1.5rem;
+    width: 8.5rem;
+    height: 8.5rem;
+    color: var(--w-accent);
+    opacity: 0.14;
+  }
+  .home-stat__label { display: block; margin-top: 0.6rem; color: var(--w-muted); line-height: 1.35; }
+  .home-stat--sun { background: var(--w-accent); border-color: var(--w-accent); color: var(--w-accent-ink); }
+  .home-stat--sun .home-stat__label,
+  .home-stat--sun .home-stat__glyph { color: var(--w-accent-ink); }
+  @media (min-width: 768px) {
+    .home-stat { padding: 1.75rem; }
+  }
+  @media (min-width: 1024px) {
+    .home-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  .home-earth,
+  .home-lab { aspect-ratio: 4 / 3; }
+  .home-field { position: relative; aspect-ratio: 4 / 3; }
+  @media (min-width: 640px) {
+    .home-earth,
+    .home-lab { aspect-ratio: 16 / 9; }
+    .home-field { aspect-ratio: 16 / 7; }
+  }
+  @media (min-width: 1024px) {
+    .home-earth,
+    .home-lab { aspect-ratio: auto; min-height: 32rem; }
+    .home-field { aspect-ratio: 16 / 6; }
+  }
+
+  .home-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--w-ink) 9%, transparent);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: background-color 0.2s var(--ease-out-soft), color 0.2s var(--ease-out-soft);
+  }
+  .home-pill span { color: var(--w-accent); }
+  .home-pill:hover { background: var(--w-accent); color: var(--w-accent-ink); }
+  .home-pill:hover span { color: inherit; }
+
+  .home-cards,
+  .home-labs {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 640px) {
+    .home-cards,
+    .home-labs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .home-cards,
+    .home-labs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  /* The card is shared furniture; here it only takes the tiles' corner. */
+  .home-card :global(.specimen) {
+    overflow: hidden;
+    border-color: transparent;
+    border-radius: var(--radius);
+    color: var(--color-ink);
+  }
+
+  .home-note { display: block; }
+  .home-note__shot {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--w-ink) 8%, var(--w-surface));
+  }
+</style>

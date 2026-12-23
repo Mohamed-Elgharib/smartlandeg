@@ -1,0 +1,72 @@
+---
+/**
+ * Arena — hero.
+ * The label's bean field bent into an arena: rows rise on either side like stands,
+ * the crowned shield stands over the middle, and a wave runs round the crowd.
+ */
+---
+
+<svg class="w-arena-hero" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="hero-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a5ba3"/><stop offset="0.7" stop-color="#8cc3e8"/><stop offset="1" stop-color="#d9ecf5"/></linearGradient>
+<g id="hero-bean-a"><path d="M0 0C-34-26-34-70 0-100C34-70 34-26 0 0Z" fill="#7cbf45"/><path d="M0 0C34-26 34-70 0-100Z" fill="#4f9a37"/></g>
+<g id="hero-bean-b"><path d="M0 0C-34-26-34-70 0-100C34-70 34-26 0 0Z" fill="#5aa53b"/><path d="M0 0C34-26 34-70 0-100Z" fill="#35802f"/></g>
+<g id="hero-bean"><path d="M-4 0L-2-104H2L4 0Z" fill="#a6dc5a"/><g transform="translate(0 -26) rotate(-76) scale(0.8800000000000001 0.68)"><use href="#hero-bean-b"/></g><g transform="translate(0 -26) rotate(76) scale(0.8800000000000001 0.68)"><use href="#hero-bean-b"/></g><g transform="translate(0 -64) rotate(-58) scale(0.8099999999999999 0.62)"><use href="#hero-bean-a"/></g><g transform="translate(0 -64) rotate(58) scale(0.8099999999999999 0.62)"><use href="#hero-bean-a"/></g><g transform="translate(0 -98) rotate(0) scale(0.73 0.56)"><use href="#hero-bean-a"/></g></g>
+<g id="hero-cirrus"><rect x="-190" y="-14" width="300" height="28" rx="14"/><rect x="-110" y="-40" width="230" height="30" rx="15"/><rect x="-60" y="8" width="280" height="26" rx="13"/><rect x="-250" y="16" width="130" height="16" rx="8"/><rect x="150" y="-26" width="110" height="16" rx="8"/></g>
+</defs>
+<rect width="1600" height="1000" fill="url(#hero-sky)"/>
+<g class="w-arena-far" fill="#ffffff">
+<g transform="translate(190 150) rotate(-4) scale(1.1)" fill="#ffffff" opacity="0.9"><use href="#hero-cirrus" class="w-arena-cirrus" style="--i:0"/></g>
+<g transform="translate(1390 120) rotate(-4) scale(1.2)" fill="#f6eedd" opacity="0.9"><use href="#hero-cirrus" class="w-arena-cirrus" style="--i:1"/></g>
+<g transform="translate(1530 330) rotate(-4) scale(0.9)" fill="#ffffff" opacity="0.75"><use href="#hero-cirrus" class="w-arena-cirrus" style="--i:2"/></g>
+<g transform="translate(60 370) rotate(-4) scale(0.95)" fill="#f6eedd" opacity="0.75"><use href="#hero-cirrus" class="w-arena-cirrus" style="--i:3"/></g>
+<g transform="translate(420 60) rotate(-4) scale(0.7)" fill="#ffffff" opacity="0.6"><use href="#hero-cirrus" class="w-arena-cirrus" style="--i:4"/></g>
+<g transform="translate(1120 60) rotate(-4) scale(0.7)" fill="#f6eedd" opacity="0.6"><use href="#hero-cirrus" class="w-arena-cirrus" style="--i:5"/></g>
+<g transform="translate(330 480) rotate(-4) scale(0.8)" fill="#ffffff" opacity="0.7"><use href="#hero-cirrus" class="w-arena-cirrus" style="--i:6"/></g>
+<g transform="translate(1290 490) rotate(-4) scale(0.85)" fill="#f6eedd" opacity="0.7"><use href="#hero-cirrus" class="w-arena-cirrus" style="--i:7"/></g>
+</g>
+
+<!-- the shield, sending out its own outline -->
+<g fill="none" stroke="#ffffff" stroke-width="1.6">
+<g transform="translate(800 488) scale(4.5)"><path class="w-arena-echo" style="--i:0" stroke-opacity="0.28" d="M-104-98C-92-66-60-56-38-72C-26-80-14-92 0-104C14-92 26-80 38-72C60-56 92-66 104-98C108-10 92 88 0 132C-92 88-108-10-104-98Z"/></g><g transform="translate(800 488) scale(3.95)"><path class="w-arena-echo" style="--i:1" stroke-opacity="0.5" d="M-104-98C-92-66-60-56-38-72C-26-80-14-92 0-104C14-92 26-80 38-72C60-56 92-66 104-98C108-10 92 88 0 132C-92 88-108-10-104-98Z"/></g>
+</g>
+<g class="w-arena-shield">
+<g transform="translate(800 500) scale(3.3)"><path d="M-104-98C-92-66-60-56-38-72C-26-80-14-92 0-104C14-92 26-80 38-72C60-56 92-66 104-98C108-10 92 88 0 132C-92 88-108-10-104-98Z" fill="#ffffff"/><path d="M0-104C14-92 26-80 38-72C60-56 92-66 104-98C108-10 92 88 0 132Z" fill="#d6e7f4"/></g>
+<g transform="translate(800 508) scale(2.78)"><path d="M-104-98C-92-66-60-56-38-72C-26-80-14-92 0-104C14-92 26-80 38-72C60-56 92-66 104-98C108-10 92 88 0 132C-92 88-108-10-104-98Z" fill="#1a72bd"/><path d="M0-104C14-92 26-80 38-72C60-56 92-66 104-98C108-10 92 88 0 132Z" fill="#0a5ba3"/></g>
+<g transform="translate(806 162) rotate(38) scale(1.5)"><g class="w-arena-sprout" style="--i:0"><use href="#hero-bean-a"/></g></g><g transform="translate(796 162) rotate(-46) scale(1.08)"><g class="w-arena-sprout" style="--i:1"><use href="#hero-bean-a"/></g></g>
+</g>
+
+<!-- tree line and the pale stubble beyond the field -->
+<path d="M-40 610C-10 566 50 562 80 588C110 548 180 556 200 590C240 560 300 566 320 598C360 580 410 590 430 612C520 600 620 640 800 640S1080 600 1170 612C1190 588 1240 580 1280 598C1300 560 1370 562 1400 592C1420 550 1490 550 1520 586C1550 556 1620 566 1640 600V760H-40Z" fill="#2b5a34"/>
+<path d="M-40 622Q800 690 1640 622V800H-40Z" fill="#e8dfae"/>
+<path d="M-40 614.3Q800 737.7 1640 614.3V1000H-40Z" fill="#6fae42"/>
+<g transform="translate(8 635.1) rotate(13.2) scale(0.42)"><use href="#hero-bean"/></g><g transform="translate(96 646.6) rotate(11.7) scale(0.42)"><use href="#hero-bean"/></g><g transform="translate(184 656.8) rotate(10.3) scale(0.42)"><use href="#hero-bean"/></g><g transform="translate(272 665.6) rotate(8.8) scale(0.42)"><use href="#hero-bean"/></g><g transform="translate(360 673.1) rotate(7.3) scale(0.42)"><use href="#hero-bean"/></g><g transform="translate(448 679.2) rotate(5.9) scale(0.42)"><use href="#hero-bean"/></g><g transform="translate(536 683.9) rotate(4.4) scale(0.42)"><use href="#hero-bean"/></g><g transform="translate(624 687.3) rotate(2.9) scale(0.42)"><use href="#hero-bean"/></g><g transform="translate(712 689.3) rotate(1.5) scale(0.42)"><use href="#hero-bean"/></g><g transform="translate(800 690) scale(0.42)"><use href="#hero-bean"/></g><g transform="translate(888 689.3) rotate(-1.5) scale(0.42)"><use href="#hero-bean"/></g><g transform="translate(976 687.3) rotate(-2.9) scale(0.42)"><use href="#hero-bean"/></g><g transform="translate(1064 683.9) rotate(-4.4) scale(0.42)"><use href="#hero-bean"/></g><g transform="translate(1152 679.2) rotate(-5.9) scale(0.42)"><use href="#hero-bean"/></g><g transform="translate(1240 673.1) rotate(-7.3) scale(0.42)"><use href="#hero-bean"/></g><g transform="translate(1328 665.6) rotate(-8.8) scale(0.42)"><use href="#hero-bean"/></g><g transform="translate(1416 656.8) rotate(-10.3) scale(0.42)"><use href="#hero-bean"/></g><g transform="translate(1504 646.6) rotate(-11.7) scale(0.42)"><use href="#hero-bean"/></g><g transform="translate(1592 635.1) rotate(-13.2) scale(0.42)"><use href="#hero-bean"/></g>
+<path d="M-40 631.6Q800 812.4 1640 631.6V1000H-40Z" fill="#5a9c3b"/>
+<g transform="translate(46 663.2) rotate(12.6) scale(0.6)"><use href="#hero-bean" class="w-arena-fan" style="--i:1"/></g><g transform="translate(162 683.8) rotate(10.6) scale(0.6)"><use href="#hero-bean" class="w-arena-fan" style="--i:4"/></g><g transform="translate(278 701.1) rotate(8.7) scale(0.6)"><use href="#hero-bean" class="w-arena-fan" style="--i:7"/></g><g transform="translate(394 714.9) rotate(6.8) scale(0.6)"><use href="#hero-bean" class="w-arena-fan" style="--i:10"/></g><g transform="translate(510 725.2) rotate(4.8) scale(0.6)"><use href="#hero-bean" class="w-arena-fan" style="--i:13"/></g><g transform="translate(1090 725.2) rotate(-4.8) scale(0.6)"><use href="#hero-bean" class="w-arena-fan" style="--i:27"/></g><g transform="translate(1206 714.9) rotate(-6.8) scale(0.6)"><use href="#hero-bean" class="w-arena-fan" style="--i:30"/></g><g transform="translate(1322 701.1) rotate(-8.7) scale(0.6)"><use href="#hero-bean" class="w-arena-fan" style="--i:33"/></g><g transform="translate(1438 683.8) rotate(-10.6) scale(0.6)"><use href="#hero-bean" class="w-arena-fan" style="--i:36"/></g><g transform="translate(1554 663.2) rotate(-12.6) scale(0.6)"><use href="#hero-bean" class="w-arena-fan" style="--i:39"/></g>
+<path d="M-40 660.7Q800 903.3 1640 660.7V1000H-40Z" fill="#468a35"/>
+<g transform="translate(40 696.7) rotate(12.7) scale(0.82)"><use href="#hero-bean" class="w-arena-fan" style="--i:1"/></g><g transform="translate(192 732.5) rotate(10.1) scale(0.82)"><use href="#hero-bean" class="w-arena-fan" style="--i:5"/></g><g transform="translate(344 760.3) rotate(7.6) scale(0.82)"><use href="#hero-bean" class="w-arena-fan" style="--i:9"/></g><g transform="translate(496 780.1) rotate(5.1) scale(0.82)"><use href="#hero-bean" class="w-arena-fan" style="--i:12"/></g><g transform="translate(1104 780.1) rotate(-5.1) scale(0.82)"><use href="#hero-bean" class="w-arena-fan" style="--i:28"/></g><g transform="translate(1256 760.3) rotate(-7.6) scale(0.82)"><use href="#hero-bean" class="w-arena-fan" style="--i:31"/></g><g transform="translate(1408 732.5) rotate(-10.1) scale(0.82)"><use href="#hero-bean" class="w-arena-fan" style="--i:35"/></g><g transform="translate(1560 696.7) rotate(-12.7) scale(0.82)"><use href="#hero-bean" class="w-arena-fan" style="--i:39"/></g>
+<path d="M-40 708.1Q800 1007.9 1640 708.1V1000H-40Z" fill="#38792f"/>
+<g transform="translate(86 763.7) rotate(11.9) scale(1.1)"><use href="#hero-bean" class="w-arena-fan" style="--i:2"/></g><g transform="translate(290 816.7) rotate(8.5) scale(1.1)"><use href="#hero-bean" class="w-arena-fan" style="--i:7"/></g><g transform="translate(494 852.1) rotate(5.1) scale(1.1)"><use href="#hero-bean" class="w-arena-fan" style="--i:12"/></g><g transform="translate(1106 852.1) rotate(-5.1) scale(1.1)"><use href="#hero-bean" class="w-arena-fan" style="--i:28"/></g><g transform="translate(1310 816.7) rotate(-8.5) scale(1.1)"><use href="#hero-bean" class="w-arena-fan" style="--i:33"/></g><g transform="translate(1514 763.7) rotate(-11.9) scale(1.1)"><use href="#hero-bean" class="w-arena-fan" style="--i:38"/></g>
+<path d="M-40 778.6Q800 1153.4 1640 778.6V1000H-40Z" fill="#2c6629"/>
+<g transform="translate(14 815.9) rotate(13.1) scale(1.5)"><use href="#hero-bean" class="w-arena-fan" style="--i:0"/></g><g transform="translate(276 907.1) rotate(8.7) scale(1.5)"><use href="#hero-bean" class="w-arena-fan" style="--i:7"/></g><g transform="translate(1324 907.1) rotate(-8.7) scale(1.5)"><use href="#hero-bean" class="w-arena-fan" style="--i:33"/></g><g transform="translate(1586 815.9) rotate(-13.1) scale(1.5)"><use href="#hero-bean" class="w-arena-fan" style="--i:40"/></g>
+<ellipse cx="800" cy="958" rx="440" ry="60" fill="#86b84a"/>
+<ellipse cx="800" cy="952" rx="310" ry="40" fill="#a6cf63"/>
+</svg>
+
+<style is:inline>
+.w-arena-hero :is(.w-arena-fan, .w-arena-sprout) { transform-box: fill-box; transform-origin: 50% 100%; }
+.w-arena-hero .w-arena-echo { transform-box: fill-box; transform-origin: center; }
+.w-arena-far { transform: translate(calc(var(--mx, 0) * -14px), calc(var(--p, 0.5) * 40px - 20px)); }
+.w-arena-shield { transform: translate(calc(var(--mx, 0) * -6px), calc(var(--p, 0.5) * 16px - 8px)); }
+.w-arena-far, .w-arena-shield { transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1); }
+
+.w-arena-cirrus { --drift: 120px; animation: w-drift 30s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -5s); }
+.w-arena-echo { animation: w-arena-echo 6s ease-out infinite; animation-delay: calc(var(--i) * -3s); }
+.w-arena-sprout { animation: w-arena-perk 5s ease-in-out infinite; animation-delay: calc(var(--i) * -0.8s); }
+/* The wave: every plant hops once per lap, left to right round the stands. */
+.w-arena-fan { animation: w-arena-wave 7s ease-in-out infinite; animation-delay: calc(var(--i) * 0.09s - 7s); }
+
+@keyframes w-arena-echo { from { transform: scale(0.76); opacity: 0; } 30% { opacity: 1; } to { transform: scale(1.12); opacity: 0; } }
+@keyframes w-arena-perk { 50% { transform: rotate(6deg) scale(1.04); } }
+@keyframes w-arena-wave { 0%, 26%, 100% { transform: none; } 10% { transform: translateY(-16%) scale(1.03, 1.16); } 18% { transform: scale(1.05, 0.94); } }
+</style>

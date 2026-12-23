@@ -29,6 +29,11 @@ export interface PageCopy {
     headline: string[];
     lede: string;
     stats: string[];
+    /** The four flagships: a heading, and one line on each, keyed by slug. */
+    flagEyebrow: string;
+    flagHeading: string;
+    flagCta: string;
+    flagships: Record<string, string>;
     rangeEyebrow: string;
     rangeHeading: string;
     rangeLede: string;
@@ -105,6 +110,15 @@ const en: PageCopy = {
     headline: ['Fertilizer built', 'for Egyptian soil.'],
     lede: '{products} specialty fertilizers and crop-protection products, formulated and manufactured in Egypt — developed by a {researchers}-person research team across {labs} in-house laboratories.',
     stats: ['Products in the range', 'In-house laboratories', 'Scientists and researchers', 'Years in the Egyptian market'],
+    flagEyebrow: 'Our flagships',
+    flagHeading: 'The four that lead the range.',
+    flagCta: 'Explore the product',
+    flagships: {
+      etrowaj: 'Chelated iron, zinc, manganese and copper with algae — it feeds the soil as well as the crop.',
+      jewel: 'A natural growth regulator: stronger vegetative growth, more chlorophyll, better fruit set.',
+      amans: 'Seaweed extract with 18% potassium, for roots that hold through heat, cold and salinity.',
+      'aeris-super': '20% copper as gluconate — easy for the plant to take up, and hard on fungal disease.',
+    },
     rangeEyebrow: 'The range',
     rangeHeading: 'Nine product lines, one analysis on every label.',
     rangeLede:
@@ -344,6 +358,15 @@ const ar: PageCopy = {
     headline: ['أسمدة مصنوعة', 'للتربة المصرية.'],
     lede: '{products} منتجًا من الأسمدة المتخصصة ومنتجات وقاية النبات، تُطوَّر وتُصنَّع في مصر — بفريق بحثي من {researchers} عالمًا وباحثًا عبر {labs} مختبرات داخلية.',
     stats: ['منتجًا في مجموعتنا', 'مختبرات داخلية', 'عالمًا وباحثًا', 'عامًا في السوق المصري'],
+    flagEyebrow: 'أبرز منتجاتنا',
+    flagHeading: 'أربعة منتجات تتصدّر المجموعة.',
+    flagCta: 'اكتشف المنتج',
+    flagships: {
+      etrowaj: 'حديد وزنك ومنجنيز ونحاس مخلّبة مع الطحالب — يغذّي التربة كما يغذّي المحصول.',
+      jewel: 'منظم نمو طبيعي: نمو خضري أقوى، كلوروفيل أكثر، وعقد أفضل للثمار.',
+      amans: 'مستخلص طحالب بحرية مع 18% بوتاسيوم، لجذور تصمد أمام الحرارة والبرودة والملوحة.',
+      'aeris-super': 'نحاس 20% في صورة جلوكونات — سهل الامتصاص، وفعّال ضد الأمراض الفطرية.',
+    },
     rangeEyebrow: 'منتجاتنا',
     rangeHeading: 'تسعة خطوط إنتاج، وتحليل واضح على كل عبوة.',
     rangeLede:
@@ -611,6 +634,15 @@ const fr: PageCopy = {
     headline: ['Des engrais conçus', 'pour le sol égyptien.'],
     lede: '{products} engrais spécialisés et produits de protection des cultures, formulés et fabriqués en Égypte — développés par une équipe de {researchers} chercheurs répartie sur {labs} laboratoires internes.',
     stats: ['Produits dans la gamme', 'Laboratoires internes', 'Scientifiques et chercheurs', 'Ans sur le marché égyptien'],
+    flagEyebrow: 'Nos produits phares',
+    flagHeading: 'Les quatre qui mènent la gamme.',
+    flagCta: 'Découvrir le produit',
+    flagships: {
+      etrowaj: 'Fer, zinc, manganèse et cuivre chélatés, avec des algues — il nourrit le sol autant que la culture.',
+      jewel: 'Un régulateur de croissance naturel : plus de végétation, plus de chlorophylle, une meilleure nouaison.',
+      amans: 'Extrait d’algues marines et 18 % de potassium, pour des racines qui tiennent face à la chaleur, au froid et à la salinité.',
+      'aeris-super': '20 % de cuivre sous forme de gluconate — facile à assimiler, redoutable contre les maladies fongiques.',
+    },
     rangeEyebrow: 'La gamme',
     rangeHeading: 'Neuf lignes de produits, une analyse sur chaque étiquette.',
     rangeLede:

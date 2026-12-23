@@ -1,0 +1,45 @@
+---
+/**
+ * The ask that closes a page: a tile in the world's accent colour, with the
+ * world's glyph scattered large and faint behind the words.
+ *
+ *   <CtaTile world={world} title="…" lede="…">
+ *     <a class="btn btn-solid" …>…</a>
+ *     <a class="btn btn-outline" …>…</a>
+ *   </CtaTile>
+ */
+import type { ResolvedWorld } from '~/worlds';
+
+interface Props {
+  world: ResolvedWorld;
+  title: string;
+  lede?: string;
+  class?: string;
+}
+
+const { world, title, lede, class: className } = Astro.props;
+
+const scatter = [
+  { s: '11rem', x: '-2rem', y: '-3rem', dir: 'normal' },
+  { s: '6rem', x: '22%', y: '58%', dir: 'reverse' },
+  { s: '15rem', x: '38%', y: '-45%', dir: 'reverse' },
+  { s: '8rem', x: '4%', y: '62%', dir: 'normal' },
+];
+---
+
+<section class:list={['tile tile--cta reveal', className]}>
+  <div class="cta__glyphs" aria-hidden="true">
+    {scatter.map((g) => (
+      <svg viewBox="0 0 24 24" style={`--s:${g.s}; --x:${g.x}; --y:${g.y}; --dir:${g.dir}`} set:html={world.glyph} />
+    ))}
+  </div>
+  <div class="tile__pad relative">
+    <h2 class="w-display cta__title max-w-[18ch]">{title}</h2>
+    {lede && <p class="mt-4 max-w-xl">{lede}</p>}
+    {Astro.slots.has('default') && (
+      <div class="mt-7 flex flex-wrap gap-2.5">
+        <slot />
+      </div>
+    )}
+  </div>
+</section>
