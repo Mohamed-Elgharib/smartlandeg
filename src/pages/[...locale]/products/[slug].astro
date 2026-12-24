@@ -30,12 +30,16 @@ const { locale, product } = Astro.props;
 const t = useTranslations(locale);
 
 /* Each product page is its own world: palette, type and drawn scenes come
-   from src/worlds/<slug>/. This template is only the furniture. */
+   from src/worlds/<slug>/. The hero scene is not a picture on the page, it is
+   the page: it fills the window behind everything and stays there, the product
+   stands in it, and the cards of this template pass over it. */
 const world = getWorld(product);
 const { Hero, Motif } = world;
 
 const shot = productImage(product);
 const cutout = productCutout(product);
+/** Width over height of the cut-out: the stage keeps a wide bucket inside its strip of the window. */
+const packRatio = cutout ? (cutout.width / cutout.height).toFixed(3) : '1.4';
 const category = categoryLabel(product.category, locale);
 /** Longest word of the name: the panel sizes the heading so that word always fits on one line. */
 const nameChars = Math.max(...product.name.split(/\s+/).map((word) => word.length), 1);
@@ -92,9 +96,44 @@ const scatter = [
   description={description}
   schema={schema}
   world={world}
+  bodyClass="world-stage"
 >
-  <div class="world" data-world={product.slug}>
+  <div class="world world--stage" data-world={product.slug}>
+    {/* The world: the drawn scene, fixed behind the whole page. */}
+    <div class="wstage" data-stage data-scene aria-hidden="true">
+      {Hero ? (
+        <div class="scene"><Hero /></div>
+      ) : (
+        <div class="scene scene--plain"></div>
+      )}
+    </div>
+
+    {/* The product, standing on the scene's ground. A layer of its own, so
+        the giant name can pass between it and the scene. */}
+    <div class="wstage__pack" data-stage-pack style={`--ar:${packRatio}`}>
+      <div class="wstage__spot">
+        {cutout ? (
+          <div class="hero__product">
+            <Image src={cutout} alt={product.imageAlt} loading="eager" />
+          </div>
+        ) : shot ? (
+          <div class="hero__sticker">
+            <Image
+              src={shot}
+              alt={product.imageAlt}
+              widths={[480, 720, 910]}
+              sizes="(min-width: 1024px) 34rem, 74vw"
+              loading="eager"
+            />
+          </div>
+        ) : null}
+      </div>
+    </div>
+
     <div class="world__grid">
+      {/* The name, large, crossing the sky behind the product. */}
+      <ScrollBand world={world} words={[product.name]} class="band--sky" />
+
       <aside class="panel">
         <div class="panel__head">
           <a href={localizePath('/products/', locale)} class="panel__back rise" style="--i:0">
@@ -165,34 +204,9 @@ const scatter = [
       </aside>
 
       <div class="tiles">
-        {/* 1 — the product, standing in its world. */}
-        <section class="tile tile--hero" data-scene data-pointer aria-label={product.name}>
-          {Hero ? (
-            <div class="scene"><Hero /></div>
-          ) : (
-            <div class="scene scene--plain" aria-hidden="true"></div>
-          )}
-
-          <div class="hero__stage">
-            {cutout ? (
-              <div class="hero__product">
-                <Image src={cutout} alt={product.imageAlt} loading="eager" />
-              </div>
-            ) : shot ? (
-              <div class="hero__sticker">
-                <Image
-                  src={shot}
-                  alt={product.imageAlt}
-                  widths={[480, 720, 910]}
-                  sizes="(min-width: 1024px) 34rem, 74vw"
-                  loading="eager"
-                />
-              </div>
-            ) : null}
-          </div>
-
-          <p class="hero__tag w-eyebrow">{category}</p>
-        </section>
+        {/* 1 — a window onto the world: on a phone the cards part here so
+            the product can be seen standing in it. */}
+        <div class="w-window" aria-hidden="true"></div>
 
         {/* 2 — the analysis, as the back of the label. */}
         {(npk || product.components.length > 0) && (
@@ -306,8 +320,15 @@ const scatter = [
           </section>
         ))}
 
-        {/* The name, large, sliding across as the page goes by. */}
-        <ScrollBand world={world} words={[product.name]} />
+      </div>
+    </div>
+
+    <div class="w-finale">
+      {/* A clearing: the cards stop, and the world and the product have the
+          window to themselves again while the name slides back across. */}
+      <div class="w-clearing" aria-hidden="true">
+        <ScrollBand world={world} words={[product.name]} back />
+      </div>
 
         {/* 6 — the ask. */}
         <section class="tile tile--cta reveal">
@@ -362,8 +383,10 @@ const scatter = [
             ) : null}
           </div>
         </a>
-      </div>
     </div>
   </div>
 
+  <script>
+    import '~/scripts/stage';
+  </script>
 </Base>

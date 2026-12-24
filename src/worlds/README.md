@@ -1,9 +1,11 @@
 # Worlds
 
-Every product page is a place of its own. The page template
-(`src/pages/[...locale]/products/[slug].astro`) is only furniture — a pinned info
-panel beside a column of tiles. What makes a page *that product's* page lives here,
-in one folder per product slug:
+Every product page is a place of its own, and the place is the whole page: the
+hero scene fills the window behind everything and stays there, the product stands
+in it, and the page template (`src/pages/[...locale]/products/[slug].astro`) is
+only the furniture that passes over it — a pinned info panel on one side, a column
+of cards on the other, the product in the open strip between them. What makes a
+page *that product's* page lives here, in one folder per product slug:
 
 ```
 src/worlds/<slug>/
@@ -118,12 +120,20 @@ checker and the preview tool read the file as plain markup.
 | viewBox    | `0 0 1600 1000`                  | `0 0 1600 900`                   |
 | fit        | `xMidYMax slice`                 | `xMidYMid slice`                 |
 | ids        | start with `hero-`               | start with `motif-`              |
-| desktop    | the whole viewBox                | the whole viewBox                |
-| phone      | only `x 400–1200` is visible     | only `x 200–1400` is visible     |
+| desktop    | the whole viewBox, as the page   | the whole viewBox, in a card     |
+| phone      | about `x 570–1030`, full height  | only `x 200–1400` is visible     |
 
-### Hero — a stage for the product
+### Hero — the world the page is
 
-The page stands the product in front of this scene, so compose around it:
+On a product page the hero is not a picture in a frame: it covers the window,
+fixed, for the whole length of the page, and the product stands on its ground.
+A wide screen shows the whole viewBox, with the info panel over roughly the
+left quarter and, once the page scrolls, cards over the right quarter; the
+middle is always open. A phone held upright shows only the middle of the
+drawing at full height (about `x 570–1030`), so the sky straight above the
+product and the ground under it have to carry the place there. (A home-page
+flagship card still shows the same scene in a frame.) Compose around the
+product:
 
 - A cut-out bottle or pouch covers roughly `x 610–990, y 275–935`. Buckets are
   wider (about `x 455–1145`). Every product has a cut-out today
@@ -203,10 +213,17 @@ for one scene, measured). Move a handful of layer groups, not dozens of shapes.
 
 **The page also moves the whole scene.** As a tile travels up the viewport its `<svg>`
 slides a few percent behind the frame and is drawn about 12% larger than the frame
-(7% in a hero, where the product stands on the scene's ground), so a scene needs
-nothing of its own to feel deep — but keep anything that must not be cropped at
-least 6% in from every edge. Do not put a `transform` on the root `<svg>` yourself:
+(7% in a flagship card, where the product stands on the scene's ground), so a scene
+needs nothing of its own to feel deep — but keep anything that must not be cropped
+at least 6% in from every edge. Do not put a `transform` on the root `<svg>` yourself:
 the page owns it.
+
+**A product page's hero is moved as one layer** (`src/scripts/stage.ts`): the view
+closes in on the product by a few percent from the top of the page to its foot, the
+scene leans a little away from the pointer and the product the other way, and the
+product tips against a fast scroll. There, `--p` stays at `0.5` and `--mx`/`--my` at
+`0` — the drawing is the size of the window, and repainting it for every frame of a
+scroll would cost more than it shows. Its own loops run as in any scene.
 
 Shared keyframes any world may use (defined in `src/styles/world.css`):
 `w-turn` (full rotation), `w-sway` (±3°), `w-drift` (translateX by `--drift`),

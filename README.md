@@ -189,6 +189,23 @@ the JSON directly.
 
 ---
 
+### The product page is the world
+
+A product page does not show its scene in a tile. The scene is the page: it
+fills the window, fixed, behind everything (`.wstage` in `src/styles/world.css`),
+the product stands on its ground (`.wstage__pack`), and the furniture passes
+over it. On a wide screen that is the info panel on one side and a column of
+cards on the other, with the product in the open strip between them the whole
+way down; on a phone, one column with a window in it on the first screen and a
+clearing before the closing ask, where the world shows whole again. The
+product's name crosses the sky behind it in giant type.
+
+Both layers are fixed, so scrolling repaints neither. `src/scripts/stage.ts`
+moves them with one `transform` each: the view closes in as the page goes
+down, the product tips against a fast scroll, and the two lean apart under the
+pointer. Measured against the tiled page it replaced, a frame costs the same
+at rest and while scrolling.
+
 ### The opening screen
 
 Once per visit (per browser tab session) the site opens on a loading screen: a

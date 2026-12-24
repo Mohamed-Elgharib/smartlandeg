@@ -559,6 +559,177 @@ body.world-page ::selection { background: var(--w-accent); color: var(--w-accent
   .next__shot--sticker { height: 6rem; }
 }
 
+/* --- the world as the page ---------------------------------------------------
+   A product page does not show its scene in a tile: the scene is the page. It
+   fills the window behind everything and stays put (`.wstage`), the product
+   stands on its ground (`.wstage__pack`, a layer of its own so the giant name
+   can pass between the two), and the furniture passes over it:
+
+     wide screens   the panel on one side, the cards in a column on the other,
+                    the product in the open strip between them the whole way down
+     phones         one column, with a window in it on the first screen and a
+                    clearing before the ask, where the world shows whole
+
+   Both layers are fixed, so a scroll does not repaint them; they are moved only
+   by `transform` (src/scripts/stage.ts). */
+
+/* <main> fades in without moving: a transform on it, even a finished one,
+   would make it the frame the fixed layers hang from. */
+body.world-stage #main { animation-name: stage-enter; }
+@keyframes stage-enter {
+  from { opacity: 0; }
+}
+body.world-stage .site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.world--stage {
+  position: relative;
+  isolation: isolate;
+  /* The panel and the column of cards are the same width, so the strip left
+     between them is centred on the window, where the scene puts the product. */
+  --col: clamp(19rem, 27vw, 29rem);
+}
+
+.wstage,
+.wstage__pack {
+  position: fixed;
+  /* A little wider than the window: room to lean away from the pointer. */
+  inset: 0 -1.5vw;
+  pointer-events: none;
+  /* Everything turns and grows about the product's feet. */
+  transform-origin: 50% 93.5%;
+  will-change: transform;
+}
+.wstage {
+  z-index: 0;
+  overflow: hidden;
+  background: var(--w-bg);
+}
+.wstage__pack {
+  z-index: 2;
+  container-type: size;
+}
+/* The stage is already the size of the window: the drawing is not enlarged
+   and slid behind a frame the way a tile's is. */
+.js .wstage[data-scene] .scene > svg { --zoom: 1; }
+
+/* Where the scene keeps ground for the product: centred, its base 6.5% of the
+   drawing's height above the bottom edge (the drawing is 16:10 and covers the
+   stage, so it is as tall as the stage or 62.5% of its width, whichever is
+   more). The product is never larger than the place the scene left for it,
+   never taller than the window allows, never wider than its strip. */
+.wstage__spot {
+  --sh: max(100cqh, 62.5cqw);
+  --strip: 76cqw;
+  /* `--room`: what is left of a phone's screen under the name card (stage.ts). */
+  --cap: clamp(11rem, var(--room, 100cqh - 23rem) - var(--sh) * 0.065 - 0.75rem, 52cqh);
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--sh) * 0.065);
+  height: min(var(--sh) * 0.66, var(--cap), var(--strip) / var(--ar, 0.6));
+  translate: -50% 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.wstage__spot .hero__product { height: 100%; }
+.wstage__spot:has(.hero__sticker) { height: auto; }
+.wstage__spot .hero__sticker {
+  width: min(var(--strip), 30rem);
+  margin-bottom: 0;
+}
+
+/* The furniture stands in front of the world; the giant name behind the product. */
+.world--stage .world__grid { position: relative; }
+.world--stage .panel,
+.world--stage .panel__head,
+.world--stage .panel__body,
+.world--stage .tile { z-index: 3; }
+.world--stage .band {
+  position: relative;
+  z-index: 1;
+}
+/* The name lies on the drawing now, not on the page colour: an edge in the
+   page colour, painted under the letters, keeps it legible on any sky. */
+.world--stage .band__item {
+  -webkit-text-stroke: 0.07em var(--w-bg);
+  paint-order: stroke fill;
+}
+/* Flat shapes, no outlines: a card is a piece of the world's own paper. */
+.world--stage .panel,
+.world--stage .panel__head,
+.world--stage .panel__body,
+.world--stage .tile { border-color: transparent; }
+
+/* Phones: the cards part on the first screen… */
+.w-window {
+  order: 2;
+  height: clamp(17rem, 56svh, 40rem);
+  pointer-events: none;
+}
+@media (max-width: 1023px) {
+  /* The bottom edge follows the browser's own bar as it hides and shows, so
+     the ground stays at the foot of the screen. */
+  .wstage,
+  .wstage__pack {
+    top: auto;
+    bottom: 0;
+    height: 100lvh;
+  }
+}
+
+/* …and again before the ask, on every screen. */
+.w-finale {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  max-width: 104rem;
+  margin-inline: auto;
+}
+.w-clearing {
+  min-height: 76svh;
+  padding-top: 5svh;
+}
+
+@media (min-width: 1024px) {
+  .world--stage .world__grid { grid-template-columns: var(--col) minmax(0, 1fr) var(--col); }
+  .world--stage .panel { grid-column: 1; }
+  .world--stage .tiles {
+    grid-column: 3;
+    /* The first screen belongs to the world; the first card looks in at its foot. */
+    padding-top: calc(100svh - var(--header-h) - var(--gap) - 8.5rem);
+    padding-bottom: 12svh;
+  }
+  .w-window { display: none; }
+  .wstage__spot {
+    --strip: calc(min(100vw - var(--gap) * 2, 104rem) - var(--col) * 2 - var(--gap) * 4);
+    --cap: 58cqh;
+  }
+  /* The name crosses the sky from the panel's edge to the far side. */
+  .world--stage .band--sky {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: calc(var(--col) + var(--gap)) 0;
+  }
+  .w-clearing { min-height: 84svh; }
+
+  /* A card in the column is as narrow as a phone's: set it the same way. */
+  .world--stage .tiles .tile__pad { padding: 1.5rem; }
+  .world--stage .tiles .npk__cell { padding: 0.85rem 0.8rem 0.75rem; }
+  .world--stage .tiles .npk__num { font-size: clamp(2rem, 2.9vw, 2.9rem); }
+  .world--stage .tiles .features { grid-template-columns: minmax(0, 1fr); }
+  .world--stage .tiles .motif__art { aspect-ratio: 4 / 3; }
+  .world--stage .tiles .motif__words p { font-size: clamp(1.35rem, 1.9vw, 1.9rem); }
+  .world--stage .tiles .elements th { white-space: normal; }
+  .world--stage .tiles .elements__bar {
+    width: 36%;
+    padding-inline: 0.6rem;
+  }
+}
+
 /* --- site pages -------------------------------------------------------------
    The same tiles, laid out as rows instead of a panel and a column. A row is a
    twelve-column grid from 1024px up and a single column below; a tile takes
