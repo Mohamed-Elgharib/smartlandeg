@@ -12,7 +12,8 @@
  *                       gets `.is-in` once it has come on screen (fades it in, once)
  *   [data-scene]        its drawing slides behind its frame, its product drifts and
  *                       leans; `.is-live` while on screen, and the drawing's own
- *                       animations are paused whenever it is not
+ *                       animations are paused whenever it is not. Its endless
+ *                       loops are stepped from here at 30 a second (see `sync`)
  *   [data-p]            the same travel for a photo (`.shot`), a badge, a `.spin`
  *   [data-band]         its rows slide sideways and lean into a fast scroll
  *   [data-stack]        each child's `[data-cover="sink"]` shrinks back and its
@@ -135,6 +136,7 @@ if (reduced || !canObserve) {
     last: string;
   }
   /** A `[data-scene]` or `[data-p]` element, and the parts of it that move. */
+  type Loop = { a: Animation; every: number; last: number };
   interface Mover {
     el: HTMLElement;
     scene: boolean;
@@ -144,7 +146,7 @@ if (reduced || !canObserve) {
     /** The drawing's own animations, fetched the first time they are needed,
         and which of them loop for ever. */
     anims: Animation[] | null;
-    loops: Set<Animation>;
+    loops: Loop[];
     sp: number;
     p: string;
     next: number;
@@ -200,7 +202,7 @@ if (reduced || !canObserve) {
     const mover: Mover = {
       el, scene, parts,
       inner: matching(el, usesP).filter(own),
-      anims: null, loops: new Set(), sp: -1, p: '', next: 0.5, onScreen: false, covered: false, live: null,
+      anims: null, loops: [], sp: -1, p: '', next: 0.5, onScreen: false, covered: false, live: null,
     };
     movers.set(el, mover);
     for (const row of find('.band__row') as HTMLElement[]) {
@@ -251,26 +253,78 @@ if (reduced || !canObserve) {
     }));
   };
 
-  /** A drawing's own animations run only while it can be seen, and its endless
-      loops (a sway, a drift) also hold still while the page is moving: the
-      scroll is the motion then, and redrawing every scene on top of it is what
-      costs frames. Entrances are left to play. Pausing the animations
-      themselves costs nothing; pausing them from CSS, by a class on the tile,
-      re-styles the whole drawing each time (7–9 ms, measured). */
+  /** A drawing's own animations run only while it can be seen.
+
+      Its entrances play as the browser plays them. Its endless loops (a sway,
+      a drift, slow rays) do not: one moving shape makes the browser repaint
+      the whole drawing, and at 60 times a second that alone was most of a
+      frame's budget (12 ms for the home page's sun, 8 ms stepped). So the
+      loops are kept paused and stepped from here, all in the same frame: 30
+      times a second, fewer for the slow ones (rays that take two minutes to
+      turn do not need sixty pictures a second, and they are the biggest
+      shapes in the drawing), and not at all while the page is scrolling, when
+      the scroll is the motion. Pausing through the animations themselves costs nothing;
+      pausing from CSS, by a class on the tile, re-styles the whole drawing
+      each time (7–9 ms, measured). */
   let scrolling = false;
+  /** While the opening screen is up, entrances wait behind it. */
+  let holding = document.documentElement.classList.contains('intro-hold');
+  /** Steps a loop sits out, by how long one turn of it takes: every tick,
+      every second, or every fourth. All on the same ticks, so the drawing is
+      repainted 30 times a second and never in between. */
+  const pace = (a: Animation) => {
+    const d = Number(a.effect?.getComputedTiming().duration ?? 0);
+    return d >= 60000 ? 4 : d >= 8000 ? 2 : 1;
+  };
   const sync = (m: Mover) => {
     if (!m.anims) {
-      m.anims = m.el
+      const all = m.el
         .getAnimations({ subtree: true })
         .filter((a) => ((a.effect as KeyframeEffect | null)?.target as Element | null)?.closest('.scene'));
-      m.loops = new Set(m.anims.filter((a) => a.effect?.getComputedTiming().iterations === Infinity));
+      const endless = all.filter((a) => a.effect?.getComputedTiming().iterations === Infinity);
+      m.anims = all.filter((a) => !endless.includes(a));
+      m.loops = endless.map((a) => ({ a, every: pace(a), last: 0 }));
+      for (const a of endless) a.pause();
     }
+    const run = m.live === true && !holding;
     for (const a of m.anims) {
-      const run = m.live === true && !(scrolling && m.loops.has(a));
       if (run && a.playState === 'paused') a.play();
       else if (!run && a.playState === 'running') a.pause();
     }
   };
+
+  const TICK = 33; // ms
+  let stepping = false;
+  let tick = 0;
+  let lastTick = 0;
+  const step = (now: number) => {
+    stepping = false;
+    if (scrolling || holding) return;
+    const due = now - lastTick >= TICK - 4;
+    if (due) {
+      lastTick = now;
+      tick++;
+    }
+    let any = false;
+    for (const m of live) {
+      if (m.live !== true || !m.loops.length) continue;
+      any = true;
+      if (!due) continue;
+      for (const l of m.loops) {
+        if (tick % l.every) continue;
+        // After a pause (off screen, a scroll) pick up where it stopped.
+        l.a.currentTime = Number(l.a.currentTime ?? 0) + Math.min(now - l.last, TICK * l.every * 2);
+        l.last = now;
+      }
+    }
+    if (any) startStepping();
+  };
+  const startStepping = () => {
+    if (stepping) return;
+    stepping = true;
+    requestAnimationFrame(step);
+  };
+
   const setLive = (m: Mover) => {
     if (!m.scene) return;
     const on = m.onScreen && !m.covered;
@@ -278,6 +332,7 @@ if (reduced || !canObserve) {
     m.live = on;
     m.el.classList.toggle('is-live', on);
     sync(m);
+    if (on) startStepping();
   };
 
   /* Always `transform`, in px: that is the one change the browser can hand
@@ -441,8 +496,22 @@ if (reduced || !canObserve) {
   let rest = 0;
   const moving = (state: boolean) => {
     scrolling = state;
-    for (const m of live) if (m.scene) sync(m);
+    if (!state) startStepping();
   };
+  // The opening screen has gone: let the entrances play, from their start.
+  document.addEventListener(
+    'intro:done',
+    () => {
+      holding = false;
+      for (const m of live) {
+        if (!m.scene) continue;
+        for (const a of m.anims ?? []) a.currentTime = 0;
+        sync(m);
+      }
+      startStepping();
+    },
+    { once: true },
+  );
   window.addEventListener(
     'scroll',
     () => {

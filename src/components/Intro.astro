@@ -1,0 +1,159 @@
+---
+/**
+ * The opening screen. Markup and styles only: `src/scripts/intro.ts` draws the
+ * globe and decides when to leave, and the inline script in Base's <head>
+ * decides whether this visit sees it at all. Without that script's `intro`
+ * class on <html> this is `display: none`, so no-JS, reduced-motion and
+ * returning visitors get the page straight away.
+ */
+import Logo from './Logo.astro';
+import { useTranslations, type Locale } from '~/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const t = useTranslations(Astro.props.locale);
+---
+
+<div class="intro-screen" data-intro>
+  <div class="intro-screen__sheet">
+    <canvas class="intro-screen__globe" aria-hidden="true"></canvas>
+    <div class="intro-screen__mark">
+      <Logo variant="light" width={176} />
+      <p class="intro-screen__line">{t('site.tagline')}</p>
+    </div>
+    <p class="intro-screen__count" aria-hidden="true"><span dir="ltr"><span data-intro-count>0</span><i>%</i></span></p>
+    <p class="sr-only" role="status">{t('intro.loading')}</p>
+    <button type="button" class="intro-screen__skip">{t('intro.skip')}</button>
+  </div>
+</div>
+
+<style is:global>
+  .intro-screen {
+    display: none;
+  }
+
+  .intro .intro-screen {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    touch-action: none;
+  }
+
+  /* The sheet is what lifts. Its foot is a hill, so it leaves the page the way
+     a slope rolls out of a frame. Transform only: nothing repaints. */
+  .intro-screen__sheet {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    justify-items: center;
+    padding: clamp(1.25rem, 4vw, 2.75rem);
+    color: #fdf7e6;
+    background: radial-gradient(120% 85% at 50% 36%, #14592f 0%, #0a3b22 46%, #072e1a 100%);
+    will-change: transform;
+    transition: transform 1s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  .intro-screen__sheet::after {
+    content: '';
+    position: absolute;
+    inset-inline: -25%;
+    top: 100%;
+    height: 22vh;
+    margin-top: -11vh;
+    border-radius: 50%;
+    background: #072e1a;
+    /* Behind the words: at rest it is the ground the globe stands over. */
+    z-index: -1;
+  }
+
+  .intro-screen.is-leaving .intro-screen__sheet {
+    transform: translate3d(0, -118%, 0);
+  }
+
+  .intro-screen__globe {
+    align-self: center;
+    width: min(88vmin, 44rem);
+    aspect-ratio: 1;
+    margin-block: -6vmin -10vmin;
+  }
+
+  .intro-screen__mark {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    padding-bottom: clamp(2.5rem, 9vh, 5rem);
+    text-align: center;
+    animation: intro-in 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) 0.1s backwards;
+  }
+
+  /* Logo sets its width inline, for the header; here it follows the screen. */
+  .intro-screen__mark img {
+    width: clamp(11rem, 15vw, 15rem) !important;
+  }
+
+  .intro-screen__line {
+    max-width: 22rem;
+    font: 500 0.78rem/1.5 var(--font-sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #c8dec5;
+  }
+
+  [dir='rtl'] .intro-screen__line {
+    font-size: 0.95rem;
+    letter-spacing: 0;
+  }
+
+  .intro-screen__count {
+    position: absolute;
+    inset-inline-end: clamp(1.25rem, 4vw, 2.75rem);
+    bottom: clamp(1rem, 3.5vw, 2.25rem);
+    font: 800 clamp(2.6rem, 9vw, 6.5rem) / 0.85 var(--font-display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+    color: #f7a52c;
+  }
+
+  .intro-screen__count i {
+    margin-inline-start: 0.08em;
+    font-size: 0.34em;
+    font-style: normal;
+    letter-spacing: 0;
+    vertical-align: 0.9em;
+    color: #c8dec5;
+  }
+
+  .intro-screen__skip {
+    position: absolute;
+    inset-inline-start: clamp(1.25rem, 4vw, 2.75rem);
+    bottom: clamp(1rem, 3.5vw, 2.25rem);
+    padding: 0.5rem 0;
+    font: 500 0.75rem/1 var(--font-sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #c8dec5;
+    opacity: 0.75;
+    cursor: pointer;
+  }
+
+  [dir='rtl'] .intro-screen__skip {
+    font-size: 0.9rem;
+    letter-spacing: 0;
+  }
+
+  .intro-screen__skip:is(:hover, :focus-visible) {
+    opacity: 1;
+    color: #fdf7e6;
+  }
+
+  @keyframes intro-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+</style>

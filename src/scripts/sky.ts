@@ -216,6 +216,8 @@ if (root && canvas && fine && !reduced) {
   window.addEventListener(
     'wheel',
     (e) => {
+      // Not while the opening screen is still up.
+      if (document.documentElement.classList.contains('intro')) return;
       const now = performance.now();
       if (open) {
         e.preventDefault();

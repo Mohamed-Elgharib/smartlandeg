@@ -189,6 +189,26 @@ the JSON directly.
 
 ---
 
+### The opening screen
+
+Once per visit (per browser tab session) the site opens on a loading screen: a
+seed head turning in space, drawn on a 2D canvas with its own small 3D
+projection in `src/scripts/intro.ts`, with markup and styles in
+`src/components/Intro.astro`. The inline script in `Base.astro`'s `<head>`
+decides whether a visit sees it and marks `<html>` with `intro` and
+`intro-hold` before first paint; it is skipped for reduced motion and without
+JavaScript. Add `?intro` to any URL to see it again.
+
+The seeds land as the page loads, the count reaches 100 when `load` has fired
+(never sooner than 2.3 s, never later than 6.5 s), then the sheet lifts and
+`intro:done` lets the page's own entrances play. A click, a key or Skip ends it
+early.
+
+A drawing's endless loops (sways, drifts, turning rays) are not left to the
+browser: `motion.ts` keeps them paused and steps them 30 times a second, the
+slow ones less often. One moving shape repaints the whole drawing, so this is
+what keeps a big scene like the home page's sunrise cheap.
+
 ## Languages
 
 English, Arabic and French are all live. The routing comes from
